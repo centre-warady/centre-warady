@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 
 interface CenterImageProps {
@@ -5,6 +6,7 @@ interface CenterImageProps {
   alt: string;
   width: number;
   height: number;
+  className?: string;
 }
 
 export default function CenterImage({
@@ -12,6 +14,7 @@ export default function CenterImage({
   alt,
   width,
   height,
+  className = "h-auto w-full rounded-2xl object-cover",
 }: CenterImageProps) {
   return (
     <Image
@@ -19,7 +22,7 @@ export default function CenterImage({
       alt={alt}
       width={width}
       height={height}
-      className="h-auto w-full rounded-2xl object-cover"
+      className={className}
     />
   );
 }
