@@ -105,7 +105,7 @@ export default function ContactPage(){
     Envoyez-nous un message
   </h2>
 
-  <form className="space-y-5">
+  <form className="grid grid-cols-1 gap-4 md:grid-cols-2">
 
     {/* Nom complet */}
       <div>
@@ -126,61 +126,88 @@ export default function ContactPage(){
   />
 </div>
     {/* Adresse e-mail */}
-    <div>
-      <label className="mb-2 block text-sm font-semibold text-text">
-        Adresse e-mail
-      </label>
-      <input
-        type="email"
-        placeholder="exemple@email.com"
-        className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-primary"
-      />
-    </div>
+<div>
+  <label
+    htmlFor="email"
+    className="mb-2 block text-sm font-semibold text-text"
+  >
+    Adresse e-mail
+  </label>
+
+  <input
+    id="email"
+    name="email"
+    type="email"
+    placeholder="exemple@email.com"
+    required
+    className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+  />
+</div>
 
     {/* Téléphone */}
-    <div>
-      <label className="mb-2 block text-sm font-semibold text-text">
-        Téléphone
-      </label>
-      <input
-        type="tel"
-        placeholder="Votre numéro de téléphone"
-        className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-primary"
-      />
-    </div>
+<div>
+  <label
+    htmlFor="telephone"
+    className="mb-2 block text-sm font-semibold text-text"
+  >
+    Téléphone
+  </label>
 
-    {/* Sujet */}
-    <div>
-      <label className="mb-2 block text-sm font-semibold text-text">
-        Sujet
-      </label>
-      <input
-        type="text"
-        placeholder="Objet de votre demande"
-        className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-primary"
-      />
-    </div>
+  <input
+    id="telephone"
+    name="telephone"
+    type="tel"
+    placeholder="Votre numéro de téléphone"
+    required
+    className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+  />
+</div>
 
-    {/* Message */}
-    <div>
-      <label className="mb-2 block text-sm font-semibold text-text">
-        Votre message
-      </label>
-      <textarea
-        rows={5}
-        placeholder="Écrivez votre message ici..."
-        className="w-full resize-y rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-primary"
-      />
-    </div>
+   {/* Sujet */}
+<div>
+  <label
+    htmlFor="sujet"
+    className="mb-2 block text-sm font-semibold text-text"
+  >
+    Sujet
+  </label>
 
-    {/* Bouton d'envoi */}
-    <button
-      type="submit"
-      className="w-full rounded-lg bg-primary px-6 py-3 font-semibold text-white transition hover:bg-secondary"
-    >
-      Envoyer le message
-    </button>
+  <input
+    id="sujet"
+    name="sujet"
+    type="text"
+    placeholder="Objet de votre demande"
+    required
+    className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+  />
+</div>
 
+  {/* Message */}
+<div md:col-span-2>
+  <label
+    htmlFor="message"
+    className="mb-2 block text-sm font-semibold text-text"
+  >
+    Votre message
+  </label>
+
+  <textarea
+    id="message"
+    name="message"
+    rows={5}
+    placeholder="Écrivez votre message ici..."
+    required
+    className="w-full resize-y rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+  />
+</div>
+
+   {/* Bouton d'envoi */}
+<button
+  type="submit"
+  className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-white transition duration-300 hover:bg-secondary hover:shadow-md "
+>
+  Envoyer le message
+</button>
   </form>
 </div>
 
