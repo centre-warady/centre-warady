@@ -1,5 +1,45 @@
+"use client";
+import { useState, type FormEvent } from "react";
+
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 export default function ContactPage(){
+    const [openQuestion, setOpenQuestion] = useState<number | null>(null);
+    const faqItems = [
+  {
+    question: "Quelles formations sont proposées par le Centre WARADY ?",
+    answer:
+      "Le Centre WARADY propose des formations professionnelles adaptées aux besoins du marché du travail. Contactez-nous pour découvrir les filières disponibles.",
+  },
+  {
+    question: "Comment s'inscrire à une formation ?",
+    answer:
+      "Vous pouvez nous contacter à travers le formulaire de cette page ou directement par téléphone afin d'obtenir les informations relatives à l'inscription.",
+  },
+  {
+    question: "Quels sont les documents nécessaires pour l'admission ?",
+    answer:
+      "Les documents nécessaires dépendent de la formation choisie. Notre service des admissions pourra vous communiquer la liste exacte.",
+  },
+  {
+    question: "Le Centre WARADY propose-t-il des stages pratiques ?",
+    answer:
+      "Les modalités de stages pratiques dépendent de la formation suivie. Contactez notre équipe pour obtenir davantage de renseignements.",
+  },
+  {
+    question: "Comment contacter le service des admissions ?",
+    answer:
+      "Vous pouvez contacter notre équipe par téléphone ou utiliser le formulaire de contact disponible sur cette page.",
+  },
+];
+const [formMessage, setFormMessage] = useState("");
+
+const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  event.preventDefault();
+
+  setFormMessage(
+    "Votre formulaire est valide. L'envoi des messages sera activé prochainement."
+  );
+};
     return(
         <main>
             {/*section accueil */}
@@ -101,11 +141,19 @@ export default function ContactPage(){
 {/* Colonne 2 : Formulaire */}
 <div className="rounded-2xl bg-white p-6 shadow-md lg:col-span-6">
 
-  <h2 className="mb-6 text-xl font-bold text-primary">
-    Envoyez-nous un message
-  </h2>
+    <div className="mb-6">
+       <h2 className="text-xl font-bold text-primary">
+           Envoyez-nous un message
+       </h2>
 
-  <form className="grid grid-cols-1 gap-4 md:grid-cols-2">
+  <p className="mt-2 text-sm leading-6 text-text">
+    Remplissez le formulaire ci-dessous, nous vous répondrons dans les
+    plus brefs délais.
+  </p>
+</div>
+  <form
+  onSubmit={handleSubmit}
+  className="grid grid-cols-1 gap-4 md:grid-cols-2">
 
     {/* Nom complet */}
       <div>
@@ -163,7 +211,7 @@ export default function ContactPage(){
   />
 </div>
 
-   {/* Sujet */}
+  {/* Sujet */}
 <div>
   <label
     htmlFor="sujet"
@@ -172,18 +220,28 @@ export default function ContactPage(){
     Sujet
   </label>
 
-  <input
+  <select
     id="sujet"
     name="sujet"
-    type="text"
-    placeholder="Objet de votre demande"
     required
-    className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
-  />
+    defaultValue=""
+    className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+  >
+    <option value="" disabled>
+      Choisissez un sujet
+    </option>
+
+    <option value="renseignements">Renseignements généraux</option>
+    <option value="formations">Informations sur les formations</option>
+    <option value="admissions">Admissions et inscriptions</option>
+    <option value="stages">Stages</option>
+    <option value="partenariat">Partenariat</option>
+    <option value="autre">Autre demande</option>
+  </select>
 </div>
 
   {/* Message */}
-<div md:col-span-2>
+<div className="md:col-span-2">
   <label
     htmlFor="message"
     className="mb-2 block text-sm font-semibold text-text"
@@ -204,7 +262,7 @@ export default function ContactPage(){
    {/* Bouton d'envoi */}
 <button
   type="submit"
-  className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-white transition duration-300 hover:bg-secondary hover:shadow-md "
+  className="md:col-span-2 flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-white transition duration-300 hover:bg-secondary hover:shadow-md "
 >
   Envoyer le message
 </button>
@@ -222,7 +280,50 @@ export default function ContactPage(){
             </section>
 
             {/*section du formulaire */}
+                {/* Section FAQ */}
+<section className="bg-white px-6 py-16 md:px-10 lg:px-16">
+  <div className="mx-auto max-w-4xl">
+
+    <div className="mb-10 text-center">
+      <h2 className="text-3xl font-bold text-primary">
+        Questions fréquentes
+      </h2>
+
+      <p className="mt-3 text-text">
+        Retrouvez les réponses aux questions les plus courantes.
+      </p>
+    </div>
+
+    <div className="space-y-4">
+      {faqItems.map((item, index) => (
+        <div
+          key={index}
+          className="overflow-hidden rounded-xl border border-secondary/30 bg-white shadow-sm transition duration-300 hover:shadow-md"
+        >
+          <button
+            type="button"
+            onClick={() =>
+              setOpenQuestion(openQuestion === index ? null : index)
+            }
+            className="flex w-full items-center justify-between gap-4 p-5 text-left font-semibold text-primary transition duration-300 hover:bg-cream">
+            {item.question}
+
+             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cream text-xl font-bold text-primary transition">
+                 {openQuestion === index ? "−" : "+"}
+            </span>
+          </button>
+                  {openQuestion === index && (
+                  <div className="border-t border-secondary/20 bg-cream/40 px-5 py-5 text-sm leading-7 text-text">
+                      {item.answer}
+                  </div>
+)}
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
             {/*section de localisation */}
         </main>
     )
-}
+} 
