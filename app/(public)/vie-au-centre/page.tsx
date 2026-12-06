@@ -1,320 +1,331 @@
 "use client";
-import {use, useState} from "react";
-import Image from "next/image";
-import CenterImage from "@/components/ui/CenterImage";
 
-export default function VieAuCentrePage() {
-  const [activeCategory, setActiveCategory] = useState("Tout");
-  const categories = [
-  "Tout",
-  "Ateliers",
-  "Stages",
-  "Événements",
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import {
+  ChevronRight,
+  Home,
+  ChefHat,
+  Building2,
+  Trophy,
+  ArrowRight,
+  Images,
+  UtensilsCrossed,
+  Briefcase,
+  Sparkles,
+  Users,
+} from "lucide-react";
+
+type GalleryFilter =
+  | "all"
+  | "ateliers"
+  | "stages"
+  | "evenements"
+  | "vie-etudiante";
+
+interface GalleryItem {
+  id: number;
+  title: string;
+  category: Exclude<GalleryFilter, "all">;
+  image: string;
+}
+
+const DAILY_CARDS = [
+  {
+    id: "ateliers",
+    title: "Ateliers pratiques",
+    description:
+      "Des séances pratiques en cuisine, pâtisserie et service en salle.",
+    icon: ChefHat,
+    href: "/formations",
+    image: "/images/vie-ateliers-pratiques.jpg",
+  },
+  {
+    id: "stages",
+    title: "Stages professionnels",
+    description:
+      "Une immersion en entreprise pour une meilleure insertion.",
+    icon: Building2,
+    href: "/admissions",
+    image: "/images/vie-stages-professionnels.jpg",
+  },
+  {
+    id: "evenements",
+    title: "Événements et cérémonies",
+    description:
+      "Des activités enrichissantes tout au long de l'année.",
+    icon: Trophy,
+    href: "/actualites",
+    image: "/images/vie-evenements-ceremonies.jpg",
+  },
 ];
-     const galleryItems = [
-  // ATELIERS
+
+const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 1,
-    title: "Ateliers pratiques",
-    category: "Ateliers",
-    description: "Des séances pratiques pour développer les compétences des apprenants.",
+    title: "Démonstration culinaire en cuisine d'application",
+    category: "ateliers",
+    image: "/images/galerie-atelier-1.jpg",
   },
   {
     id: 2,
-    title: "Formation en restauration",
-    category: "Ateliers",
-    description: "Des activités pratiques autour des métiers de la restauration.",
+    title: "Accueil et gestion hôtelière",
+    category: "stages",
+    image: "/images/galerie-stage-2.jpg",
   },
   {
     id: 3,
-    title: "Formation en cuisine",
-    category: "Ateliers",
-    description: "Les apprenants découvrent les techniques professionnelles de cuisine.",
+    title: "Promotion des apprenants en tenue de service",
+    category: "vie-etudiante",
+    image: "/images/galerie-etudiants-3.jpg",
   },
-
-  // STAGES
   {
     id: 4,
-    title: "Stages professionnels",
-    category: "Stages",
-    description: "Une immersion dans le monde professionnel.",
+    title: "Cérémonie de remise d'attestations",
+    category: "evenements",
+    image: "/images/galerie-evenement-4.jpg",
   },
   {
     id: 5,
-    title: "Expérience professionnelle",
-    category: "Stages",
-    description: "La mise en pratique des connaissances acquises.",
-  },
-  {
-    id: 6,
-    title: "Stage en hôtellerie",
-    category: "Stages",
-    description: "Une expérience pratique dans les métiers de l'accueil et de l'hôtellerie.",
-  },
-
-  // ÉVÉNEMENTS
-  {
-    id: 7,
-    title: "Cérémonies au centre",
-    category: "Événements",
-    description: "Des moments de célébration et de reconnaissance.",
-  },
-  {
-    id: 8,
-    title: "Rencontres et échanges",
-    category: "Événements",
-    description: "Des moments de partage entre apprenants et formateurs.",
-  },
-  {
-    id: 9,
-    title: "Vie collective",
-    category: "Événements",
-    description: "Des activités qui renforcent les liens au sein du centre.",
+    title: "Dressage d'assiette et arts de la table",
+    category: "ateliers",
+    image: "/images/galerie-atelier-5.jpg",
   },
 ];
 
-const filteredItems =
-  activeCategory === "Tout"
-    ? galleryItems
-    : galleryItems.filter(
-        (item) => item.category === activeCategory
-      );
+export default function VieAuCentrePage() {
+  const [activeFilter, setActiveFilter] = useState<GalleryFilter>("all");
+
+  const filters: {
+    key: GalleryFilter;
+    label: string;
+    icon: typeof Images;
+  }[] = [
+    { key: "all", label: "Tous", icon: Images },
+    { key: "ateliers", label: "Ateliers", icon: UtensilsCrossed },
+    { key: "stages", label: "Stages", icon: Briefcase },
+    { key: "evenements", label: "Événements", icon: Sparkles },
+    { key: "vie-etudiante", label: "Vie étudiante", icon: Users },
+  ];
+
+  const visibleGallery = useMemo(() => {
+    const filtered =
+      activeFilter === "all"
+        ? GALLERY_ITEMS
+        : GALLERY_ITEMS.filter((item) => item.category === activeFilter);
+    return filtered.slice(0, 5);
+  }, [activeFilter]);
+
   return (
-    <main>
-      {/* Section principale */}
-      <section className="bg-cream px-6 py-16 md:px-12 lg:px-20">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">
+    <main className="min-h-screen bg-[#FAF7F0] text-gray-800 antialiased">
+      {/* ================= HERO VIE AU CENTRE ================= */}
+      <section className="relative overflow-hidden bg-[#0B4F32]">
+        {/* Photo nette à droite (Desktop) */}
+        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[62%] md:block">
+          <img
+            src="/images/hospitality-teams.jpg"
+            alt="Vie pratique et formation au Centre WARADY"
+            className="h-full w-full object-cover object-top"
+          />
+        </div>
 
-          {/* Partie gauche : texte */}
-          <div>
-            <span className="font-semibold uppercase tracking-widest text-secondary">
-              Centre de formation WARADY
-            </span>
+        {/* Fin liseré oblique jaune-or (Desktop) */}
+        <div
+          aria-hidden="true"
+          style={{
+            clipPath: "polygon(0 0, 44.5% 0, 34.5% 100%, 0 100%)",
+          }}
+          className="pointer-events-none absolute inset-0 hidden bg-[#F4C430] md:block"
+        />
 
-            <h1 className="mt-4 text-4xl font-bold leading-tight text-primary md:text-5xl">
-              Découvrez la vie au centre WARADY
+        {/* Bloc vert profond oblique à gauche (Desktop) */}
+        <div
+          aria-hidden="true"
+          style={{
+            clipPath: "polygon(0 0, 43% 0, 33% 100%, 0 100%)",
+          }}
+          className="pointer-events-none absolute inset-0 hidden bg-[#0B4F32] md:block"
+        />
+
+        {/* Version Mobile : fond vert à gauche + image nette à droite */}
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-[44%] md:hidden">
+          <img
+            src="/images/hospitality-teams.jpg"
+            alt="Vie pratique et formation au Centre WARADY"
+            className="h-full w-full object-cover object-top"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0B4F32] via-[#0B4F32]/30 to-transparent" />
+        </div>
+
+        {/* Contenu texte à gauche */}
+        <div className="relative z-10 mx-auto max-w-7xl px-6 py-10 md:px-10 lg:py-14">
+          <div className="max-w-[58%] md:max-w-md lg:max-w-lg">
+            <nav
+              aria-label="Fil d'Ariane"
+              className="mb-3 flex items-center gap-1.5 text-xs font-medium text-white/90"
+            >
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1 hover:text-[#F4C430] hover:underline"
+              >
+                <Home className="h-3.5 w-3.5 text-[#F4C430]" />
+                <span>Accueil</span>
+              </Link>
+              <ChevronRight className="h-3.5 w-3.5 text-white/60" />
+              <span className="font-semibold text-white">Vie au centre</span>
+            </nav>
+
+            <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-[42px]">
+              La vie au centre
+              <br />
+              <span className="text-[#F4C430]">WARADY</span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-8 text-text">
-              Un environnement dynamique où les apprenants développent leurs
-              compétences, partagent leurs expériences et construisent leur avenir.
-            </p>
-
-            <a
-              href="/formations"
-              className="mt-8 inline-block rounded-md bg-primary px-8 py-4 font-semibold text-white transition hover:bg-secondary"
-            >
-              Découvrir nos formations
-            </a>
-          </div>
-
-          {/* Partie droite : image temporaire */}
-          <div className="flex min-h-80 items-center justify-center rounded-2xl border-2 border-dashed border-secondary bg-white p-8">
-            <p className="text-center text-text">
-              Emplacement de la photographie du centre
+            <p className="mt-3 max-w-md text-xs italic leading-relaxed text-white/95 sm:text-base">
+              Apprendre, partager, progresser...
+              <br />
+              au cœur d&apos;un environnement dynamique
             </p>
           </div>
-
         </div>
       </section>
-      {/* Section Notre quotidien */}
-      <section className="bg-white px-6 py-16 md:px-12 lg:px-20">
-         <div className="mx-auto max-w-7xl">
 
-          {/* En-tête de section */}
-         <div className="mb-12 text-center">
-           <span className="font-semibold uppercase tracking-widest text-secondary">
-              Notre environnement
-            </span>
+      {/* ================= NOTRE QUOTIDIEN ================= */}
+      <section className="mx-auto max-w-7xl px-4 pt-9 pb-6 md:px-8">
+        <div className="mb-7 text-center">
+          <h2 className="text-2xl font-extrabold tracking-tight text-[#0B4F32] sm:text-3xl">
+            Notre quotidien
+          </h2>
+          <p className="mt-1 text-xs font-semibold text-gray-700 sm:text-sm">
+            Une vie riche en apprentissages et en expériences
+          </p>
+          <p className="mx-auto mt-2 max-w-2xl text-xs leading-relaxed text-gray-600 sm:text-sm">
+            Au Centre WARADY, les apprenants bénéficient d&apos;un cadre
+            d&apos;apprentissage moderne, avec des ateliers bien équipés, un
+            encadrement de qualité et une vie étudiante épanouissante.
+          </p>
+        </div>
 
-            <h2 className="mt-3 text-3xl font-bold text-primary md:text-4xl">
-             Notre quotidien au centre
-             </h2>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {DAILY_CARDS.map((card) => {
+            const IconComponent = card.icon;
+            return (
+              <article
+                key={card.id}
+                className="flex flex-col overflow-hidden rounded-xl border border-[#E6DEC8] bg-[#F7F3E8] shadow-sm transition hover:shadow-md"
+              >
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  className="aspect-[16/10] w-full object-cover object-top"
+                />
 
-           <p className="mx-auto mt-4 max-w-2xl leading-8 text-text">
-              Découvrez les différentes activités qui rythment la vie
-             de nos apprenants et contribuent à leur réussite.
-            </p>
-          </div>
+                <div className="relative flex flex-1 flex-col items-center px-5 pt-7 pb-6 text-center">
+                  <div className="-mt-12 mb-2.5 flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#F4C430] bg-[#0B4F32] text-white shadow-sm">
+                    <IconComponent className="h-5 w-5" />
+                  </div>
 
-             {/* Grille des activités */}
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-
-                 {/* Carte 1 */}
-              <article className="overflow-hidden rounded-2xl bg-cream shadow-md">
-                   <CenterImage
-                      src="/images/ateliers-pratiques.jpg"
-                      alt="Apprenants en atelier pratique"
-                      width={600}
-                      height={400}
-                      className="h-56 w-full object-cover"
-                     />
-
-               <div className="p-6">
-                  <h3 className="text-xl font-bold text-primary">
-                       Ateliers pratiques
+                  <h3 className="text-base font-extrabold text-[#0B4F32]">
+                    {card.title}
                   </h3>
 
-                  <p className="mt-3 leading-7 text-text">
-                     Des exercices pratiques pour développer les compétences
-                     et préparer nos apprenants aux réalités du métier.
+                  <p className="mt-1.5 flex-1 text-xs leading-relaxed text-gray-700">
+                    {card.description}
                   </p>
-               </div>
-            </article>
 
-                  {/* Carte 2 */}
-            <article className="overflow-hidden rounded-2xl bg-cream shadow-md">
-                  <CenterImage
-                       src="/images/stages-professionnels.jpg"
-                       alt="Apprenants en stage professionnel"
-                       width={600}
-                       height={400}
-                       className="h-56 w-full object-cover"
-                  />
-
-                <div className="p-6">
-                    <h3 className="text-xl font-bold text-primary">
-                            Stages professionnels
-                    </h3>
-
-                   <p className="mt-3 leading-7 text-text">
-                       Une immersion dans le monde professionnel pour
-                       mettre en application les connaissances acquises.
-                   </p>
+                  <div className="mt-4">
+                    <Link
+                      href={card.href}
+                      className="inline-flex items-center gap-1.5 rounded-md bg-[#0B4F32] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#083B25]"
+                    >
+                      En savoir plus
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
                   </div>
-            </article>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
 
-                  {/* Carte 3 */}
-            <article className="overflow-hidden rounded-2xl bg-cream shadow-md">
-                   <CenterImage
-                        src="/images/evenements.jpg"
-                        alt="Événement organisé au centre"
-                        width={600}
-                        height={400}
-                        className="h-56 w-full object-cover"
-                    />
-
-                    <div className="p-6">
-                       <h3 className="text-xl font-bold text-primary">
-                          Événements et cérémonies
-                       </h3>
-
-                       <p className="mt-3 leading-7 text-text">
-                          Des moments de partage et de célébration qui
-                          renforcent les liens entre les apprenants.
-                       </p>
-                    </div>
-             </article>
-
-         </div>
-       </div>
-     </section>
-         <section className="bg-cream px-6 py-20 md:px-12 lg:px-20">
-  <div className="mx-auto max-w-7xl">
-
-    {/* En-tête de la galerie */}
-    <div className="mb-12 text-center">
-      <span className="font-semibold uppercase tracking-widest text-amber-600">
-        Galerie photos
-      </span>
-
-      <h2 className="mt-3 text-3xl font-bold text-emerald-950 md:text-4xl">
-        La vie au centre en images
-      </h2>
-
-      <p className="mx-auto mt-4 max-w-2xl text-gray-600">
-        Découvrez les activités, les formations et les moments
-        qui rythment le quotidien du Centre WARADY.
-      </p>
-    </div>
-
-    {/* Boutons de filtrage */}
-    <div className="mb-10 flex flex-wrap justify-center gap-3">
-      {categories.map((category) => (
-        <button
-          key={category}
-          onClick={() => setActiveCategory(category)}
-          className={`rounded-full px-6 py-3 font-medium transition ${
-            activeCategory === category
-              ? "bg-emerald-950 text-white"
-              : "border border-emerald-950 text-emerald-950 hover:bg-emerald-950 hover:text-white"
-          }`}
-        >
-          {category}
-        </button>
-      ))}
-    </div>
-
-    {/* Grille des photographies */}
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {filteredItems.map((item) => (
-        <article
-          key={item.id}
-          className="overflow-hidden rounded-2xl bg-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
-        >
-          {/* Emplacement temporaire de la photographie */}
-          <div className="flex aspect-[4/3] items-center justify-center bg-stone-200">
-            <span className="text-sm font-medium text-stone-500">
-              Image à intégrer
-            </span>
-          </div>
-
-          {/* Informations de la carte */}
-          <div className="p-6">
-            <span className="text-sm font-semibold text-amber-600">
-              {item.category}
-            </span>
-
-            <h3 className="mt-2 text-xl font-bold text-emerald-950">
-              {item.title}
-            </h3>
-
-            <p className="mt-3 text-sm leading-6 text-gray-600">
-              {item.description}
+      {/* ================= NOTRE GALERIE PHOTOS ================= */}
+      <section className="mx-auto max-w-7xl px-4 py-6 md:px-8">
+        <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6">
+          <div className="mb-5 text-center">
+            <h2 className="text-xl font-extrabold tracking-tight text-[#0B4F32] sm:text-2xl">
+              Notre galerie photos
+            </h2>
+            <p className="mt-1 text-xs text-gray-600 sm:text-sm">
+              Découvrez en images notre environnement et nos activités
             </p>
+
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+              {filters.map((f) => {
+                const IconComponent = f.icon;
+                const isActive = activeFilter === f.key;
+                return (
+                  <button
+                    key={f.key}
+                    type="button"
+                    onClick={() => setActiveFilter(f.key)}
+                    className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-semibold transition ${
+                      isActive
+                        ? "bg-[#0B4F32] text-white"
+                        : "border border-gray-200 bg-[#FAF9F6] text-gray-700 hover:border-[#0B4F32] hover:text-[#0B4F32]"
+                    }`}
+                  >
+                    <IconComponent className="h-3.5 w-3.5" />
+                    <span>{f.label}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </article>
-      ))}
-    </div>
 
-  </div>
-  </section>
-    {/* Section CTA */}
-<section className="bg-primary px-6 py-20 md:px-12 lg:px-20">
-  <div className="mx-auto max-w-5xl text-center">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+            {visibleGallery.map((photo) => (
+              <div
+                key={photo.id}
+                className="group overflow-hidden rounded-lg border border-gray-100 bg-[#FAF9F6]"
+              >
+                <img
+                  src={photo.image}
+                  alt={photo.title}
+                  className="aspect-[4/3] w-full object-cover object-top transition duration-300 group-hover:scale-105"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-    <span className="font-semibold uppercase tracking-widest text-primary">
-      Centre WARADY
-    </span>
+      {/* ================= BANNIÈRE APPEL À L'ACTION ================= */}
+      <section className="mx-auto max-w-7xl px-4 pt-2 pb-10 md:px-8">
+        <div className="flex flex-col items-center justify-between gap-4 rounded-xl bg-[#0B4F32] px-6 py-5 text-white shadow-sm md:flex-row md:px-8">
+          <div className="flex items-center gap-4 text-center md:text-left">
+            <div className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#F4C430]/15 text-[#F4C430] sm:flex">
+              <Users className="h-6 w-6" />
+            </div>
+            <div>
+              <h2 className="text-base font-extrabold text-white sm:text-lg">
+                Vivez une expérience unique avec WARADY !
+              </h2>
+              <p className="mt-0.5 text-xs text-white/90 sm:text-sm">
+                Rejoignez notre communauté d&apos;apprenants passionnés.
+              </p>
+            </div>
+          </div>
 
-    <h2 className="mt-4 text-3xl font-bold leading-tight text-white md:text-5xl">
-      Construisez votre avenir avec nous
-    </h2>
-
-    <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-light md:text-lg">
-      Rejoignez un environnement de formation dynamique,
-      développez vos compétences et préparez votre réussite
-      professionnelle avec le Centre WARADY.
-    </p>
-
-    <div className="mt-9 flex flex-wrap justify-center gap-4">
-      <a
-        href="/contact"
-        className="rounded-full bg-secondary px-8 py-4 font-semibold text-primary transition hover:bg-amber-300"
-      >
-        Nous contacter
-      </a>
-
-      <a
-        href="/formations"
-        className="rounded-full border border-white px-8 py-4 font-semibold text-white transition hover:bg-white hover:text-primary"
-      >
-        Nos formations
-      </a>
-    </div>
-
-  </div>
-</section>
-</main>
+          <Link
+            href="/formations"
+            className="inline-flex shrink-0 items-center gap-2 rounded-md bg-[#F4C430] px-5 py-2.5 text-xs font-bold text-[#083B25] shadow-sm transition hover:bg-[#e5b522] sm:text-sm"
+          >
+            Découvrir nos formations
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
+    </main>
   );
 }
