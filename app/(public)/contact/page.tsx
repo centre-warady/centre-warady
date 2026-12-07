@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, type FormEvent } from "react";
@@ -42,6 +43,7 @@ export default function ContactPage() {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
     setFormMessage(
       "Votre message a bien été pris en compte. Notre équipe vous répondra dans les plus brefs délais."
     );
@@ -49,21 +51,28 @@ export default function ContactPage() {
 
   return (
     <main className="min-h-screen bg-[#FAF7F0] text-gray-800">
+
       {/* ================= SECTION HERO ================= */}
-      <section className="relative overflow-hidden bg-[#0B4F32]">
+      <section className="relative isolate overflow-hidden bg-[#0B4F32]">
+
+        {/* Image de fond */}
         <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat md:bg-right"
+          className="absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: "url('/images/hero-accueil-warady.jpg')",
+            backgroundImage: "url('/images/centre-warady.jpeg')",
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B4F32] via-[#0B4F32]/90 to-[#0B4F32]/20 md:via-[#0B4F32]/85 md:to-transparent" />
 
+        {/* Dégradé vert */}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0B4F32]/95 via-[#0B4F32]/80 to-[#0B4F32]/30" />
+
+        {/* Contenu Hero */}
         <div className="relative mx-auto flex min-h-[260px] max-w-7xl items-center px-6 py-12 md:min-h-[340px] md:px-12">
           <div className="max-w-xl">
             <h1 className="text-4xl font-extrabold tracking-tight text-white md:text-5xl">
               Contactez<span className="text-[#F4C430]">-nous</span>
             </h1>
+
             <p className="mt-4 text-base italic leading-relaxed text-white/95 md:text-xl">
               Nous sommes à votre écoute
               <br />
@@ -73,12 +82,16 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* ================= CONTENU PRINCIPAL (3 COLONNES DESKTOP) ================= */}
+      {/* ================= CONTENU PRINCIPAL ================= */}
       <section className="mx-auto max-w-7xl px-4 py-8 md:px-8 md:py-10">
+
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-          {/* ---------- COLONNE 1 : COORDONNÉES + PHOTO BÂTIMENT ---------- */}
+
+          {/* ================= COLONNE 1 : COORDONNÉES ================= */}
           <div className="space-y-6 lg:col-span-3">
+
             <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
+
               <h2 className="mb-6 flex items-center gap-3 text-lg font-bold text-[#0B4F32]">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0B4F32] text-white">
                   <Phone className="h-4 w-4" />
@@ -87,11 +100,14 @@ export default function ContactPage() {
               </h2>
 
               <div className="space-y-5 text-sm">
+
                 {/* Adresse */}
                 <div className="flex items-start gap-3">
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#0B4F32]" />
+
                   <div>
                     <h3 className="font-bold text-gray-900">Adresse</h3>
+
                     <p className="mt-0.5 leading-relaxed text-gray-600">
                       Avenue du 10 octobre
                       <br />
@@ -103,8 +119,10 @@ export default function ContactPage() {
                 {/* Téléphone */}
                 <div className="flex items-start gap-3">
                   <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#0B4F32]" />
+
                   <div>
                     <h3 className="font-bold text-gray-900">Téléphone</h3>
+
                     <a
                       href="tel:+23566326442"
                       className="mt-0.5 block leading-relaxed text-gray-600 hover:text-[#0B4F32]"
@@ -117,8 +135,10 @@ export default function ContactPage() {
                 {/* E-mail */}
                 <div className="flex items-start gap-3">
                   <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#0B4F32]" />
+
                   <div>
                     <h3 className="font-bold text-gray-900">E-mail</h3>
+
                     <a
                       href="mailto:warady2020@gmail.com"
                       className="mt-0.5 block break-all text-gray-600 hover:text-[#0B4F32]"
@@ -130,13 +150,15 @@ export default function ContactPage() {
 
                 <hr className="border-gray-100" />
 
-                {/* Horaires d'ouverture */}
+                {/* Horaires */}
                 <div className="flex items-start gap-3">
                   <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#0B4F32]" />
+
                   <div>
                     <h3 className="font-bold text-gray-900">
                       Horaires d'ouverture
                     </h3>
+
                     <p className="mt-1 leading-relaxed text-gray-600">
                       Lundi - Vendredi : 7h30 - 17h30
                       <br />
@@ -147,13 +169,15 @@ export default function ContactPage() {
 
                 <hr className="border-gray-100" />
 
-                {/* Suivez-nous */}
+                {/* Réseaux sociaux */}
                 <div>
                   <div className="mb-3 flex items-center gap-2 font-bold text-gray-900">
                     <Share2 className="h-4 w-4 text-[#0B4F32]" />
                     <span>Suivez-nous</span>
                   </div>
+
                   <div className="flex items-center gap-3">
+
                     {/* Facebook */}
                     <a
                       href="https://www.facebook.com"
@@ -164,6 +188,7 @@ export default function ContactPage() {
                     >
                       <span className="text-sm font-bold">f</span>
                     </a>
+
                     {/* YouTube */}
                     <a
                       href="#youtube"
@@ -172,6 +197,7 @@ export default function ContactPage() {
                     >
                       <span className="text-xs">▶</span>
                     </a>
+
                     {/* LinkedIn */}
                     <a
                       href="#linkedin"
@@ -180,41 +206,47 @@ export default function ContactPage() {
                     >
                       <span className="text-xs font-bold">in</span>
                     </a>
+
                     {/* WhatsApp */}
                     <a
                       href="https://wa.me/23566326442"
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label="WhatsApp Warady (+235 66 32 64 42)"
+                      aria-label="WhatsApp Warady"
                       className="flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366] text-white transition hover:opacity-90"
                     >
                       <Phone className="h-3.5 w-3.5" />
                     </a>
+
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Photo du bâtiment (visible sur desktop sous les coordonnées) */}
+            {/* Photo du bâtiment */}
             <div className="hidden overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm lg:block">
               <img
-                src="/images/batiment-centre-warady.jpg"
+                src="/images/batiment-warady.jpeg"
                 alt="Bâtiment du Centre WARADY"
-                className="h-48 w-full object-cover"
+                className="h-48 w-full object-cover transition-transform duration-500 hover:scale-105"
               />
             </div>
+
           </div>
 
-          {/* ---------- COLONNE 2 : FORMULAIRE + QUESTIONS FRÉQUENTES ---------- */}
+          {/* ================= COLONNE 2 : FORMULAIRE ET FAQ ================= */}
           <div className="space-y-6 lg:col-span-6">
-            {/* Carte Formulaire */}
+
+            {/* Formulaire */}
             <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
+
               <h2 className="flex items-center gap-2.5 text-lg font-bold text-[#0B4F32]">
                 <span className="flex h-7 w-7 items-center justify-center rounded bg-[#0B4F32] text-white">
                   <Mail className="h-4 w-4" />
                 </span>
                 Envoyez-nous un message
               </h2>
+
               <p className="mt-1.5 text-xs text-gray-600 md:text-sm">
                 Remplissez le formulaire ci-dessous, nous vous répondrons dans les
                 plus brefs délais.
@@ -224,9 +256,11 @@ export default function ContactPage() {
                 onSubmit={handleSubmit}
                 className="mt-5 grid grid-cols-1 gap-3.5 md:grid-cols-2"
               >
-                {/* Nom complet */}
+
+                {/* Nom */}
                 <div className="relative">
                   <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+
                   <input
                     type="text"
                     name="nom"
@@ -236,9 +270,10 @@ export default function ContactPage() {
                   />
                 </div>
 
-                {/* Adresse e-mail */}
+                {/* E-mail */}
                 <div className="relative">
                   <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+
                   <input
                     type="email"
                     name="email"
@@ -251,6 +286,7 @@ export default function ContactPage() {
                 {/* Téléphone */}
                 <div className="relative">
                   <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+
                   <input
                     type="tel"
                     name="telephone"
@@ -263,6 +299,7 @@ export default function ContactPage() {
                 {/* Sujet */}
                 <div className="relative">
                   <List className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+
                   <select
                     name="sujet"
                     required
@@ -272,24 +309,35 @@ export default function ContactPage() {
                     <option value="" disabled>
                       Sujet *
                     </option>
+
                     <option value="renseignements">
                       Renseignements généraux
                     </option>
+
                     <option value="formations">
                       Informations sur les formations
                     </option>
+
                     <option value="admissions">
                       Admissions et inscriptions
                     </option>
-                    <option value="stages">Stages et partenariats</option>
-                    <option value="autre">Autre demande</option>
+
+                    <option value="stages">
+                      Stages et partenariats
+                    </option>
+
+                    <option value="autre">
+                      Autre demande
+                    </option>
                   </select>
+
                   <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
                 </div>
 
                 {/* Message */}
                 <div className="relative md:col-span-2">
                   <MessageSquare className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-gray-400" />
+
                   <textarea
                     name="message"
                     rows={4}
@@ -299,30 +347,35 @@ export default function ContactPage() {
                   />
                 </div>
 
-                {/* Bouton Envoyer */}
+                {/* Bouton */}
                 <button
                   type="submit"
-                  className="md:col-span-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#0B4F32] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#083B25]"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0B4F32] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#083B25] md:col-span-2"
                 >
                   <Send className="h-4 w-4" />
                   Envoyer mon message
                 </button>
 
+                {/* Confirmation */}
                 {formMessage && (
-                  <p className="md:col-span-2 rounded-lg bg-green-50 p-3 text-center text-xs font-medium text-[#0B4F32]">
+                  <p className="rounded-lg bg-green-50 p-3 text-center text-xs font-medium text-[#0B4F32] md:col-span-2">
                     {formMessage}
                   </p>
                 )}
+
               </form>
             </div>
 
-            {/* Carte Questions Fréquentes */}
+            {/* Questions fréquentes */}
             <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
+
               <div className="mb-4 flex items-center justify-between gap-2">
+
                 <h2 className="flex items-center gap-2 text-base font-bold text-[#0B4F32] md:text-lg">
                   <HelpCircle className="h-5 w-5 fill-[#0B4F32] text-white" />
                   Questions fréquentes
                 </h2>
+
                 <a
                   href="/faq"
                   className="hidden items-center gap-1 text-xs font-semibold text-[#0B4F32] hover:underline sm:flex"
@@ -330,16 +383,20 @@ export default function ContactPage() {
                   Voir toutes les questions
                   <ArrowRight className="h-3.5 w-3.5" />
                 </a>
+
               </div>
 
               <div className="space-y-2.5">
+
                 {faqItems.map((item, index) => {
                   const isOpen = openQuestion === index;
+
                   return (
                     <div
                       key={index}
                       className="overflow-hidden rounded-lg border border-[#EDE6D6] bg-[#FAF6EC]"
                     >
+
                       <button
                         type="button"
                         onClick={() =>
@@ -348,38 +405,47 @@ export default function ContactPage() {
                         className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-xs font-semibold text-gray-800 transition hover:bg-[#F3ECDC] md:text-sm"
                       >
                         <span>{item.question}</span>
+
                         {isOpen ? (
                           <ChevronUp className="h-4 w-4 shrink-0 text-gray-600" />
                         ) : (
                           <ChevronDown className="h-4 w-4 shrink-0 text-gray-600" />
                         )}
                       </button>
+
                       {isOpen && (
                         <div className="border-t border-[#EDE6D6] bg-white px-4 py-3 text-xs leading-relaxed text-gray-600 md:text-sm">
                           {item.answer}
                         </div>
                       )}
+
                     </div>
                   );
                 })}
+
               </div>
             </div>
+
           </div>
 
-          {/* ---------- COLONNE 3 : NOTRE LOCALISATION ---------- */}
+          {/* ================= COLONNE 3 : LOCALISATION ================= */}
           <div className="lg:col-span-3">
+
             <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
+
               <button
                 type="button"
                 onClick={() => setIsMapOpenMobile(!isMapOpenMobile)}
                 className="flex w-full items-center justify-between text-left lg:cursor-default"
               >
+
                 <h2 className="flex items-center gap-2 text-lg font-bold text-[#0B4F32]">
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0B4F32] text-white">
                     <MapPin className="h-4 w-4" />
                   </span>
                   Notre localisation
                 </h2>
+
                 <span className="lg:hidden">
                   {isMapOpenMobile ? (
                     <ChevronUp className="h-5 w-5 text-gray-500" />
@@ -387,6 +453,7 @@ export default function ContactPage() {
                     <ChevronDown className="h-5 w-5 text-gray-500" />
                   )}
                 </span>
+
               </button>
 
               <div
@@ -394,7 +461,9 @@ export default function ContactPage() {
                   isMapOpenMobile ? "block" : "hidden"
                 } lg:block`}
               >
+
                 <div className="relative h-64 w-full overflow-hidden rounded-lg border border-gray-200">
+
                   <iframe
                     title="Localisation Centre WARADY - Avenue du 10 octobre, N'Djaména"
                     src="https://www.google.com/maps?q=Avenue+du+10+octobre,+N'Djamena,+Tchad&output=embed"
@@ -402,6 +471,7 @@ export default function ContactPage() {
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                   />
+
                 </div>
 
                 <a
@@ -413,9 +483,11 @@ export default function ContactPage() {
                   Voir sur Google Maps
                   <ArrowRight className="h-4 w-4" />
                 </a>
+
               </div>
             </div>
           </div>
+
         </div>
       </section>
     </main>

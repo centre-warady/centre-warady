@@ -176,53 +176,22 @@ export default function ActualitesPage() {
     <main className="min-h-screen bg-[#FAF7F0] text-gray-800">
       {/* ================= HERO ACTUALITÉS ================= */}
       <section className="relative overflow-hidden bg-[#0B4F32]">
-        {/* Liseré jaune-or oblique (Desktop) */}
-        <div
-          aria-hidden="true"
-          style={{
-            clipPath: "polygon(10% 0, 100% 0, 100% 100%, 0% 100%)",
-          }}
-          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[63%] bg-[#F4C430] md:block lg:w-[60%]"
+        {/* Image de fond sur toute la largeur */}
+        <img
+          src="/images/hospitality-teams.jpg"
+          alt="Équipe et formations du Centre WARADY"
+          className="absolute inset-0 h-full w-full object-cover object-right md:object-center"
         />
 
-        {/* Photo nette en arrière-plan à droite avec découpe oblique (Desktop) */}
-        <div
-          style={{
-            clipPath: "polygon(11.3% 0, 100% 0, 100% 100%, 1.3% 100%)",
-          }}
-          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[63%] md:block lg:w-[60%]"
-        >
-          <img
-            src="/images/hospitality-teams.jpg"
-            alt="Équipe et formations du Centre WARADY"
-            className="h-full w-full object-cover object-top"
-          />
-        </div>
-
-        {/* Version Mobile : séparation oblique jaune-or + image nette à droite */}
+        {/* Dégradé vert foncé progressif de la gauche (opaque) vers la droite (transparent) */}
         <div
           aria-hidden="true"
-          style={{
-            clipPath: "polygon(22% 0, 100% 0, 100% 100%, 0% 100%)",
-          }}
-          className="pointer-events-none absolute inset-y-0 right-0 w-[44%] bg-[#F4C430] md:hidden"
+          className="absolute inset-0 bg-gradient-to-r from-[#0B4F32] via-[#0B4F32]/90 to-[#0B4F32]/20"
         />
-        <div
-          style={{
-            clipPath: "polygon(24.5% 0, 100% 0, 100% 100%, 2.5% 100%)",
-          }}
-          className="pointer-events-none absolute inset-y-0 right-0 w-[44%] md:hidden"
-        >
-          <img
-            src="/images/hospitality-teams.jpg"
-            alt="Équipe et formations du Centre WARADY"
-            className="h-full w-full object-cover object-top"
-          />
-        </div>
 
-        {/* Texte à gauche */}
-        <div className="relative z-10 mx-auto max-w-7xl px-6 py-10 md:px-10 lg:py-14">
-          <div className="max-w-[58%] md:max-w-md lg:max-w-lg">
+        {/* Contenu texte à gauche */}
+        <div className="relative z-10 mx-auto max-w-7xl px-6 py-12 md:px-10 lg:py-16">
+          <div className="max-w-xl">
             <nav
               aria-label="Fil d'Ariane"
               className="mb-3 flex items-center gap-1.5 text-xs font-medium text-white/90"
@@ -238,7 +207,7 @@ export default function ActualitesPage() {
               <span className="font-semibold text-white">Actualités</span>
             </nav>
 
-            <h1 className="text-2xl font-extrabold leading-tight text-white sm:text-4xl lg:text-[40px]">
+            <h1 className="text-2xl font-extrabold leading-tight text-white sm:text-4xl lg:text-[42px]">
               Actualités et événements
               <br />
               du <span className="text-[#F4C430]">Centre WARADY</span>

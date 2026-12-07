@@ -30,6 +30,14 @@ interface GalleryItem {
   image: string;
 }
 
+// Les images générées à intégrer (ou hébergées localement dans votre dossier public/images/)
+const IMAGES = {
+  hero: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1400&q=80", // Ou image globale du groupe
+  ateliers: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80", // Cuisine active
+  stages: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80", // Réception hôtelière
+  evenements: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80", // Cérémonie
+};
+
 const DAILY_CARDS = [
   {
     id: "ateliers",
@@ -38,7 +46,7 @@ const DAILY_CARDS = [
       "Des séances pratiques en cuisine, pâtisserie et service en salle.",
     icon: ChefHat,
     href: "/formations",
-    image: "/images/vie-ateliers-pratiques.jpg",
+    image: "/images/vie-ateliers-pratiques.jpg", // Image du milieu à gauche (atelier cuisine)
   },
   {
     id: "stages",
@@ -47,7 +55,7 @@ const DAILY_CARDS = [
       "Une immersion en entreprise pour une meilleure insertion.",
     icon: Building2,
     href: "/admissions",
-    image: "/images/vie-stages-professionnels.jpg",
+    image: "/images/vie-stages-professionnels.jpg", // Image du milieu à droite (réception hôtelière)
   },
   {
     id: "evenements",
@@ -56,7 +64,7 @@ const DAILY_CARDS = [
       "Des activités enrichissantes tout au long de l'année.",
     icon: Trophy,
     href: "/actualites",
-    image: "/images/vie-evenements-ceremonies.jpg",
+    image: "/images/vie-evenements-ceremonies.jpg", // Image en bas à gauche (remise de diplômes)
   },
 ];
 
@@ -65,31 +73,31 @@ const GALLERY_ITEMS: GalleryItem[] = [
     id: 1,
     title: "Démonstration culinaire en cuisine d'application",
     category: "ateliers",
-    image: "/images/galerie-atelier-1.jpg",
+    image: "/images/galerie-atelier-1.jpg", // Image du milieu à gauche (cuisine active)
   },
   {
     id: 2,
     title: "Accueil et gestion hôtelière",
     category: "stages",
-    image: "/images/galerie-stage-2.jpg",
+    image: "/images/galerie-stage-2.jpg", // Image du milieu à droite (accueil hôtel)
   },
   {
     id: 3,
     title: "Promotion des apprenants en tenue de service",
     category: "vie-etudiante",
-    image: "/images/galerie-etudiants-3.jpg",
+    image: "/images/galerie-etudiants-3.jpg", // Image en bas à gauche (étudiants en costume noir et blanc)
   },
   {
     id: 4,
     title: "Cérémonie de remise d'attestations",
     category: "evenements",
-    image: "/images/galerie-evenement-4.jpg",
+    image: "/images/galerie-evenement-4.jpg", // Image en bas à gauche (remise de diplômes)
   },
   {
     id: 5,
     title: "Dressage d'assiette et arts de la table",
     category: "ateliers",
-    image: "/images/galerie-atelier-5.jpg",
+    image: "/images/galerie-atelier-5.jpg", // Image de droite en gros plan (dressage de l'assiette)
   },
 ];
 
@@ -120,46 +128,22 @@ export default function VieAuCentrePage() {
     <main className="min-h-screen bg-[#FAF7F0] text-gray-800 antialiased">
       {/* ================= HERO VIE AU CENTRE ================= */}
       <section className="relative overflow-hidden bg-[#0B4F32]">
-        {/* Photo nette à droite (Desktop) */}
-        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[62%] md:block">
-          <img
-            src="/images/hospitality-teams.jpg"
-            alt="Vie pratique et formation au Centre WARADY"
-            className="h-full w-full object-cover object-top"
-          />
-        </div>
-
-        {/* Fin liseré oblique jaune-or (Desktop) */}
-        <div
-          aria-hidden="true"
-          style={{
-            clipPath: "polygon(0 0, 44.5% 0, 34.5% 100%, 0 100%)",
-          }}
-          className="pointer-events-none absolute inset-0 hidden bg-[#F4C430] md:block"
+        {/* Image de fond sur toute la largeur */}
+        <img
+          src="/images/hospitality-teams.jpg"
+          alt="Vie pratique et formation au Centre WARADY"
+          className="absolute inset-0 h-full w-full object-cover object-right md:object-center"
         />
 
-        {/* Bloc vert profond oblique à gauche (Desktop) */}
+        {/* Dégradé vert foncé progressif de la gauche (opaque) vers la droite (transparent) */}
         <div
           aria-hidden="true"
-          style={{
-            clipPath: "polygon(0 0, 43% 0, 33% 100%, 0 100%)",
-          }}
-          className="pointer-events-none absolute inset-0 hidden bg-[#0B4F32] md:block"
+          className="absolute inset-0 bg-gradient-to-r from-[#0B4F32] via-[#0B4F32]/90 to-[#0B4F32]/20"
         />
-
-        {/* Version Mobile : fond vert à gauche + image nette à droite */}
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-[44%] md:hidden">
-          <img
-            src="/images/hospitality-teams.jpg"
-            alt="Vie pratique et formation au Centre WARADY"
-            className="h-full w-full object-cover object-top"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0B4F32] via-[#0B4F32]/30 to-transparent" />
-        </div>
 
         {/* Contenu texte à gauche */}
-        <div className="relative z-10 mx-auto max-w-7xl px-6 py-10 md:px-10 lg:py-14">
-          <div className="max-w-[58%] md:max-w-md lg:max-w-lg">
+        <div className="relative z-10 mx-auto max-w-7xl px-6 py-12 md:px-10 lg:py-16">
+          <div className="max-w-xl">
             <nav
               aria-label="Fil d'Ariane"
               className="mb-3 flex items-center gap-1.5 text-xs font-medium text-white/90"
@@ -287,13 +271,18 @@ export default function VieAuCentrePage() {
             {visibleGallery.map((photo) => (
               <div
                 key={photo.id}
-                className="group overflow-hidden rounded-lg border border-gray-100 bg-[#FAF9F6]"
+                className="group relative overflow-hidden rounded-lg border border-gray-100 bg-[#FAF9F6]"
               >
                 <img
                   src={photo.image}
                   alt={photo.title}
                   className="aspect-[4/3] w-full object-cover object-top transition duration-300 group-hover:scale-105"
                 />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/40 to-transparent p-2.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <p className="text-[11px] font-medium leading-tight text-white">
+                    {photo.title}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
