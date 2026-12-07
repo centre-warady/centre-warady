@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import MobileMenu from "./MobileMenu";
 
 const navigation = [
@@ -111,7 +114,6 @@ function SocialIcons() {
           <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.1H7v3.2h2.8V21h3.7Z" />
         </svg>
       </span>
-
       <span aria-label="YouTube" title="YouTube">
         <svg
           viewBox="0 0 24 24"
@@ -119,10 +121,9 @@ function SocialIcons() {
           fill="currentColor"
           aria-hidden="true"
         >
-          <path d="M23 7.1a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.9 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9ZM9.5 15.5v-7l6 3.5-6 3.5Z" />
+          <path d="M23 7.1a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.9 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.9ZM9.5 15.5v-7l6 3.5-6 3.5Z" />
         </svg>
       </span>
-
       <span aria-label="LinkedIn" title="LinkedIn">
         <svg
           viewBox="0 0 24 24"
@@ -138,6 +139,16 @@ function SocialIcons() {
 }
 
 export default function Header() {
+  const pathname = usePathname();
+
+  const isActive = (href: string) => {
+    if (href === "/") {
+      return pathname === "/";
+    }
+
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
   return (
     <header className="relative z-40 w-full">
       {/* Bandeau supérieur */}
@@ -165,7 +176,6 @@ export default function Header() {
               contact@warady.td
             </a>
           </div>
-
           <SocialIcons />
         </div>
       </div>
@@ -194,18 +204,25 @@ export default function Header() {
             aria-label="Navigation principale"
             className="hidden items-center gap-1 lg:flex"
           >
-            {navigation.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`flex items-center gap-1 rounded-full px-3 py-3 text-[12px] font-bold text-[#172B23] transition-colors hover:bg-[#073B2E] hover:text-white ${
-                  item.href === "/" ? "bg-[#073B2E] text-white" : ""
-                }`}
-              >
-                {item.label}
-                {item.dropdown && <ChevronDownIcon />}
-              </Link>
-            ))}
+            {navigation.map((item) => {
+              const active = isActive(item.href);
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`flex items-center gap-1 rounded-full px-3 py-3 text-[12px] font-bold transition-colors ${
+                    active
+                      ? "bg-[#073B2E] text-white"
+                      : "text-[#172B23] hover:bg-[#073B2E] hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                  {item.dropdown && <ChevronDownIcon />}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Préinscription */}
