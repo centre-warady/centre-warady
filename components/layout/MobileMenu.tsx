@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const navigation = [
   { label: "Accueil", href: "/" },
@@ -67,6 +68,15 @@ function GraduationCapIcon() {
 
 export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+
+  const isActive = (href: string) => {
+    if (href === "/") {
+      return pathname === "/";
+    }
+
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   return (
     <div className="relative lg:hidden">
@@ -90,17 +100,26 @@ export default function MobileMenu() {
           className="absolute right-0 top-full z-50 mt-3 w-[min(18rem,calc(100vw-2.5rem))] rounded-xl border border-[#E8E2D5] bg-white p-3 shadow-xl"
         >
           <ul className="flex flex-col">
-            {navigation.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={() => setIsOpen(false)}
-                  className="block rounded-lg px-4 py-3 text-sm font-semibold text-[#173F35] transition-colors hover:bg-[#F8F5EC] hover:text-[#A77A25]"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {navigation.map((item) => {
+              const active = isActive(item.href);
+
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={() => setIsOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    className={`block rounded-lg px-4 py-3 text-sm font-semibold transition-colors ${
+                      active
+                        ? "bg-[#073B2E] text-white"
+                        : "text-[#173F35] hover:bg-[#F8F5EC] hover:text-[#A77A25]"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
 
           {/* Bouton de préinscription */}
