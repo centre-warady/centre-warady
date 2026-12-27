@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import type { ElementType, FormEvent } from "react";
 import {
   Search,
   Plus,
@@ -16,14 +17,12 @@ import {
   Phone,
   MapPin,
   CalendarDays,
-  BookOpen,
   CheckCircle2,
   Clock3,
   ChevronDown,
   Save,
   BriefcaseBusiness,
   Award,
-  UserRound,
 } from "lucide-react";
 
 type TrainerStatus = "Actif" | "Inactif";
@@ -137,10 +136,15 @@ const emptyForm: TrainerForm = {
   description: "",
 };
 
+const inputClass =
+  "w-full rounded-xl border border-[#E8E1DA] bg-white px-4 py-3 text-sm text-[#582E23] outline-none transition placeholder:text-gray-400 focus:border-[#DB691C] focus:ring-2 focus:ring-[#DB691C]/10";
+
+const labelClass = "mb-2 block text-sm font-medium text-[#582E23]";
+
 function TrainerStatusBadge({ status }: { status: TrainerStatus }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${
+      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${
         status === "Actif"
           ? "border-emerald-200 bg-emerald-50 text-emerald-700"
           : "border-gray-200 bg-gray-100 text-gray-600"
@@ -157,25 +161,24 @@ function StatCard({
   value,
   description,
   icon: Icon,
-  color,
 }: {
   title: string;
   value: number;
   description: string;
-  icon: React.ElementType;
-  color: string;
+  icon: ElementType;
 }) {
   return (
-    <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="text-sm text-gray-500">{title}</p>
-          <p className="mt-2 text-3xl font-semibold text-[#252A27]">
+    <div className="rounded-2xl border border-[#E8E1DA] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-sm font-medium text-gray-500">{title}</p>
+          <p className="mt-3 text-3xl font-bold tracking-tight text-[#582E23]">
             {value.toString().padStart(2, "0")}
           </p>
           <p className="mt-2 text-xs text-gray-400">{description}</p>
         </div>
-        <div className={`rounded-xl p-3 ${color}`}>
+
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F47927]/10 text-[#DB691C]">
           <Icon size={21} />
         </div>
       </div>
@@ -194,7 +197,7 @@ function TrainerAvatar({
 }) {
   return (
     <div
-      className={`flex shrink-0 items-center justify-center rounded-full bg-[#073B2E]/10 font-semibold text-[#073B2E] ${
+      className={`flex shrink-0 items-center justify-center rounded-full bg-[#F47927]/10 font-bold text-[#DB691C] ${
         large ? "h-16 w-16 text-xl" : "h-11 w-11 text-sm"
       }`}
     >
@@ -259,7 +262,7 @@ export default function FormateursPage() {
     setShowForm(true);
   }
 
-  function saveTrainer(event: React.FormEvent<HTMLFormElement>) {
+  function saveTrainer(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     if (
@@ -332,31 +335,31 @@ export default function FormateursPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8F9F7] px-4 py-6 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F4F4F4] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <div className="mx-auto max-w-7xl space-y-7">
         {/* En-tête */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="mb-2 flex items-center gap-2 text-sm text-gray-400">
+            <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-gray-400 sm:text-sm">
               <span>Administration</span>
               <span>/</span>
-              <span className="font-medium text-[#073B2E]">Formateurs</span>
+              <span className="font-semibold text-[#DB691C]">Formateurs</span>
             </div>
 
-            <h1 className="text-2xl font-semibold text-[#252A27] sm:text-3xl">
+            <h1 className="text-2xl font-bold tracking-tight text-[#582E23] sm:text-3xl">
               Gestion des formateurs
             </h1>
 
-            <p className="mt-2 text-sm text-gray-500">
+            <p className="mt-2 text-sm leading-6 text-gray-500">
               Gérez les profils et les informations de vos formateurs.
             </p>
           </div>
 
           <button
             onClick={openCreateForm}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#073B2E] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#052D23]"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#DB691C] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#F47927] hover:shadow-md sm:w-auto"
           >
-            <Plus size={18} />
+            <Plus size={19} />
             Ajouter un formateur
           </button>
         </div>
@@ -368,37 +371,33 @@ export default function FormateursPage() {
             value={stats.total}
             description="Profils enregistrés"
             icon={Users}
-            color="bg-blue-50 text-blue-600"
           />
           <StatCard
             title="Formateurs actifs"
             value={stats.active}
             description="En activité"
             icon={UserCheck}
-            color="bg-emerald-50 text-emerald-600"
           />
           <StatCard
             title="Formateurs inactifs"
             value={stats.inactive}
             description="Non disponibles actuellement"
             icon={UserX}
-            color="bg-amber-50 text-amber-600"
           />
           <StatCard
             title="Formations couvertes"
             value={stats.formations}
             description="Avec au moins un formateur"
             icon={GraduationCap}
-            color="bg-purple-50 text-purple-600"
           />
         </div>
 
         {/* Liste des formateurs */}
-        <section className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
-          <div className="border-b border-gray-100 p-5 sm:p-6">
-            <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+        <section className="overflow-hidden rounded-2xl border border-[#E8E1DA] bg-white shadow-sm">
+          <div className="border-b border-[#EEE8E2] p-5 sm:p-6">
+            <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
               <div>
-                <h2 className="text-lg font-semibold text-[#252A27]">
+                <h2 className="text-lg font-bold text-[#582E23]">
                   Liste des formateurs
                 </h2>
                 <p className="mt-1 text-sm text-gray-500">
@@ -406,18 +405,18 @@ export default function FormateursPage() {
                 </p>
               </div>
 
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <div className="relative">
+              <div className="flex w-full flex-col gap-3 sm:flex-row xl:w-auto">
+                <div className="relative flex-1 xl:flex-none">
                   <Search
                     size={18}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"
                   />
                   <input
                     type="text"
                     value={search}
                     onChange={(event) => setSearch(event.target.value)}
                     placeholder="Rechercher un formateur..."
-                    className="w-full rounded-xl border border-gray-200 bg-white py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-[#073B2E] sm:w-64"
+                    className={`${inputClass} pl-10 sm:w-64`}
                   />
                 </div>
 
@@ -425,15 +424,16 @@ export default function FormateursPage() {
                   <select
                     value={activeFilter}
                     onChange={(event) => setActiveFilter(event.target.value)}
-                    className="w-full appearance-none rounded-xl border border-gray-200 bg-white px-4 py-2.5 pr-9 text-sm text-gray-600 outline-none focus:border-[#073B2E] sm:w-44"
+                    className={`${inputClass} appearance-none pr-10 sm:w-48`}
                   >
                     <option value="Tous">Tous les statuts</option>
                     <option value="Actif">Actifs</option>
                     <option value="Inactif">Inactifs</option>
                   </select>
+
                   <ChevronDown
-                    size={15}
-                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+                    size={16}
+                    className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400"
                   />
                 </div>
               </div>
@@ -441,7 +441,7 @@ export default function FormateursPage() {
           </div>
 
           {/* Filtres rapides */}
-          <div className="flex gap-2 overflow-x-auto border-b border-gray-100 px-5 py-4 sm:px-6">
+          <div className="flex gap-2 overflow-x-auto border-b border-[#EEE8E2] px-5 py-4 sm:px-6">
             {[
               { label: "Tous", count: stats.total },
               { label: "Actif", count: stats.active },
@@ -450,10 +450,10 @@ export default function FormateursPage() {
               <button
                 key={filter.label}
                 onClick={() => setActiveFilter(filter.label)}
-                className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium transition ${
+                className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold transition ${
                   activeFilter === filter.label
-                    ? "bg-[#073B2E] text-white"
-                    : "bg-gray-50 text-gray-500 hover:bg-gray-100"
+                    ? "bg-[#582E23] text-white shadow-sm"
+                    : "bg-[#F4F4F4] text-gray-500 hover:bg-[#F47927]/10 hover:text-[#DB691C]"
                 }`}
               >
                 {filter.label === "Tous"
@@ -461,6 +461,7 @@ export default function FormateursPage() {
                   : filter.label === "Actif"
                     ? "Actifs"
                     : "Inactifs"}
+
                 <span
                   className={`rounded-full px-1.5 py-0.5 text-[10px] ${
                     activeFilter === filter.label
@@ -474,11 +475,11 @@ export default function FormateursPage() {
             ))}
           </div>
 
-          {/* Tableau */}
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[900px] text-left">
-              <thead className="bg-gray-50/80">
-                <tr className="text-xs font-medium uppercase tracking-wide text-gray-400">
+          {/* Tableau pour ordinateur */}
+          <div className="hidden overflow-x-auto md:block">
+            <table className="w-full min-w-[850px] text-left">
+              <thead className="bg-[#F4F4F4]">
+                <tr className="text-xs font-semibold uppercase tracking-wide text-gray-400">
                   <th className="px-6 py-4">Formateur</th>
                   <th className="px-6 py-4">Spécialité</th>
                   <th className="px-6 py-4">Formation</th>
@@ -488,11 +489,11 @@ export default function FormateursPage() {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-[#EEE8E2]">
                 {filteredTrainers.map((trainer) => (
                   <tr
                     key={trainer.id}
-                    className="transition hover:bg-gray-50/70"
+                    className="transition hover:bg-[#F47927]/[0.035]"
                   >
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
@@ -500,8 +501,9 @@ export default function FormateursPage() {
                           firstName={trainer.firstName}
                           lastName={trainer.lastName}
                         />
+
                         <div>
-                          <p className="text-sm font-medium text-[#252A27]">
+                          <p className="text-sm font-semibold text-[#582E23]">
                             {trainer.firstName} {trainer.lastName}
                           </p>
                           <p className="mt-1 text-xs text-gray-400">
@@ -524,7 +526,7 @@ export default function FormateursPage() {
                     </td>
 
                     <td className="px-6 py-4">
-                      <p className="text-sm text-gray-600">
+                      <p className="text-sm font-medium text-[#582E23]">
                         {trainer.experience}
                       </p>
                     </td>
@@ -538,7 +540,8 @@ export default function FormateursPage() {
                         <button
                           onClick={() => setSelectedTrainer(trainer)}
                           title="Consulter le profil"
-                          className="rounded-lg border border-gray-200 p-2 text-gray-500 transition hover:border-[#073B2E] hover:bg-[#073B2E]/5 hover:text-[#073B2E]"
+                          aria-label={`Consulter ${trainer.firstName}`}
+                          className="rounded-lg border border-[#E8E1DA] p-2.5 text-gray-500 transition hover:border-[#DB691C] hover:bg-[#F47927]/10 hover:text-[#DB691C]"
                         >
                           <Eye size={16} />
                         </button>
@@ -546,7 +549,8 @@ export default function FormateursPage() {
                         <button
                           onClick={() => openEditForm(trainer)}
                           title="Modifier"
-                          className="rounded-lg border border-gray-200 p-2 text-gray-500 transition hover:border-[#C6A15B] hover:text-[#073B2E]"
+                          aria-label={`Modifier ${trainer.firstName}`}
+                          className="rounded-lg border border-[#E8E1DA] p-2.5 text-gray-500 transition hover:border-[#DB691C] hover:bg-[#F47927]/10 hover:text-[#DB691C]"
                         >
                           <Pencil size={16} />
                         </button>
@@ -554,7 +558,8 @@ export default function FormateursPage() {
                         <button
                           onClick={() => setShowDelete(trainer)}
                           title="Supprimer"
-                          className="rounded-lg border border-gray-200 p-2 text-gray-400 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                          aria-label={`Supprimer ${trainer.firstName}`}
+                          className="rounded-lg border border-[#E8E1DA] p-2.5 text-gray-400 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600"
                         >
                           <Trash2 size={16} />
                         </button>
@@ -564,21 +569,119 @@ export default function FormateursPage() {
                 ))}
               </tbody>
             </table>
-
-            {filteredTrainers.length === 0 && (
-              <div className="px-6 py-16 text-center">
-                <Users size={35} className="mx-auto text-gray-300" />
-                <p className="mt-3 font-medium text-gray-600">
-                  Aucun formateur trouvé
-                </p>
-                <p className="mt-1 text-sm text-gray-400">
-                  Essayez de modifier votre recherche ou votre filtre.
-                </p>
-              </div>
-            )}
           </div>
 
-          <div className="flex flex-col gap-2 border-t border-gray-100 px-5 py-4 text-xs text-gray-400 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          {/* Cartes pour mobile */}
+          <div className="grid gap-4 p-4 md:hidden">
+            {filteredTrainers.map((trainer) => (
+              <article
+                key={trainer.id}
+                className="rounded-2xl border border-[#E8E1DA] p-4 transition hover:border-[#F47927]/50"
+              >
+                <div className="flex items-start gap-3">
+                  <TrainerAvatar
+                    firstName={trainer.firstName}
+                    lastName={trainer.lastName}
+                  />
+
+                  <div className="min-w-0 flex-1">
+                    <h3 className="break-words text-sm font-bold text-[#582E23]">
+                      {trainer.firstName} {trainer.lastName}
+                    </h3>
+                    <p className="mt-1 break-all text-xs text-gray-400">
+                      {trainer.email}
+                    </p>
+                    <div className="mt-2">
+                      <TrainerStatusBadge status={trainer.status} />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-4 space-y-3 rounded-xl bg-[#F4F4F4] p-3">
+                  <div className="flex items-start gap-2">
+                    <Award
+                      size={15}
+                      className="mt-0.5 shrink-0 text-[#DB691C]"
+                    />
+                    <div>
+                      <p className="text-xs text-gray-400">Spécialité</p>
+                      <p className="text-sm font-medium text-[#582E23]">
+                        {trainer.specialty}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2">
+                    <GraduationCap
+                      size={15}
+                      className="mt-0.5 shrink-0 text-[#DB691C]"
+                    />
+                    <div>
+                      <p className="text-xs text-gray-400">Formation</p>
+                      <p className="text-sm font-medium text-[#582E23]">
+                        {trainer.formation}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2">
+                    <BriefcaseBusiness
+                      size={15}
+                      className="mt-0.5 shrink-0 text-[#DB691C]"
+                    />
+                    <div>
+                      <p className="text-xs text-gray-400">Expérience</p>
+                      <p className="text-sm font-medium text-[#582E23]">
+                        {trainer.experience}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-4 flex justify-end gap-2">
+                  <button
+                    onClick={() => setSelectedTrainer(trainer)}
+                    aria-label={`Consulter ${trainer.firstName}`}
+                    className="rounded-lg border border-[#E8E1DA] p-2.5 text-gray-500 hover:border-[#DB691C] hover:bg-[#F47927]/10 hover:text-[#DB691C]"
+                  >
+                    <Eye size={16} />
+                  </button>
+
+                  <button
+                    onClick={() => openEditForm(trainer)}
+                    aria-label={`Modifier ${trainer.firstName}`}
+                    className="rounded-lg border border-[#E8E1DA] p-2.5 text-gray-500 hover:border-[#DB691C] hover:bg-[#F47927]/10 hover:text-[#DB691C]"
+                  >
+                    <Pencil size={16} />
+                  </button>
+
+                  <button
+                    onClick={() => setShowDelete(trainer)}
+                    aria-label={`Supprimer ${trainer.firstName}`}
+                    className="rounded-lg border border-[#E8E1DA] p-2.5 text-gray-400 hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                  >
+                    <Trash2 size={16} />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {filteredTrainers.length === 0 && (
+            <div className="px-6 py-16 text-center">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F47927]/10 text-[#DB691C]">
+                <Users size={30} />
+              </div>
+              <p className="mt-4 font-semibold text-[#582E23]">
+                Aucun formateur trouvé
+              </p>
+              <p className="mt-1 text-sm text-gray-400">
+                Essayez de modifier votre recherche ou votre filtre.
+              </p>
+            </div>
+          )}
+
+          <div className="flex flex-col gap-2 border-t border-[#EEE8E2] px-5 py-4 text-xs text-gray-400 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <p>
               Affichage de {filteredTrainers.length} formateur(s) sur{" "}
               {trainers.length}
@@ -591,39 +694,41 @@ export default function FormateursPage() {
       {/* Formulaire d'ajout et de modification */}
       {showForm && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#24140F]/60 p-3 backdrop-blur-sm sm:p-5"
           onClick={() => setShowForm(false)}
         >
           <div
-            className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
+            className="my-auto max-h-[94vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-gray-100 p-6">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#EEE8E2] bg-white p-5 sm:p-6">
               <div>
-                <h2 className="text-xl font-semibold text-[#252A27]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#DB691C]">
+                  Centre WARADY
+                </span>
+                <h2 className="mt-1 text-lg font-bold text-[#582E23] sm:text-xl">
                   {editingTrainer
                     ? "Modifier le formateur"
                     : "Ajouter un formateur"}
                 </h2>
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 text-xs text-gray-500 sm:text-sm">
                   Renseignez les informations du formateur.
                 </p>
               </div>
 
               <button
                 onClick={() => setShowForm(false)}
-                className="rounded-lg p-2 text-gray-400 hover:bg-gray-100"
+                aria-label="Fermer"
+                className="rounded-xl bg-[#F4F4F4] p-2.5 text-gray-500 transition hover:bg-[#F47927]/10 hover:text-[#DB691C]"
               >
                 <X size={20} />
               </button>
             </div>
 
-            <form onSubmit={saveTrainer} className="space-y-5 p-6">
+            <form onSubmit={saveTrainer} className="space-y-5 p-5 sm:p-6">
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700">
-                    Prénom *
-                  </label>
+                  <label className={labelClass}>Prénom *</label>
                   <input
                     value={formData.firstName}
                     onChange={(event) =>
@@ -633,14 +738,12 @@ export default function FormateursPage() {
                       })
                     }
                     placeholder="Prénom du formateur"
-                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#073B2E]"
+                    className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700">
-                    Nom *
-                  </label>
+                  <label className={labelClass}>Nom *</label>
                   <input
                     value={formData.lastName}
                     onChange={(event) =>
@@ -650,14 +753,12 @@ export default function FormateursPage() {
                       })
                     }
                     placeholder="Nom du formateur"
-                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#073B2E]"
+                    className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700">
-                    Adresse email *
-                  </label>
+                  <label className={labelClass}>Adresse email *</label>
                   <input
                     type="email"
                     value={formData.email}
@@ -668,14 +769,12 @@ export default function FormateursPage() {
                       })
                     }
                     placeholder="exemple@email.com"
-                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#073B2E]"
+                    className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700">
-                    Téléphone *
-                  </label>
+                  <label className={labelClass}>Téléphone *</label>
                   <input
                     value={formData.phone}
                     onChange={(event) =>
@@ -685,14 +784,12 @@ export default function FormateursPage() {
                       })
                     }
                     placeholder="+235 ..."
-                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#073B2E]"
+                    className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700">
-                    Spécialité *
-                  </label>
+                  <label className={labelClass}>Spécialité *</label>
                   <input
                     value={formData.specialty}
                     onChange={(event) =>
@@ -702,14 +799,12 @@ export default function FormateursPage() {
                       })
                     }
                     placeholder="Ex. Cuisine professionnelle"
-                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#073B2E]"
+                    className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700">
-                    Formation enseignée
-                  </label>
+                  <label className={labelClass}>Formation enseignée</label>
                   <select
                     value={formData.formation}
                     onChange={(event) =>
@@ -718,7 +813,7 @@ export default function FormateursPage() {
                         formation: event.target.value,
                       })
                     }
-                    className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#073B2E]"
+                    className={inputClass}
                   >
                     <option>Cuisine & Pâtisserie</option>
                     <option>Réception & Hébergement</option>
@@ -728,8 +823,8 @@ export default function FormateursPage() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700">
-                    Années d'expérience *
+                  <label className={labelClass}>
+                    Années d&apos;expérience *
                   </label>
                   <input
                     value={formData.experience}
@@ -740,26 +835,24 @@ export default function FormateursPage() {
                       })
                     }
                     placeholder="Ex. 5 ans"
-                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#073B2E]"
+                    className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700">
-                    Ville *
-                  </label>
+                  <label className={labelClass}>Ville *</label>
                   <input
                     value={formData.city}
                     onChange={(event) =>
                       setFormData({ ...formData, city: event.target.value })
                     }
                     placeholder="Ex. N'Djamena"
-                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#073B2E]"
+                    className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700">
+                  <label className={labelClass}>
                     Date de prise de fonction
                   </label>
                   <input
@@ -771,14 +864,12 @@ export default function FormateursPage() {
                         startDate: event.target.value,
                       })
                     }
-                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#073B2E]"
+                    className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700">
-                    Statut
-                  </label>
+                  <label className={labelClass}>Statut</label>
                   <select
                     value={formData.status}
                     onChange={(event) =>
@@ -787,7 +878,7 @@ export default function FormateursPage() {
                         status: event.target.value as TrainerStatus,
                       })
                     }
-                    className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#073B2E]"
+                    className={inputClass}
                   >
                     <option value="Actif">Actif</option>
                     <option value="Inactif">Inactif</option>
@@ -796,9 +887,7 @@ export default function FormateursPage() {
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700">
-                  Présentation du formateur
-                </label>
+                <label className={labelClass}>Présentation du formateur</label>
                 <textarea
                   rows={4}
                   value={formData.description}
@@ -809,28 +898,28 @@ export default function FormateursPage() {
                     })
                   }
                   placeholder="Présentez son parcours, ses compétences et son expérience..."
-                  className="w-full resize-none rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#073B2E]"
+                  className={`${inputClass} resize-none`}
                 />
               </div>
 
               {formError && (
-                <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">
+                <p className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-600">
                   {formError}
                 </p>
               )}
 
-              <div className="flex flex-col-reverse gap-3 border-t border-gray-100 pt-5 sm:flex-row sm:justify-end">
+              <div className="flex flex-col-reverse gap-3 border-t border-[#EEE8E2] pt-5 sm:flex-row sm:justify-end">
                 <button
                   type="button"
                   onClick={() => setShowForm(false)}
-                  className="rounded-xl border border-gray-200 px-5 py-3 text-sm font-medium text-gray-600 hover:bg-gray-50"
+                  className="rounded-xl border border-[#E8E1DA] px-5 py-3 text-sm font-semibold text-gray-600 transition hover:bg-[#F4F4F4]"
                 >
                   Annuler
                 </button>
 
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#073B2E] px-5 py-3 text-sm font-medium text-white hover:bg-[#052D23]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#DB691C] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#F47927]"
                 >
                   <Save size={17} />
                   {editingTrainer
@@ -846,22 +935,23 @@ export default function FormateursPage() {
       {/* Détails du formateur */}
       {selectedTrainer && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#24140F]/60 p-3 backdrop-blur-sm sm:p-5"
           onClick={() => setSelectedTrainer(null)}
         >
           <div
-            className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
+            className="my-auto max-h-[94vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-start justify-between border-b border-gray-100 p-6">
-              <div className="flex items-center gap-4">
+            <div className="flex items-start justify-between gap-3 border-b border-[#EEE8E2] p-5 sm:p-6">
+              <div className="flex min-w-0 items-center gap-4">
                 <TrainerAvatar
                   firstName={selectedTrainer.firstName}
                   lastName={selectedTrainer.lastName}
                   large
                 />
-                <div>
-                  <h2 className="text-xl font-semibold text-[#252A27]">
+
+                <div className="min-w-0">
+                  <h2 className="break-words text-lg font-bold text-[#582E23] sm:text-xl">
                     {selectedTrainer.firstName} {selectedTrainer.lastName}
                   </h2>
                   <p className="mt-1 text-sm text-gray-500">
@@ -872,29 +962,33 @@ export default function FormateursPage() {
 
               <button
                 onClick={() => setSelectedTrainer(null)}
-                className="rounded-lg p-2 text-gray-400 hover:bg-gray-100"
+                aria-label="Fermer"
+                className="shrink-0 rounded-xl bg-[#F4F4F4] p-2 text-gray-500 transition hover:bg-[#F47927]/10 hover:text-[#DB691C]"
               >
                 <X size={20} />
               </button>
             </div>
 
-            <div className="space-y-6 p-6">
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-500">
+            <div className="space-y-6 p-5 sm:p-6">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-sm font-medium text-gray-500">
                   Statut professionnel
                 </span>
                 <TrainerStatusBadge status={selectedTrainer.status} />
               </div>
 
               <div>
-                <h3 className="mb-4 text-sm font-semibold text-[#252A27]">
+                <h3 className="mb-4 text-sm font-bold text-[#582E23]">
                   Informations personnelles
                 </h3>
 
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="flex gap-3">
-                    <Mail size={17} className="mt-0.5 text-gray-400" />
-                    <div>
+                  <div className="flex min-w-0 gap-3">
+                    <Mail
+                      size={17}
+                      className="mt-0.5 shrink-0 text-[#DB691C]"
+                    />
+                    <div className="min-w-0">
                       <p className="text-xs text-gray-400">Email</p>
                       <p className="mt-1 break-all text-sm text-gray-700">
                         {selectedTrainer.email}
@@ -903,7 +997,10 @@ export default function FormateursPage() {
                   </div>
 
                   <div className="flex gap-3">
-                    <Phone size={17} className="mt-0.5 text-gray-400" />
+                    <Phone
+                      size={17}
+                      className="mt-0.5 shrink-0 text-[#DB691C]"
+                    />
                     <div>
                       <p className="text-xs text-gray-400">Téléphone</p>
                       <p className="mt-1 text-sm text-gray-700">
@@ -913,7 +1010,10 @@ export default function FormateursPage() {
                   </div>
 
                   <div className="flex gap-3">
-                    <MapPin size={17} className="mt-0.5 text-gray-400" />
+                    <MapPin
+                      size={17}
+                      className="mt-0.5 shrink-0 text-[#DB691C]"
+                    />
                     <div>
                       <p className="text-xs text-gray-400">Ville</p>
                       <p className="mt-1 text-sm text-gray-700">
@@ -923,7 +1023,10 @@ export default function FormateursPage() {
                   </div>
 
                   <div className="flex gap-3">
-                    <CalendarDays size={17} className="mt-0.5 text-gray-400" />
+                    <CalendarDays
+                      size={17}
+                      className="mt-0.5 shrink-0 text-[#DB691C]"
+                    />
                     <div>
                       <p className="text-xs text-gray-400">
                         Date de prise de fonction
@@ -936,47 +1039,50 @@ export default function FormateursPage() {
                 </div>
               </div>
 
-              <div className="border-t border-gray-100 pt-5">
-                <h3 className="mb-3 text-sm font-semibold text-[#252A27]">
+              <div className="border-t border-[#EEE8E2] pt-5">
+                <h3 className="mb-3 text-sm font-bold text-[#582E23]">
                   Informations professionnelles
                 </h3>
 
-                <div className="grid grid-cols-2 gap-4 rounded-xl bg-gray-50 p-4">
+                <div className="grid grid-cols-2 gap-4 rounded-xl bg-[#F4F4F4] p-4">
                   <div>
                     <p className="text-xs text-gray-400">Spécialité</p>
-                    <p className="mt-1 text-sm font-medium text-gray-700">
+                    <p className="mt-1 text-sm font-semibold text-[#582E23]">
                       {selectedTrainer.specialty}
                     </p>
                   </div>
+
                   <div>
                     <p className="text-xs text-gray-400">Formation</p>
-                    <p className="mt-1 text-sm font-medium text-gray-700">
+                    <p className="mt-1 text-sm font-semibold text-[#582E23]">
                       {selectedTrainer.formation}
                     </p>
                   </div>
+
                   <div>
                     <p className="text-xs text-gray-400">Expérience</p>
-                    <p className="mt-1 text-sm font-medium text-gray-700">
+                    <p className="mt-1 text-sm font-semibold text-[#582E23]">
                       {selectedTrainer.experience}
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="border-t border-gray-100 pt-5">
-                <h3 className="mb-3 text-sm font-semibold text-[#252A27]">
+              <div className="border-t border-[#EEE8E2] pt-5">
+                <h3 className="mb-3 text-sm font-bold text-[#582E23]">
                   Présentation
                 </h3>
-                <p className="rounded-xl bg-gray-50 p-4 text-sm leading-6 text-gray-600">
+
+                <p className="rounded-xl bg-[#F4F4F4] p-4 text-sm leading-6 text-gray-600">
                   {selectedTrainer.description ||
                     "Aucune présentation renseignée."}
                 </p>
               </div>
 
-              <div className="flex flex-col gap-3 border-t border-gray-100 pt-5 sm:flex-row">
+              <div className="flex flex-col gap-3 border-t border-[#EEE8E2] pt-5 sm:flex-row">
                 <button
                   onClick={() => toggleStatus(selectedTrainer)}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 py-3 text-sm font-medium text-gray-600 hover:bg-gray-50"
+                  className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#E8E1DA] px-4 py-3 text-sm font-semibold text-[#582E23] transition hover:border-[#DB691C] hover:bg-[#F47927]/10 hover:text-[#DB691C]"
                 >
                   {selectedTrainer.status === "Actif" ? (
                     <>
@@ -993,7 +1099,7 @@ export default function FormateursPage() {
 
                 <button
                   onClick={() => openEditForm(selectedTrainer)}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#073B2E] px-4 py-3 text-sm font-medium text-white hover:bg-[#052D23]"
+                  className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#DB691C] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#F47927]"
                 >
                   <Pencil size={17} />
                   Modifier le profil
@@ -1006,35 +1112,35 @@ export default function FormateursPage() {
 
       {/* Confirmation de suppression */}
       {showDelete && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600">
-              <Trash2 size={23} />
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[#24140F]/60 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-2xl border border-[#E8E1DA] bg-white p-6 shadow-2xl">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-600">
+              <Trash2 size={24} />
             </div>
 
-            <h3 className="mt-4 text-center text-lg font-semibold text-[#252A27]">
+            <h3 className="mt-5 text-center text-lg font-bold text-[#582E23]">
               Supprimer ce formateur ?
             </h3>
 
             <p className="mt-2 text-center text-sm leading-6 text-gray-500">
               Voulez-vous vraiment supprimer le profil de{" "}
-              <strong>
+              <strong className="text-[#582E23]">
                 {showDelete.firstName} {showDelete.lastName}
               </strong>{" "}
               de la liste ?
             </p>
 
-            <div className="mt-6 flex gap-3">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <button
                 onClick={() => setShowDelete(null)}
-                className="flex-1 rounded-xl border border-gray-200 px-4 py-3 text-sm font-medium text-gray-600 hover:bg-gray-50"
+                className="flex-1 rounded-xl border border-[#E8E1DA] px-4 py-3 text-sm font-semibold text-gray-600 transition hover:bg-[#F4F4F4]"
               >
                 Annuler
               </button>
 
               <button
                 onClick={deleteTrainer}
-                className="flex-1 rounded-xl bg-red-600 px-4 py-3 text-sm font-medium text-white hover:bg-red-700"
+                className="flex-1 rounded-xl bg-red-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-red-700"
               >
                 Supprimer
               </button>

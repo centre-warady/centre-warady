@@ -18,27 +18,27 @@ import {
 // Les noms et descriptions pourront être remplacés par les informations réelles.
 const formateurs = [
   {
-    nom: "Formateur en cuisine",
-    specialite: "Formateur en cuisine",
+    nom: "Formatrice en cuisine",
+    specialite: "Formatrice en cuisine",
     description:
       "Spécialiste des arts culinaires et des techniques de préparation en cuisine.",
-    image: "/images/cuisine-patisserie.jpeg",
+    image: "/images/optimized/formatrice-cuisine.webp",
     Icon: ChefHat,
   },
   {
-    nom: "Formatrice en réception",
-    specialite: "Formatrice en réception et hébergement",
+    nom: "Formateur en réception",
+    specialite: "Formateur en réception et hébergement",
     description:
       "Spécialiste de l'accueil hôtelier, de la réception et de la gestion de l'hébergement.",
-    image: "/images/reception-hebergement.jpeg",
+    image: "/images/optimized/reception.webp",
     Icon: BedDouble,
   },
   {
-    nom: "Formateur en restaurant-bar",
-    specialite: "Formateur en restaurant-bar",
+    nom: "Formatrice en restaurant-bar",
+    specialite: "Formatrice en restaurant-bar",
     description:
       "Spécialiste du service en salle, de la restauration et des techniques de bar.",
-    image: "/images/restaurant-bar.jpg",
+    image: "/images/optimized/formatrice-restaurant-bar.webp",
     Icon: Utensils,
   },
 ];
@@ -66,140 +66,167 @@ export default function FormateursPage() {
   return (
     <main className="bg-[#F8F5EC] text-[#252A27]">
       {/* HERO */}
-      <section className="relative overflow-hidden bg-[#073B2E]">
-        <div className="relative min-h-[460px] lg:h-[360px]">
+      <section className="relative overflow-hidden bg-transparent lg:bg-[#582E23]">
+        <div className="relative min-h-[340px] sm:min-h-[390px] lg:h-[430px] lg:min-h-0">
           {/* Image du Hero */}
-          <div className="absolute inset-y-0 right-0 w-[38%] sm:w-[45%] lg:w-full">
+          <div className="absolute inset-0 w-full lg:inset-y-0 lg:right-0 lg:left-auto lg:w-full">
             <Image
-              src="/images/hero-warady.jpg"
+              src="/images/optimized/groupe-warady.webp"
               alt="Centre de formation WARADY"
               fill
               priority
               sizes="100vw"
-              className="object-cover object-center"
+              className="object-cover object-[center_40%]"
             />
           </div>
 
-          {/* Séparation courbe verte et dorée */}
+          {/* Séparation et voile responsive */}
           <svg
-            className="pointer-events-none absolute inset-0 z-10 hidden h-full w-full lg:block"
-            viewBox="0 0 1000 360"
+            className="pointer-events-none absolute inset-0 z-10 h-full w-full"
+            viewBox="0 0 1000 430"
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            <path d="M0 0 H500 C460 90 445 245 400 360 H0 Z" fill="#073B2E" />
-
+            {/* Mobile : voile marron sur toute la photo */}
+            <rect
+              className="lg:hidden"
+              width="1000"
+              height="430"
+              fill="#582E23"
+              fillOpacity="0.30"
+            />
+            {/* Ordinateur : panneau marron courbé */}
             <path
-              d="M500 0 C460 90 445 245 400 360 L414 360 C459 245 474 90 514 0 Z"
-              fill="#E8AD27"
+              className="hidden lg:block"
+              d="M0 0 H500 C460 110 445 290 400 430 H0 Z"
+              fill="#582E23"
+            />
+
+            {/* Ordinateur : séparation orange */}
+            <path
+              className="hidden lg:block"
+              d="M500 0 C460 110 445 290 400 430 L414 430 C459 290 474 110 514 0 Z"
+              fill="#DB691C"
             />
           </svg>
-
           {/* Texte du Hero */}
-          <div className="relative z-20 flex min-h-[360px] w-[62%] flex-col justify-center px-4 py-8 sm:w-[55%] sm:px-8 lg:h-full lg:min-h-0 lg:w-[48%] lg:px-12 xl:px-16">
-            <div className="mb-5 flex items-center gap-2 text-sm font-medium text-white">
-              <Link
-                href="/"
-                className="flex items-center gap-2 hover:text-[#E8AD27]"
-              >
+          <div className="relative z-20 flex min-h-[340px] w-full flex-col justify-center px-5 py-8 sm:min-h-[390px] sm:px-8 lg:h-full lg:min-h-0 lg:w-[48%] lg:px-12 xl:px-16">
+            {/* Fil d'Ariane */}
+            <div className="mb-6 flex items-center gap-2 text-xs font-medium text-white/80 sm:text-sm">
+              <Link href="/" className="transition-colors hover:text-[#F47927]">
                 Accueil
               </Link>
-              <span className="text-[#E8AD27]">&gt;</span>
-              <span>Formateurs</span>
+
+              <span className="text-[#F47927]">&gt;</span>
+
+              <span className="font-semibold text-white">Formateurs</span>
             </div>
 
+            {/* Titre */}
             <h1 className="text-3xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-6xl">
               Nos
-              <span className="block text-[#E8AD27]">Formateurs</span>
+              <span className="block text-[#F47927]">Formateurs</span>
             </h1>
 
-            <p className="mt-4 max-w-md text-sm font-semibold italic leading-relaxed text-white sm:text-lg lg:text-xl">
+            {/* Description */}
+            <p className="mt-5 max-w-md text-sm font-medium italic leading-relaxed text-white/90 sm:text-lg lg:text-xl">
               Une équipe pédagogique qualifiée
               <br />
               pour vous accompagner
             </p>
+
+            {/* Décoration */}
+            <div className="mt-7 h-1 w-16 rounded-full bg-[#DB691C]" />
           </div>
         </div>
       </section>
 
       {/* ÉQUIPE PÉDAGOGIQUE */}
-      <section className="px-4 py-12 sm:px-8 lg:px-12">
+      <section className="bg-[#F4F4F4] px-4 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-8 text-center">
-            <div className="flex items-center justify-center gap-3">
-              <span className="hidden h-px flex-1 max-w-[180px] bg-[#C6A15B] sm:block" />
-              <h2 className="text-2xl font-extrabold text-[#073B2E] sm:text-3xl">
-                Notre équipe pédagogique
-              </h2>
-              <span className="hidden h-px flex-1 max-w-[180px] bg-[#C6A15B] sm:block" />
-            </div>
+          {/* En-tête */}
+          <div className="mx-auto mb-10 max-w-2xl text-center">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#DB691C] sm:text-sm">
+              Notre équipe
+            </span>
 
-            <p className="mt-2 text-sm text-gray-700 sm:text-base">
-              Des professionnels passionnés au service de votre réussite
+            <h2 className="mt-3 text-2xl font-extrabold text-[#582E23] sm:text-3xl lg:text-4xl">
+              Notre équipe pédagogique
+            </h2>
+
+            <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-[#DB691C]" />
+
+            <p className="mt-4 text-sm leading-7 text-[#666666] sm:text-base">
+              Des professionnels passionnés qui mettent leur savoir-faire et
+              leur expérience au service de votre réussite.
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {formateurs.map((formateur, index) => {
+          {/* Cartes des formateurs */}
+          <div className="grid gap-7 md:grid-cols-2 xl:grid-cols-3">
+            {formateurs.map((formateur) => {
               const Icon = formateur.Icon;
 
               return (
                 <article
                   key={formateur.nom}
-                  className="group overflow-hidden rounded-xl border border-[#E5DFD0] bg-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                  className="group overflow-hidden rounded-2xl border border-[#582E23]/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
                 >
-                  <div className="grid min-h-[260px] grid-cols-[40%_60%]">
-                    {/* Photo */}
-                    <div className="relative min-h-full overflow-hidden">
-                      <Image
-                        src={formateur.image}
-                        alt={formateur.nom}
-                        fill
-                        sizes="(max-width: 768px) 40vw, 250px"
-                        className="object-cover transition duration-500 group-hover:scale-105"
-                      />
+                  {/* Photo */}
+                  <div className="relative h-[280px] overflow-hidden sm:h-[320px]">
+                    <Image
+                      src={formateur.image}
+                      alt={formateur.nom}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                      className="h-full w-full object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-105"
+                    />
+
+                    {/* Badge spécialité */}
+                    <div className="absolute bottom-4 left-4 inline-flex max-w-[90%] items-center gap-2 rounded-full bg-[#582E23]/95 px-4 py-2 text-xs font-semibold text-white shadow-lg sm:text-sm">
+                      <Icon size={17} className="shrink-0 text-[#F47927]" />
+                      <span>{formateur.specialite}</span>
                     </div>
+                  </div>
 
-                    {/* Informations */}
-                    <div className="flex flex-col justify-between p-4 sm:p-5">
-                      <div>
-                        <h3 className="text-base font-extrabold leading-snug text-[#073B2E] sm:text-lg">
-                          {formateur.nom}
-                        </h3>
+                  {/* Informations */}
+                  <div className="p-5 sm:p-6">
+                    <h3 className="text-lg font-extrabold text-[#582E23] sm:text-xl">
+                      {formateur.nom}
+                    </h3>
 
-                        <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#07513D] px-3 py-2 text-xs font-semibold text-white">
-                          <Icon size={17} />
-                          <span>{formateur.specialite}</span>
-                        </div>
+                    <p className="mt-3 min-h-[72px] text-sm leading-6 text-[#666666]">
+                      {formateur.description}
+                    </p>
 
-                        <p className="mt-4 text-sm leading-relaxed text-gray-700">
-                          {formateur.description}
-                        </p>
-                      </div>
+                    {/* Contacts à compléter */}
+                    <div className="mt-5 flex items-center gap-3 border-t border-[#582E23]/10 pt-4">
+                      <span
+                        title="Profil professionnel à compléter"
+                        className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F4F4F4] text-[#582E23]"
+                      >
+                        <BriefcaseBusiness size={17} />
+                      </span>
 
-                      {/* Contacts provisoires */}
-                      <div className="mt-5 flex items-center gap-3">
-                        <span
-                          title="Profil du formateur à compléter"
-                          className="flex h-9 w-9 items-center justify-center rounded-full bg-[#073B2E] text-white"
-                        >
-                          <BriefcaseBusiness size={17} />
-                        </span>
+                      <span
+                        title="Profil LinkedIn à compléter"
+                        className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F4F4F4] text-[#582E23]"
+                      >
+                        <LinkIcon size={17} />
+                      </span>
 
-                        <span
-                          title="LinkedIn à compléter"
-                          className="flex h-9 w-9 items-center justify-center rounded-full bg-[#073B2E] text-white"
-                        >
-                          <LinkIcon size={17} />
-                        </span>
+                      <a
+                        href="/contact"
+                        title="Envoyer un e-mail au Centre WARADY"
+                        aria-label="Contacter le Centre WARADY par e-mail"
+                        className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F4F4F4] text-[#582E23] transition-colors hover:bg-[#DB691C] hover:text-white"
+                      >
+                        <Mail size={17} />
+                      </a>
 
-                        <span
-                          title="Adresse e-mail à compléter"
-                          className="flex h-9 w-9 items-center justify-center rounded-full bg-[#073B2E] text-white"
-                        >
-                          <Mail size={17} />
-                        </span>
-                      </div>
+                      <span className="ml-auto text-xs font-semibold text-[#DB691C]">
+                        Équipe WARADY
+                      </span>
                     </div>
                   </div>
                 </article>
@@ -210,68 +237,79 @@ export default function FormateursPage() {
       </section>
 
       {/* NOTRE EXPERTISE */}
-      <section className="px-4 pb-10 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-7xl rounded-2xl bg-[#E4F0D5] px-5 py-8 sm:px-8">
-          <div className="text-center">
-            <h2 className="text-2xl font-extrabold text-[#073B2E] sm:text-3xl">
-              Notre expertise
-            </h2>
-            <p className="mt-1 text-sm text-gray-800 sm:text-base">
-              Un encadrement de qualité pour une formation réussie
-            </p>
-          </div>
+      <section className="bg-white px-4 py-12 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-7xl">
+          <div className="rounded-3xl bg-[#582E23] px-5 py-10 sm:px-10 lg:px-14">
+            {/* En-tête */}
+            <div className="mx-auto max-w-2xl text-center">
+              <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#F47927]">
+                Notre engagement
+              </span>
 
-          <div className="mt-7 grid grid-cols-2 gap-y-8 md:grid-cols-4">
-            {expertises.map((expertise, index) => {
-              const Icon = expertise.Icon;
+              <h2 className="mt-3 text-2xl font-extrabold text-white sm:text-3xl lg:text-4xl">
+                Un accompagnement au service de votre réussite
+              </h2>
 
-              return (
-                <div
-                  key={expertise.titre}
-                  className={`flex flex-col items-center justify-center px-3 text-center ${
-                    index % 2 === 0 ? "" : ""
-                  } md:border-l md:border-[#557461] md:first:border-l-0`}
-                >
-                  <Icon
-                    size={38}
-                    strokeWidth={2.2}
-                    className="text-[#073B2E]"
-                  />
+              <p className="mt-4 text-sm leading-7 text-white/80 sm:text-base">
+                Nous mettons l&apos;accent sur la qualité de l&apos;encadrement
+                et l&apos;accompagnement des apprenants tout au long de leur
+                formation.
+              </p>
+            </div>
 
-                  <h3 className="mt-3 max-w-[180px] text-sm font-semibold text-[#073B2E] sm:text-base">
-                    {expertise.titre}
-                  </h3>
-                </div>
-              );
-            })}
+            {/* Expertises */}
+            <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-9 md:grid-cols-4 md:gap-6">
+              {expertises.map((expertise) => {
+                const Icon = expertise.Icon;
+
+                return (
+                  <div
+                    key={expertise.titre}
+                    className="flex flex-col items-center text-center"
+                  >
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-[#F47927] ring-1 ring-white/15">
+                      <Icon size={32} strokeWidth={1.8} />
+                    </div>
+
+                    <h3 className="mt-4 max-w-[190px] text-sm font-bold leading-6 text-white sm:text-base">
+                      {expertise.titre}
+                    </h3>
+
+                    <div className="mt-3 h-1 w-10 rounded-full bg-[#DB691C]" />
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
       {/* APPEL À L'ACTION */}
-      <section className="px-4 pb-10 sm:px-8 lg:px-12">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 rounded-2xl bg-[#073B2E] px-6 py-7 text-white sm:flex-row sm:px-10">
-          <div className="flex items-center gap-5">
-            <Users
-              size={54}
-              strokeWidth={1.8}
-              className="shrink-0 text-white"
-            />
+      <section className="bg-[#F4F4F4] px-4 py-12 sm:px-8 lg:px-12">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-7 overflow-hidden rounded-3xl bg-[#582E23] px-6 py-9 text-center text-white sm:px-10 md:flex-row md:text-left lg:px-14">
+          {/* Texte */}
+          <div className="flex max-w-2xl flex-col items-center gap-4 sm:flex-row md:items-center">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-[#F47927]">
+              <Users size={34} strokeWidth={1.8} />
+            </div>
 
             <div>
-              <h2 className="text-xl font-extrabold sm:text-2xl">
-                Rejoignez une équipe d&apos;excellence !
+              <h2 className="text-xl font-extrabold sm:text-2xl lg:text-3xl">
+                Construisez votre avenir professionnel avec WARADY !
               </h2>
 
-              <p className="mt-1 text-sm italic text-white/90 sm:text-base">
-                Apprenez aux côtés de formateurs expérimentés et passionnés.
+              <p className="mt-2 text-sm leading-6 text-white/80 sm:text-base">
+                Découvrez nos formations et développez les compétences
+                nécessaires pour réussir dans les métiers de l&apos;hôtellerie
+                et de la restauration.
               </p>
             </div>
           </div>
 
+          {/* Bouton */}
           <Link
             href="/formations"
-            className="inline-flex shrink-0 items-center gap-3 rounded-full bg-[#E8AD27] px-6 py-3 font-bold text-[#252A27] shadow-md transition hover:bg-[#F3BE42]"
+            className="inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-[#DB691C] px-7 py-3.5 text-sm font-bold text-white shadow-md transition-all duration-300 hover:bg-[#F47927] hover:shadow-lg"
           >
             Découvrir nos formations
             <ArrowRight size={19} />

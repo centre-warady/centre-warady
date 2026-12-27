@@ -20,7 +20,7 @@ function LocationIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="h-4 w-4"
+      className="h-4 w-4 shrink-0"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.8"
@@ -36,7 +36,7 @@ function PhoneIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="h-4 w-4"
+      className="h-4 w-4 shrink-0"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.8"
@@ -53,7 +53,7 @@ function MailIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="h-4 w-4"
+      className="h-4 w-4 shrink-0"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.8"
@@ -103,8 +103,16 @@ function GraduationCapIcon() {
 
 function SocialIcons() {
   return (
-    <div className="flex items-center gap-3">
-      <span aria-label="Facebook" title="Facebook">
+    <div className="flex items-center gap-4 text-white">
+      {/* Facebook */}
+      <a
+        href="https://www.facebook.com/waradys"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Facebook du Centre WARADY"
+        title="Facebook"
+        className="transition-colors hover:text-[#F47927]"
+      >
         <svg
           viewBox="0 0 24 24"
           className="h-4 w-4"
@@ -113,27 +121,36 @@ function SocialIcons() {
         >
           <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.1H7v3.2h2.8V21h3.7Z" />
         </svg>
-      </span>
-      <span aria-label="YouTube" title="YouTube">
+      </a>
+
+      {/* WhatsApp */}
+      <a
+        href="https://wa.me/23566326442"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contacter WARADY sur WhatsApp"
+        title="WhatsApp"
+        className="transition-colors hover:text-[#F47927]"
+      >
         <svg
           viewBox="0 0 24 24"
           className="h-4 w-4"
           fill="currentColor"
           aria-hidden="true"
         >
-          <path d="M23 7.1a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.9 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.9ZM9.5 15.5v-7l6 3.5-6 3.5Z" />
+          <path d="M20.5 3.5A11.8 11.8 0 0 0 3.1 19.2L1.5 22.5l3.5-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 20a9.5 9.5 0 0 1-4.8-1.3l-.3-.2-2.1 1 1-2-.2-.3A9.5 9.5 0 1 1 12 20Zm5.2-7.1c-.3-.2-1.6-.8-1.8-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1-.3.2-.6.1a7.4 7.4 0 0 1-2.2-1.4 8.2 8.2 0 0 1-1.5-1.9c-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.6-1.4-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.3 3.9 2.5 1.1 2.5.7 3 .7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z" />
         </svg>
-      </span>
-      <span aria-label="LinkedIn" title="LinkedIn">
-        <svg
-          viewBox="0 0 24 24"
-          className="h-4 w-4"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path d="M5.2 3a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4ZM3.3 9h3.8v12H3.3V9Zm6.2 0h3.6v1.6h.1A4 4 0 0 1 16.8 8c3.9 0 4.6 2.5 4.6 5.7V21h-3.8v-6.5c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V21H9.5V9Z" />
-        </svg>
-      </span>
+      </a>
+
+      {/* Téléphone */}
+      <a
+        href="tel:+23591719798"
+        aria-label="Appeler le Centre WARADY"
+        title="Téléphone"
+        className="transition-colors hover:text-[#F47927]"
+      >
+        <PhoneIcon />
+      </a>
     </div>
   );
 }
@@ -151,51 +168,52 @@ export default function Header() {
 
   return (
     <header className="relative z-40 w-full">
-      {/* Bandeau supérieur */}
-      <div className="hidden bg-[#073B2E] text-white md:block">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-2 text-xs lg:px-10">
-          <div className="flex items-center gap-7">
+      {/* Bandeau supérieur officiel */}
+      <div className="hidden bg-[#582E23] text-white md:block">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-6 py-2 text-xs lg:px-10">
+          <div className="flex items-center gap-6">
             <span className="flex items-center gap-2">
               <LocationIcon />
-              Chagoua, 7e Arr., N&apos;Djamena, Tchad
+              Chagoua, N&apos;Djaména, Tchad
             </span>
 
             <a
-              href="tel:+23566000000"
-              className="flex items-center gap-2 transition-colors hover:text-[#E8BD63]"
+              href="tel:+23566326442"
+              className="flex items-center gap-2 transition-colors hover:text-[#F47927]"
             >
               <PhoneIcon />
-              +235 66 00 00 00
+              +235 66 32 64 42
             </a>
 
             <a
-              href="mailto:contact@warady.td"
-              className="flex items-center gap-2 transition-colors hover:text-[#E8BD63]"
+              href="mailto:warady2020@gmail.com"
+              className="flex items-center gap-2 transition-colors hover:text-[#F47927]"
             >
               <MailIcon />
-              contact@warady.td
+              warady2020@gmail.com
             </a>
           </div>
+
           <SocialIcons />
         </div>
       </div>
 
       {/* Navigation principale */}
-      <div className="border-b border-[#EDE9DF] bg-white">
-        <div className="mx-auto flex min-h-[88px] max-w-[1440px] items-center justify-between gap-5 px-5 py-2 lg:px-10">
+      <div className="border-b border-[#F4F4F4] bg-white">
+        <div className="mx-auto flex min-h-[96px] max-w-[1440px] items-center justify-between gap-4 px-5 py-3 lg:px-10">
           {/* Logo officiel */}
           <Link
             href="/"
             aria-label="Centre de Formation WARADY - Accueil"
-            className="shrink-0"
+            className="flex shrink-0 items-center"
           >
             <Image
-              src="/logos/logo-warady.jpeg"
+              src="/logos/logo-warady-second.svg"
               alt="WARADY - Centre de Formation"
               width={220}
               height={228}
               priority
-              className="h-[68px] w-auto object-contain sm:h-[76px]"
+              className="h-[32px] w-[65px] object-contain sm:h-[82px] sm:w-[130px]"
             />
           </Link>
 
@@ -212,10 +230,10 @@ export default function Header() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`flex items-center gap-1 rounded-full px-3 py-3 text-[12px] font-bold transition-colors ${
+                  className={`flex items-center gap-1 rounded-full px-3 py-3 text-[12px] font-semibold transition-colors ${
                     active
-                      ? "bg-[#073B2E] text-white"
-                      : "text-[#172B23] hover:bg-[#073B2E] hover:text-white"
+                      ? "bg-[#582E23] text-white"
+                      : "text-[#582E23] hover:bg-[#F4F4F4] hover:text-[#DB691C]"
                   }`}
                 >
                   {item.label}
@@ -228,7 +246,7 @@ export default function Header() {
           {/* Préinscription */}
           <Link
             href="/admissions"
-            className="hidden shrink-0 items-center gap-2 rounded-full bg-[#E8AD27] px-5 py-3 text-xs font-extrabold text-[#172B23] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#F2BD43] lg:flex"
+            className="hidden shrink-0 items-center gap-2 rounded-full bg-[#DB691C] px-5 py-3 text-xs font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#F47927] lg:flex"
           >
             <GraduationCapIcon />
             Préinscription

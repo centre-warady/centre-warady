@@ -44,15 +44,15 @@ export default function PedagogySection() {
       <div className="mx-auto max-w-7xl">
         {/* En-tête */}
         <div className="mx-auto mb-14 max-w-3xl text-center">
-          <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#C6A15B]">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#DB691C] sm:text-sm">
             Notre approche pédagogique
           </span>
 
-          <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#073B2E] sm:text-4xl md:text-5xl">
+          <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#582E23] sm:text-4xl md:text-5xl">
             Apprendre, pratiquer et réussir
           </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#252A27]/75 sm:text-base">
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#444444] sm:text-base">
             Nous privilégions une approche pédagogique qui associe les
             connaissances théoriques à la pratique afin de préparer les
             apprenants aux exigences de leur futur métier.
@@ -60,30 +60,32 @@ export default function PedagogySection() {
         </div>
 
         {/* Étapes pédagogiques */}
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {pedagogySteps.map((step) => {
             const Icon = step.icon;
 
             return (
               <article
                 key={step.number}
-                className="group relative rounded-2xl border border-[#073B2E]/10 bg-[#F8F5EC]/50 p-6 transition-all duration-300 hover:-translate-y-2 hover:border-[#C6A15B] hover:shadow-lg"
+                className="group relative overflow-hidden rounded-2xl border border-[#582E23]/10 bg-[#F4F4F4] p-6 transition-all duration-300 hover:-translate-y-2 hover:border-[#DB691C]/50 hover:bg-white hover:shadow-xl"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#073B2E] text-white transition-colors duration-300 group-hover:bg-[#C6A15B]">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#582E23] text-white shadow-sm transition-colors duration-300 group-hover:bg-[#DB691C]">
                     <Icon size={27} strokeWidth={1.8} />
                   </div>
 
-                  <span className="text-3xl font-extrabold text-[#073B2E]/10">
+                  <span className="text-4xl font-extrabold text-[#DB691C]/20">
                     {step.number}
                   </span>
                 </div>
 
-                <h3 className="mt-6 text-xl font-bold text-[#073B2E]">
+                <div className="mt-5 h-1 w-10 rounded-full bg-[#DB691C] transition-all duration-300 group-hover:w-16" />
+
+                <h3 className="mt-5 text-xl font-bold leading-snug text-[#582E23]">
                   {step.title}
                 </h3>
 
-                <p className="mt-3 text-sm leading-7 text-[#252A27]/75">
+                <p className="mt-3 text-sm leading-7 text-[#444444]">
                   {step.description}
                 </p>
               </article>
@@ -94,11 +96,14 @@ export default function PedagogySection() {
         {/* Lien vers les admissions */}
         <div className="mt-12 text-center">
           <Link
-            href="/admissions"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#073B2E] px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#C6A15B]"
+            href="/contact"
+            className="inline-flex items-center gap-3 rounded-full bg-[#582E23] px-7 py-4 text-sm font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:bg-[#DB691C]"
           >
             Rejoindre le centre
-            <ArrowRight size={18} />
+            <ArrowRight
+              size={18}
+              className="transition-transform group-hover:translate-x-1"
+            />
           </Link>
         </div>
       </div>

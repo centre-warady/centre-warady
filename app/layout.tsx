@@ -1,18 +1,21 @@
-
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Montserrat, Poppins } from "next/font/google";
 import "./globals.css";
 
-// Police principale du site
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Police principale : titres et textes généraux
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
-// Police secondaire pour certains éléments techniques
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Police secondaire : coordonnées et informations de contact
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
+  weight: ["500", "600"],
+  display: "swap",
 });
 
 // Métadonnées générales du site
@@ -22,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s | Centre WARADY",
   },
   description:
-    "Centre de formation professionnelle spécialisé en cuisine, pâtisserie, réception, hébergement, restaurant et bar.",
+    "Centre de formation professionnelle spécialisé en cuisine, pâtisserie, réception, hébergement, restaurant et bar à N'Djaména, Tchad.",
 };
 
 // Layout racine de toute l'application
@@ -34,12 +37,9 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      className={`${montserrat.variable} ${poppins.variable} antialiased`}
     >
-      <body className="min-h-screen flex flex-col">
-        {children}
-      </body>
+      <body className="min-h-screen flex flex-col">{children}</body>
     </html>
   );
 }
-

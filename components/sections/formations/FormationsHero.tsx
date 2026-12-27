@@ -4,22 +4,23 @@ import { ChevronRight, Home } from "lucide-react";
 
 export default function FormationsHero() {
   return (
-    <section className="relative overflow-hidden bg-transparent">
-      <div className="relative grid min-h-[230px] grid-cols-[1.08fr_0.92fr] md:min-h-[320px]">
+    <section className="relative overflow-hidden bg-[#582E23]">
+      <div className="relative grid min-h-[300px] md:min-h-[430px] grid-cols-[1.08fr_0.92fr] ">
         {/* Photographie sur toute la surface */}
         <div className="absolute inset-0">
           <Image
-            src="/images/hero-formations.jpeg"
+            src="/images/optimized/food-cuisine-patisserie.webp"
             alt="Apprenants du Centre WARADY en formation professionnelle"
             fill
             priority
             sizes="100vw"
-            className="object-cover "
+            className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-black/5" />
+
+          <div className="absolute inset-0 bg-black/10" />
         </div>
 
-        {/* Découpage réel du panneau vert */}
+        {/* Panneau marron : plein écran sur mobile, découpage sur ordinateur */}
         <svg
           className="absolute inset-0 z-[1] h-full w-full"
           viewBox="0 0 1000 400"
@@ -27,27 +28,42 @@ export default function FormationsHero() {
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
-          <path d="M0 0 H570 C455 75 455 325 570 400 H0 Z" fill="#073B2E" />
+          {/* Mobile : voile marron transparent sur toute la photo */}
+          <rect
+            className="md:hidden"
+            width="1000"
+            height="400"
+            fill="#582E23"
+            fillOpacity="0.78"
+          />
+
+          {/* Ordinateur : panneau marron courbé actuel */}
+          <path
+            className="hidden md:block"
+            d="M0 0 H570 C455 75 455 325 570 400 H0 Z"
+            fill="#582E23"
+          />
 
           <path
+            className="hidden md:block"
             d="M570 0 C455 75 455 325 570 400"
             fill="none"
-            stroke="#C6A15B"
+            stroke="#DB691C"
             strokeWidth="9"
             vectorEffect="non-scaling-stroke"
           />
         </svg>
 
         {/* Textes */}
-        <div className="relative z-10 col-span-2 flex min-h-[230px] w-[58%] flex-col justify-center px-4 py-8 text-white sm:px-8 md:min-h-[320px] md:px-12 lg:px-16">
+        <div className="relative z-10 col-span-2 flex w-full flex-col justify-center px-5 py-8 text-white min-h-[300px] sm:px-8 md:min-h-[430px] md:w-[58%] md:px-12 lg:px-16">
           {/* Fil d'Ariane */}
           <nav
             aria-label="Fil d'Ariane"
-            className="mb-5 flex items-center gap-2 text-xs font-medium sm:text-sm"
+            className="mb-6 flex items-center gap-2 text-xs font-medium sm:text-sm"
           >
             <Link
               href="/"
-              className="flex items-center gap-2 transition-colors hover:text-[#EBA400]"
+              className="flex items-center gap-2 transition-colors hover:text-[#F47927]"
             >
               <Home size={16} />
               <span>Accueil</span>
@@ -55,17 +71,17 @@ export default function FormationsHero() {
 
             <ChevronRight size={15} />
 
-            <span className="text-[#EBA400]">Formations</span>
+            <span className="font-semibold text-[#F47927]">Formations</span>
           </nav>
 
           {/* Titre */}
           <h1 className="text-3xl font-extrabold leading-[1.05] sm:text-5xl md:text-6xl lg:text-7xl">
             Nos
-            <span className="block text-[#EBA400]">Formations</span>
+            <span className="block text-[#F47927]">Formations</span>
           </h1>
 
           {/* Description */}
-          <p className="mt-3 max-w-md text-sm font-semibold italic leading-snug text-white sm:text-lg md:text-xl">
+          <p className="mt-4 max-w-md text-sm font-semibold italic leading-relaxed text-white/90 sm:text-lg md:text-xl">
             Des formations professionnelles
             <br />
             pour bâtir votre avenir

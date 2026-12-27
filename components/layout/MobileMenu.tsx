@@ -87,7 +87,7 @@ export default function MobileMenu() {
         aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
         aria-expanded={isOpen}
         aria-controls="mobile-navigation"
-        className="flex h-11 w-11 items-center justify-center rounded-lg text-[#073B2E] transition-colors hover:bg-[#F8F5EC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A15B]"
+        className="flex h-11 w-11 items-center justify-center rounded-lg text-[#582E23] transition-colors hover:bg-[#F4F4F4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DB691C]"
       >
         {isOpen ? <CloseIcon /> : <MenuIcon />}
       </button>
@@ -97,7 +97,7 @@ export default function MobileMenu() {
         <nav
           id="mobile-navigation"
           aria-label="Navigation mobile"
-          className="absolute right-0 top-full z-50 mt-3 w-[min(18rem,calc(100vw-2.5rem))] rounded-xl border border-[#E8E2D5] bg-white p-3 shadow-xl"
+          className="absolute right-0 top-full z-50 mt-3 w-[min(18rem,calc(100vw-2.5rem))] rounded-2xl border border-[#F4F4F4] bg-white p-3 shadow-xl"
         >
           <ul className="flex flex-col">
             {navigation.map((item) => {
@@ -109,10 +109,10 @@ export default function MobileMenu() {
                     href={item.href}
                     onClick={() => setIsOpen(false)}
                     aria-current={active ? "page" : undefined}
-                    className={`block rounded-lg px-4 py-3 text-sm font-semibold transition-colors ${
+                    className={`block rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
                       active
-                        ? "bg-[#073B2E] text-white"
-                        : "text-[#173F35] hover:bg-[#F8F5EC] hover:text-[#A77A25]"
+                        ? "bg-[#582E23] text-white"
+                        : "text-[#582E23] hover:bg-[#F4F4F4] hover:text-[#DB691C]"
                     }`}
                   >
                     {item.label}
@@ -126,7 +126,7 @@ export default function MobileMenu() {
           <Link
             href="/admissions"
             onClick={() => setIsOpen(false)}
-            className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[#C6A15B] px-4 py-3 text-sm font-bold text-[#172B23] transition-colors hover:bg-[#D8B66F]"
+            className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[#DB691C] px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#F47927]"
           >
             <GraduationCapIcon />
             Préinscription

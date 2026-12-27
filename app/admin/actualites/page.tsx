@@ -10,7 +10,6 @@ import {
   Trash2,
   X,
   CalendarDays,
-  Clock3,
   Save,
   Image as ImageIcon,
   CheckCircle2,
@@ -288,20 +287,28 @@ export default function ActualitesPage() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-[#252A27] outline-none transition focus:border-[#073B2E] focus:ring-2 focus:ring-[#073B2E]/10";
+    "w-full rounded-xl border border-[#E8E1DA] bg-white px-4 py-3 text-sm text-[#582E23] outline-none transition placeholder:text-gray-400 focus:border-[#DB691C] focus:ring-2 focus:ring-[#DB691C]/10";
+
+  const iconButtonClass =
+    "flex h-10 w-10 items-center justify-center rounded-xl border border-[#E8E1DA] bg-white transition hover:border-[#DB691C]/40 hover:bg-[#F47927]/10 hover:text-[#DB691C]";
 
   return (
-    <div className="min-h-screen bg-[#F8F5EC] px-4 py-6 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F4F4F4] px-4 py-6 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl space-y-7">
         {/* En-tête */}
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
           <div>
-            <p className="mb-2 text-sm font-medium text-[#A17D3F]">
-              Administration / Actualités
-            </p>
-            <h1 className="text-2xl font-bold text-[#073B2E] sm:text-3xl">
+            <div className="mb-2 flex items-center gap-2 text-sm font-medium text-[#DB691C]">
+              <Newspaper size={16} />
+              Administration
+              <span className="text-gray-400">/</span>
+              Actualités
+            </div>
+
+            <h1 className="text-2xl font-bold tracking-tight text-[#582E23] sm:text-3xl">
               Gestion des actualités
             </h1>
+
             <p className="mt-2 text-sm text-gray-500">
               Gérez les informations et les publications du Centre WARADY.
             </p>
@@ -309,7 +316,7 @@ export default function ActualitesPage() {
 
           <button
             onClick={openAddForm}
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#073B2E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0B5140]"
+            className="flex items-center justify-center gap-2 rounded-xl bg-[#DB691C] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#F47927] active:scale-[0.98]"
           >
             <Plus size={18} />
             Ajouter une actualité
@@ -318,65 +325,79 @@ export default function ActualitesPage() {
 
         {/* Statistiques */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between">
+          <div className="rounded-2xl border border-[#E8E1DA] bg-white p-5 shadow-sm">
+            <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-sm text-gray-500">Total des actualités</p>
-                <p className="mt-2 text-3xl font-bold text-[#073B2E]">
+                <p className="mt-2 text-3xl font-bold text-[#582E23]">
                   {news.length.toString().padStart(2, "0")}
                 </p>
               </div>
-              <div className="rounded-xl bg-[#073B2E]/10 p-3 text-[#073B2E]">
+
+              <div className="rounded-xl bg-[#F47927]/10 p-3 text-[#DB691C]">
                 <Newspaper size={23} />
               </div>
             </div>
+
             <p className="mt-3 text-xs text-gray-400">
               Toutes les publications enregistrées
             </p>
           </div>
 
-          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between">
+          <div className="rounded-2xl border border-[#E8E1DA] bg-white p-5 shadow-sm">
+            <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-sm text-gray-500">Actualités publiées</p>
                 <p className="mt-2 text-3xl font-bold text-green-700">
                   {publishedCount.toString().padStart(2, "0")}
                 </p>
               </div>
+
               <div className="rounded-xl bg-green-50 p-3 text-green-700">
                 <CheckCircle2 size={23} />
               </div>
             </div>
+
             <p className="mt-3 text-xs text-gray-400">
               Visibles sur le site public
             </p>
           </div>
 
-          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between">
+          <div className="rounded-2xl border border-[#E8E1DA] bg-white p-5 shadow-sm">
+            <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-sm text-gray-500">Brouillons</p>
                 <p className="mt-2 text-3xl font-bold text-amber-600">
                   {draftCount.toString().padStart(2, "0")}
                 </p>
               </div>
+
               <div className="rounded-xl bg-amber-50 p-3 text-amber-600">
                 <FileText size={23} />
               </div>
             </div>
+
             <p className="mt-3 text-xs text-gray-400">
               Publications en préparation
             </p>
           </div>
         </div>
 
-        {/* Filtres */}
-        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-          <div className="mb-4 flex items-center gap-2">
-            <Filter size={18} className="text-[#073B2E]" />
-            <h2 className="font-semibold text-[#252A27]">
-              Rechercher et filtrer
-            </h2>
+        {/* Recherche et filtres */}
+        <div className="rounded-2xl border border-[#E8E1DA] bg-white p-5 shadow-sm">
+          <div className="mb-5 flex items-center gap-3">
+            <div className="rounded-lg bg-[#F47927]/10 p-2 text-[#DB691C]">
+              <Filter size={18} />
+            </div>
+
+            <div>
+              <h2 className="font-semibold text-[#582E23]">
+                Rechercher et filtrer
+              </h2>
+              <p className="mt-0.5 text-xs text-gray-400">
+                Retrouvez rapidement une publication.
+              </p>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
@@ -385,6 +406,7 @@ export default function ActualitesPage() {
                 size={18}
                 className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
               />
+
               <input
                 type="text"
                 value={search}
@@ -410,6 +432,7 @@ export default function ActualitesPage() {
               className={inputClass}
             >
               <option value="Toutes">Toutes les catégories</option>
+
               {categories.map((category) => (
                 <option key={category} value={category}>
                   {category}
@@ -420,35 +443,45 @@ export default function ActualitesPage() {
         </div>
 
         {/* Liste des actualités */}
-        <div className="rounded-2xl border border-gray-100 bg-white shadow-sm">
-          <div className="flex flex-col justify-between gap-2 border-b border-gray-100 px-5 py-5 sm:flex-row sm:items-center">
+        <div className="overflow-hidden rounded-2xl border border-[#E8E1DA] bg-white shadow-sm">
+          <div className="flex flex-col justify-between gap-3 border-b border-[#E8E1DA] px-5 py-5 sm:flex-row sm:items-center">
             <div>
-              <h2 className="font-bold text-[#073B2E]">Liste des actualités</h2>
+              <h2 className="font-bold text-[#582E23]">Liste des actualités</h2>
+
               <p className="mt-1 text-xs text-gray-400">
                 {filteredNews.length} résultat(s) trouvé(s)
               </p>
+            </div>
+
+            <div className="flex items-center gap-2 text-xs font-medium text-[#DB691C]">
+              <Tag size={15} />
+              {filteredNews.length} publication(s)
             </div>
           </div>
 
           {filteredNews.length === 0 ? (
             <div className="px-5 py-16 text-center">
-              <Newspaper size={38} className="mx-auto text-gray-300" />
-              <p className="mt-4 font-semibold text-gray-600">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F47927]/10 text-[#DB691C]">
+                <Newspaper size={30} />
+              </div>
+
+              <p className="mt-4 font-semibold text-[#582E23]">
                 Aucune actualité trouvée
               </p>
+
               <p className="mt-1 text-sm text-gray-400">
                 Modifiez vos critères de recherche ou ajoutez une actualité.
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-gray-100">
+            <div className="divide-y divide-[#F0EBE6]">
               {filteredNews.map((item) => (
                 <div
                   key={item.id}
-                  className="flex flex-col gap-4 p-5 transition hover:bg-gray-50/70 lg:flex-row lg:items-center"
+                  className="flex flex-col gap-4 p-5 transition hover:bg-[#F4F4F4]/70 lg:flex-row lg:items-center"
                 >
                   <div className="flex min-w-0 flex-1 items-start gap-4">
-                    <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#073B2E]/10 text-[#073B2E]">
+                    <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#F47927]/10 text-[#DB691C]">
                       {item.image ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -463,7 +496,7 @@ export default function ActualitesPage() {
 
                     <div className="min-w-0 flex-1">
                       <div className="mb-2 flex flex-wrap items-center gap-2">
-                        <span className="rounded-full bg-[#C6A15B]/15 px-3 py-1 text-xs font-semibold text-[#8B692F]">
+                        <span className="rounded-full bg-[#F47927]/10 px-3 py-1 text-xs font-semibold text-[#A84E14]">
                           {item.category}
                         </span>
 
@@ -478,32 +511,34 @@ export default function ActualitesPage() {
                         </span>
                       </div>
 
-                      <h3 className="line-clamp-2 font-semibold text-[#252A27]">
+                      <h3 className="line-clamp-2 font-semibold text-[#582E23]">
                         {item.title}
                       </h3>
 
-                      <p className="mt-1 line-clamp-2 text-sm text-gray-500">
+                      <p className="mt-1 line-clamp-2 text-sm leading-6 text-gray-500">
                         {item.excerpt}
                       </p>
 
                       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs text-gray-400">
-                        <span className="flex items-center gap-1">
-                          <CalendarDays size={14} />
+                        <span className="flex items-center gap-1.5">
+                          <CalendarDays size={14} className="text-[#DB691C]" />
                           {formatDate(item.date)}
                         </span>
-                        <span className="flex items-center gap-1">
-                          <FileText size={14} />
+
+                        <span className="flex items-center gap-1.5">
+                          <FileText size={14} className="text-[#DB691C]" />
                           {item.author}
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 lg:justify-end">
+                  <div className="flex flex-wrap items-center gap-2 border-t border-[#F0EBE6] pt-3 lg:justify-end lg:border-0 lg:pt-0">
                     <button
                       onClick={() => openDetails(item)}
                       title="Voir les détails"
-                      className="rounded-lg border border-gray-200 p-2.5 text-gray-600 transition hover:bg-gray-100"
+                      aria-label="Voir les détails"
+                      className={iconButtonClass}
                     >
                       <Eye size={17} />
                     </button>
@@ -511,7 +546,8 @@ export default function ActualitesPage() {
                     <button
                       onClick={() => openEditForm(item)}
                       title="Modifier"
-                      className="rounded-lg border border-gray-200 p-2.5 text-blue-700 transition hover:bg-blue-50"
+                      aria-label="Modifier"
+                      className={iconButtonClass}
                     >
                       <Pencil size={17} />
                     </button>
@@ -521,7 +557,14 @@ export default function ActualitesPage() {
                       title={
                         item.status === "Publiée" ? "Dépublier" : "Publier"
                       }
-                      className="rounded-lg border border-gray-200 p-2.5 text-green-700 transition hover:bg-green-50"
+                      aria-label={
+                        item.status === "Publiée" ? "Dépublier" : "Publier"
+                      }
+                      className={`${iconButtonClass} ${
+                        item.status === "Publiée"
+                          ? "text-green-700 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700"
+                          : "text-[#DB691C]"
+                      }`}
                     >
                       <Send size={17} />
                     </button>
@@ -529,7 +572,8 @@ export default function ActualitesPage() {
                     <button
                       onClick={() => setDeleteTarget(item)}
                       title="Supprimer"
-                      className="rounded-lg border border-gray-200 p-2.5 text-red-600 transition hover:bg-red-50"
+                      aria-label="Supprimer"
+                      className={`${iconButtonClass} text-red-600 hover:border-red-200 hover:bg-red-50 hover:text-red-700`}
                     >
                       <Trash2 size={17} />
                     </button>
@@ -547,21 +591,28 @@ export default function ActualitesPage() {
 
       {/* Notification */}
       {notification && (
-        <div className="fixed bottom-5 right-5 z-[80] flex max-w-sm items-center gap-3 rounded-xl bg-[#073B2E] px-5 py-4 text-sm text-white shadow-xl">
-          <CheckCircle2 size={19} />
+        <div className="fixed bottom-5 right-5 z-[80] flex max-w-[calc(100%-2.5rem)] items-center gap-3 rounded-xl bg-[#582E23] px-5 py-4 text-sm text-white shadow-xl">
+          <CheckCircle2 size={19} className="shrink-0 text-[#F47927]" />
           {notification}
         </div>
       )}
 
       {/* Formulaire d'ajout et de modification */}
       {isFormOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/50 p-4">
-          <div className="my-6 w-full max-w-2xl rounded-2xl bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-gray-100 px-6 py-5">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#24140F]/60 p-3 backdrop-blur-[2px] sm:p-4"
+          onClick={() => setIsFormOpen(false)}
+        >
+          <div
+            className="my-4 w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-[#E8E1DA] px-5 py-5 sm:px-6">
               <div>
-                <h2 className="text-lg font-bold text-[#073B2E]">
+                <h2 className="text-lg font-bold text-[#582E23]">
                   {editingNews ? "Modifier l'actualité" : "Nouvelle actualité"}
                 </h2>
+
                 <p className="mt-1 text-xs text-gray-400">
                   Renseignez les informations de votre publication.
                 </p>
@@ -569,17 +620,22 @@ export default function ActualitesPage() {
 
               <button
                 onClick={() => setIsFormOpen(false)}
-                className="rounded-lg p-2 text-gray-500 hover:bg-gray-100"
+                aria-label="Fermer"
+                className="rounded-xl p-2 text-gray-500 transition hover:bg-[#F4F4F4] hover:text-[#DB691C]"
               >
                 <X size={20} />
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-5 p-6">
+            <form
+              onSubmit={handleSubmit}
+              className="max-h-[calc(100vh-9rem)] space-y-5 overflow-y-auto p-5 sm:p-6"
+            >
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700">
+                <label className="mb-2 block text-sm font-semibold text-[#582E23]">
                   Titre de l'actualité *
                 </label>
+
                 <input
                   required
                   value={formData.title}
@@ -593,9 +649,10 @@ export default function ActualitesPage() {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700">
+                  <label className="mb-2 block text-sm font-semibold text-[#582E23]">
                     Catégorie *
                   </label>
+
                   <select
                     value={formData.category}
                     onChange={(event) =>
@@ -612,9 +669,10 @@ export default function ActualitesPage() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700">
+                  <label className="mb-2 block text-sm font-semibold text-[#582E23]">
                     Date de publication *
                   </label>
+
                   <input
                     required
                     type="date"
@@ -628,9 +686,10 @@ export default function ActualitesPage() {
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700">
+                <label className="mb-2 block text-sm font-semibold text-[#582E23]">
                   Résumé *
                 </label>
+
                 <textarea
                   required
                   rows={2}
@@ -644,9 +703,10 @@ export default function ActualitesPage() {
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700">
+                <label className="mb-2 block text-sm font-semibold text-[#582E23]">
                   Contenu complet *
                 </label>
+
                 <textarea
                   required
                   rows={6}
@@ -660,9 +720,10 @@ export default function ActualitesPage() {
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700">
-                  URL de l'image (facultatif)
+                <label className="mb-2 block text-sm font-semibold text-[#582E23]">
+                  URL de l&apos;image (facultatif)
                 </label>
+
                 <input
                   type="url"
                   value={formData.image}
@@ -676,9 +737,10 @@ export default function ActualitesPage() {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700">
+                  <label className="mb-2 block text-sm font-semibold text-[#582E23]">
                     Auteur
                   </label>
+
                   <input
                     value={formData.author}
                     onChange={(event) =>
@@ -689,9 +751,10 @@ export default function ActualitesPage() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700">
+                  <label className="mb-2 block text-sm font-semibold text-[#582E23]">
                     Statut
                   </label>
+
                   <select
                     value={formData.status}
                     onChange={(event) =>
@@ -708,20 +771,21 @@ export default function ActualitesPage() {
                 </div>
               </div>
 
-              <div className="flex flex-col-reverse gap-3 border-t border-gray-100 pt-5 sm:flex-row sm:justify-end">
+              <div className="flex flex-col-reverse gap-3 border-t border-[#E8E1DA] pt-5 sm:flex-row sm:justify-end">
                 <button
                   type="button"
                   onClick={() => setIsFormOpen(false)}
-                  className="rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+                  className="rounded-xl border border-[#E8E1DA] px-5 py-3 text-sm font-semibold text-[#582E23] transition hover:bg-[#F4F4F4]"
                 >
                   Annuler
                 </button>
 
                 <button
                   type="submit"
-                  className="flex items-center justify-center gap-2 rounded-xl bg-[#073B2E] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0B5140]"
+                  className="flex items-center justify-center gap-2 rounded-xl bg-[#DB691C] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#F47927] active:scale-[0.98]"
                 >
                   <Save size={17} />
+
                   {editingNews
                     ? "Enregistrer les modifications"
                     : "Ajouter l'actualité"}
@@ -734,22 +798,36 @@ export default function ActualitesPage() {
 
       {/* Détails d'une actualité */}
       {isDetailOpen && selectedNews && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/50 p-4">
-          <div className="my-6 w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-gray-100 px-6 py-5">
-              <h2 className="font-bold text-[#073B2E]">
-                Détails de l'actualité
-              </h2>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#24140F]/60 p-3 backdrop-blur-[2px] sm:p-4"
+          onClick={() => setIsDetailOpen(false)}
+        >
+          <div
+            className="my-4 w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-[#E8E1DA] px-5 py-5 sm:px-6">
+              <div>
+                <h2 className="font-bold text-[#582E23]">
+                  Détails de l&apos;actualité
+                </h2>
+
+                <p className="mt-1 text-xs text-gray-400">
+                  Informations de la publication
+                </p>
+              </div>
+
               <button
                 onClick={() => setIsDetailOpen(false)}
-                className="rounded-lg p-2 text-gray-500 hover:bg-gray-100"
+                aria-label="Fermer"
+                className="rounded-xl p-2 text-gray-500 transition hover:bg-[#F4F4F4] hover:text-[#DB691C]"
               >
                 <X size={20} />
               </button>
             </div>
 
-            <div className="space-y-5 p-6">
-              <div className="flex h-44 items-center justify-center overflow-hidden rounded-xl bg-[#073B2E]/10 text-[#073B2E]">
+            <div className="max-h-[calc(100vh-9rem)] space-y-5 overflow-y-auto p-5 sm:p-6">
+              <div className="flex h-44 items-center justify-center overflow-hidden rounded-xl bg-[#F47927]/10 text-[#DB691C]">
                 {selectedNews.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -763,9 +841,10 @@ export default function ActualitesPage() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-[#C6A15B]/15 px-3 py-1 text-xs font-semibold text-[#8B692F]">
+                <span className="rounded-full bg-[#F47927]/10 px-3 py-1 text-xs font-semibold text-[#A84E14]">
                   {selectedNews.category}
                 </span>
+
                 <span
                   className={`rounded-full px-3 py-1 text-xs font-semibold ${
                     selectedNews.status === "Publiée"
@@ -777,7 +856,7 @@ export default function ActualitesPage() {
                 </span>
               </div>
 
-              <h3 className="text-xl font-bold text-[#073B2E]">
+              <h3 className="text-xl font-bold leading-snug text-[#582E23]">
                 {selectedNews.title}
               </h3>
 
@@ -785,39 +864,42 @@ export default function ActualitesPage() {
                 {selectedNews.excerpt}
               </p>
 
-              <div className="border-t border-gray-100 pt-4">
-                <h4 className="mb-2 text-sm font-semibold text-[#252A27]">
-                  Contenu de l'actualité
+              <div className="border-t border-[#E8E1DA] pt-4">
+                <h4 className="mb-2 text-sm font-semibold text-[#582E23]">
+                  Contenu de l&apos;actualité
                 </h4>
+
                 <p className="whitespace-pre-line text-sm leading-7 text-gray-600">
                   {selectedNews.content}
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-4 border-t border-gray-100 pt-4 text-xs text-gray-500">
+              <div className="flex flex-wrap gap-4 border-t border-[#E8E1DA] pt-4 text-xs text-gray-500">
                 <span className="flex items-center gap-2">
-                  <CalendarDays size={15} />
+                  <CalendarDays size={15} className="text-[#DB691C]" />
                   {formatDate(selectedNews.date)}
                 </span>
+
                 <span className="flex items-center gap-2">
-                  <FileText size={15} />
+                  <FileText size={15} className="text-[#DB691C]" />
                   {selectedNews.author}
                 </span>
               </div>
 
-              <div className="flex flex-col-reverse gap-3 border-t border-gray-100 pt-5 sm:flex-row sm:justify-end">
+              <div className="flex flex-col-reverse gap-3 border-t border-[#E8E1DA] pt-5 sm:flex-row sm:justify-end">
                 <button
                   onClick={() => setIsDetailOpen(false)}
-                  className="rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+                  className="rounded-xl border border-[#E8E1DA] px-5 py-3 text-sm font-semibold text-[#582E23] transition hover:bg-[#F4F4F4]"
                 >
                   Fermer
                 </button>
+
                 <button
                   onClick={() => {
                     setIsDetailOpen(false);
                     openEditForm(selectedNews);
                   }}
-                  className="flex items-center justify-center gap-2 rounded-xl bg-[#073B2E] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0B5140]"
+                  className="flex items-center justify-center gap-2 rounded-xl bg-[#DB691C] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#F47927]"
                 >
                   <Pencil size={16} />
                   Modifier
@@ -830,13 +912,13 @@ export default function ActualitesPage() {
 
       {/* Confirmation de suppression */}
       {deleteTarget && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-red-50 text-red-600">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[#24140F]/60 p-4 backdrop-blur-[2px]">
+          <div className="w-full max-w-md rounded-2xl border border-[#E8E1DA] bg-white p-6 shadow-2xl">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-600">
               <Trash2 size={25} />
             </div>
 
-            <h2 className="mt-4 text-center text-lg font-bold text-[#252A27]">
+            <h2 className="mt-4 text-center text-lg font-bold text-[#582E23]">
               Supprimer cette actualité ?
             </h2>
 
@@ -845,17 +927,17 @@ export default function ActualitesPage() {
               action est irréversible.
             </p>
 
-            <div className="mt-6 flex gap-3">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <button
                 onClick={() => setDeleteTarget(null)}
-                className="flex-1 rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+                className="flex-1 rounded-xl border border-[#E8E1DA] px-4 py-3 text-sm font-semibold text-[#582E23] transition hover:bg-[#F4F4F4]"
               >
                 Annuler
               </button>
 
               <button
                 onClick={confirmDelete}
-                className="flex-1 rounded-xl bg-red-600 px-4 py-3 text-sm font-semibold text-white hover:bg-red-700"
+                className="flex-1 rounded-xl bg-red-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-red-700"
               >
                 Supprimer
               </button>
