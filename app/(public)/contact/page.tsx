@@ -18,6 +18,7 @@ import {
   Share2,
   Building2,
   ExternalLink,
+  LockKeyhole,
 } from "lucide-react";
 
 export default function ContactPage() {
@@ -125,6 +126,25 @@ export default function ContactPage() {
                 className="inline-flex items-center gap-2 rounded-full border border-[#EBE1DC] bg-white px-6 py-3.5 text-sm font-bold text-[#582E23] transition hover:border-[#DB691C] hover:text-[#DB691C]"
               >
                 WhatsApp
+                <ExternalLink className="h-4 w-4" />
+              </a>
+
+              <a
+                href="https://www.facebook.com/waradys"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visiter la page Facebook officielle du Centre WARADY"
+                className="inline-flex items-center gap-2 rounded-full border border-[#EBE1DC] bg-white px-6 py-3.5 text-sm font-bold text-[#582E23] transition hover:-translate-y-0.5 hover:border-[#DB691C] hover:text-[#DB691C]"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="h-4 w-4"
+                  aria-hidden="true"
+                >
+                  <path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4z" />
+                </svg>
+                Facebook
                 <ExternalLink className="h-4 w-4" />
               </a>
             </div>
@@ -297,6 +317,25 @@ export default function ContactPage() {
                     <MessageSquare className="h-4 w-4" />
                     Discuter sur WhatsApp
                     <ArrowRight className="h-4 w-4" />
+                  </a>
+
+                  <a
+                    href="https://www.facebook.com/waradys"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visiter la page Facebook officielle du Centre WARADY"
+                    className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-[#EBE1DC] bg-white px-4 py-3 text-sm font-bold text-[#582E23] transition hover:border-[#DB691C] hover:text-[#DB691C]"
+                  >
+                    <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="h-4 w-4"
+                  aria-hidden="true"
+                >
+                  <path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4z" />
+                </svg>
+                    Suivre le Centre sur Facebook
+                    <ExternalLink className="h-4 w-4" />
                   </a>
                 </div>
               </div>
@@ -686,6 +725,23 @@ export default function ContactPage() {
             className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#F47927] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#DB691C]"
           >
             Contacter le centre
+            <ArrowRight className="h-4 w-4" />
+          </a>
+        </div>
+      </section>
+      {/* ESPACE ADMINISTRATEUR */}
+      <section className="border-t border-[#EBE1DC] bg-white px-5 py-6 sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 sm:flex-row">
+          <div className="flex items-center gap-2 text-sm text-gray-500">
+            <LockKeyhole className="h-4 w-4 text-[#DB691C]" />
+            <span>Accès réservé à l'administration du centre.</span>
+          </div>
+
+          <a
+            href="/admin/login"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#EBE1DC] px-4 py-2.5 text-sm font-semibold text-[#582E23] transition hover:border-[#DB691C] hover:bg-[#F4F4F4] hover:text-[#DB691C]"
+          >
+            Espace administrateur
             <ArrowRight className="h-4 w-4" />
           </a>
         </div>
