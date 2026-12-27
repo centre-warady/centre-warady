@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useMemo, useState, type FormEvent } from "react";
@@ -36,7 +37,6 @@ interface ArticleItem {
   date: string;
   category: Exclude<CategoryKey, "all">;
   categoryLabel: string;
-  badgeColor: string;
   excerpt: string;
   image: string;
   slug: string;
@@ -46,15 +46,13 @@ interface ArticleItem {
 const ARTICLES: ArticleItem[] = [
   {
     id: 1,
-    title:
-      "Rentrée académique 2026-2027 : le Centre WARADY ouvre ses portes !",
+    title: "Rentrée académique 2026-2027 : le Centre WARADY ouvre ses portes !",
     date: "15 Septembre 2026",
     category: "annonces",
     categoryLabel: "Annonce",
-    badgeColor: "bg-[#2E7D32] text-white",
     excerpt:
-      "Le Centre WARADY est heureux d'annoncer l'ouverture des inscriptions pour la rentrée académique 2026-2027. Rejoignez une formation de qualité dans les métiers de l'hospitalité.",
-    image: "/images/news-featured-chef.jpg",
+      "Le Centre WARADY est heureux d'annoncer l'ouverture des inscriptions pour la rentrée académique 2026-2027. Rejoignez une formation dans les métiers de l'hospitalité.",
+    image: "/images/news-featured-chef.webp",
     slug: "rentree-academique-2026-2027",
     featured: true,
   },
@@ -64,10 +62,9 @@ const ARTICLES: ArticleItem[] = [
     date: "10 Octobre 2026",
     category: "evenements",
     categoryLabel: "Événement",
-    badgeColor: "bg-[#0B4F32] text-white",
     excerpt:
-      "Découvrez notre centre, nos formations et nos infrastructures...",
-    image: "/images/news-portes-ouvertes.jpg",
+      "Découvrez le Centre WARADY, ses espaces, ses formations et son approche pédagogique.",
+    image: "/images/news-portes-ouvertes.webp",
     slug: "journee-portes-ouvertes-2026",
   },
   {
@@ -76,10 +73,9 @@ const ARTICLES: ArticleItem[] = [
     date: "28 Septembre 2026",
     category: "formations",
     categoryLabel: "Formation",
-    badgeColor: "bg-[#1565C0] text-white",
     excerpt:
-      "Inscrivez-vous dès maintenant à nos nouvelles sessions...",
-    image: "/images/news-sessions-formation.jpg",
+      "Retrouvez les informations relatives aux nouvelles sessions de formation du centre.",
+    image: "/images/news-sessions-formation.webp",
     slug: "nouvelles-sessions-de-formation",
   },
   {
@@ -88,10 +84,9 @@ const ARTICLES: ArticleItem[] = [
     date: "20 Septembre 2026",
     category: "vie-du-centre",
     categoryLabel: "Vie du centre",
-    badgeColor: "bg-[#2E7D32] text-white",
     excerpt:
-      "Une belle performance lors du concours culinaire régional...",
-    image: "/images/news-apprenants-honneur.jpg",
+      "Retour sur les activités et les moments qui mettent en valeur l'engagement de nos apprenants.",
+    image: "/images/news-apprenants-honneur.webp",
     slug: "nos-apprenants-a-l-honneur",
   },
   {
@@ -100,15 +95,23 @@ const ARTICLES: ArticleItem[] = [
     date: "12 Septembre 2026",
     category: "annonces",
     categoryLabel: "Annonce",
-    badgeColor: "bg-[#E65100] text-white",
-    excerpt: "Voici les nouveaux horaires du centre...",
-    image: "/images/news-horaires-infos.jpg",
+    excerpt:
+      "Retrouvez les informations pratiques et les horaires de fonctionnement du centre.",
+    image: "/images/news-horaires-infos.webp",
     slug: "horaires-et-informations-utiles",
   },
 ];
 
+const CATEGORY_STYLES: Record<Exclude<CategoryKey, "all">, string> = {
+  annonces: "bg-[#FDF0E7] text-[#B4520F]",
+  evenements: "bg-[#F4EAE6] text-[#582E23]",
+  formations: "bg-[#FFF3E8] text-[#DB691C]",
+  "vie-du-centre": "bg-[#F4F4F4] text-[#582E23]",
+};
+
 export default function ActualitesPage() {
-  const [selectedCategory, setSelectedCategory] = useState<CategoryKey>("all");
+  const [selectedCategory, setSelectedCategory] =
+    useState<CategoryKey>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortOrder, setSortOrder] = useState<"recent" | "oldest">("recent");
   const [currentPage, setCurrentPage] = useState(1);
@@ -116,43 +119,48 @@ export default function ActualitesPage() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterStatus, setNewsletterStatus] = useState("");
 
-  const categories: {
-    key: CategoryKey;
-    label: string;
-    icon: typeof LayoutGrid;
-  }[] = [
-    { key: "all", label: "Toutes les actualités", icon: LayoutGrid },
-    { key: "annonces", label: "Annonces", icon: Megaphone },
-    { key: "evenements", label: "Événements", icon: CalendarDays },
-    { key: "formations", label: "Formations", icon: GraduationCap },
-    { key: "vie-du-centre", label: "Vie du centre", icon: Users },
+  const categories = [
+    { key: "all" as const, label: "Toutes les actualités", icon: LayoutGrid },
+    { key: "annonces" as const, label: "Annonces", icon: Megaphone },
+    { key: "evenements" as const, label: "Événements", icon: CalendarDays },
+    { key: "formations" as const, label: "Formations", icon: GraduationCap },
+    { key: "vie-du-centre" as const, label: "Vie du centre", icon: Users },
   ];
 
   const featuredArticle = useMemo(
-    () => ARTICLES.find((a) => a.featured) ?? ARTICLES[0],
+    () => ARTICLES.find((article) => article.featured) ?? ARTICLES[0],
     []
   );
 
   const filteredArticles = useMemo(() => {
-    const baseList = ARTICLES.filter((a) => !a.featured);
+    const query = searchQuery.trim().toLowerCase();
 
-    const matched = baseList.filter((article) => {
-      const matchesCategory =
-        selectedCategory === "all" || article.category === selectedCategory;
-      const q = searchQuery.trim().toLowerCase();
-      const matchesQuery =
-        !q ||
-        article.title.toLowerCase().includes(q) ||
-        article.excerpt.toLowerCase().includes(q) ||
-        article.categoryLabel.toLowerCase().includes(q);
-      return matchesCategory && matchesQuery;
-    });
+    const matched = ARTICLES.filter((article) => !article.featured).filter(
+      (article) => {
+        const matchesCategory =
+          selectedCategory === "all" ||
+          article.category === selectedCategory;
+
+        const matchesQuery =
+          !query ||
+          article.title.toLowerCase().includes(query) ||
+          article.excerpt.toLowerCase().includes(query) ||
+          article.categoryLabel.toLowerCase().includes(query);
+
+        return matchesCategory && matchesQuery;
+      }
+    );
 
     return sortOrder === "oldest" ? [...matched].reverse() : matched;
   }, [selectedCategory, searchQuery, sortOrder]);
 
   const pageSize = 4;
-  const totalPages = Math.max(1, Math.ceil(filteredArticles.length / pageSize));
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredArticles.length / pageSize)
+  );
+
   const paginatedArticles = useMemo(() => {
     const start = (currentPage - 1) * pageSize;
     return filteredArticles.slice(start, start + pageSize);
@@ -165,368 +173,591 @@ export default function ActualitesPage() {
 
   const handleNewsletterSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
     if (!newsletterEmail.trim()) return;
+
     setNewsletterStatus(
-      "Merci pour votre inscription ! Vous recevrez nos prochaines actualités."
+      "Merci ! Le formulaire est actuellement en préparation. Votre adresse n'a pas encore été enregistrée."
     );
-    setNewsletterEmail("");
   };
 
   return (
-    <main className="min-h-screen bg-[#FAF7F0] text-gray-800">
-      {/* ================= HERO ACTUALITÉS ================= */}
-      <section className="relative overflow-hidden bg-[#0B4F32]">
-        {/* Image de fond sur toute la largeur */}
-        <img
-          src="/images/hospitality-teams.jpg"
-          alt="Équipe et formations du Centre WARADY"
-          className="absolute inset-0 h-full w-full object-cover object-right md:object-center"
-        />
+    <main className="min-h-screen bg-white text-[#1A1A1A]">
 
-        {/* Dégradé vert foncé progressif de la gauche (opaque) vers la droite (transparent) */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#0B4F32] via-[#0B4F32]/90 to-[#0B4F32]/20"
-        />
+      {/* HERO */}
+      <section className="relative isolate overflow-hidden bg-white">
 
-        {/* Contenu texte à gauche */}
-        <div className="relative z-10 mx-auto max-w-7xl px-6 py-12 md:px-10 lg:py-16">
-          <div className="max-w-xl">
-            <nav
-              aria-label="Fil d'Ariane"
-              className="mb-3 flex items-center gap-1.5 text-xs font-medium text-white/90"
-            >
-              <Link
-                href="/"
-                className="inline-flex items-center gap-1 hover:text-[#F4C430] hover:underline"
+        {/* HALOS DÉCORATIFS */}
+        <div className="pointer-events-none absolute -right-32 top-0 -z-10 h-[420px] w-[420px] rounded-full bg-[#F29D38]/15 blur-3xl" />
+
+        <div className="pointer-events-none absolute -left-32 bottom-0 -z-10 h-72 w-72 rounded-full bg-[#F47927]/5 blur-3xl" />
+
+        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 md:py-20 lg:py-24">
+
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+
+            {/* CONTENU DU HERO */}
+            <div className="max-w-2xl">
+
+              {/* FIL D'ARIANE */}
+              <nav
+                aria-label="Fil d'Ariane"
+                className="mb-8 flex items-center gap-2 text-sm text-[#582E23]/65"
               >
-                <Home className="h-3.5 w-3.5 text-[#F4C430]" />
-                <span>Accueil</span>
-              </Link>
-              <ChevronRight className="h-3.5 w-3.5 text-white/60" />
-              <span className="font-semibold text-white">Actualités</span>
-            </nav>
+                <Link
+                  href="/"
+                  className="inline-flex items-center gap-2 transition hover:text-[#DB691C]"
+                >
+                  <Home className="h-4 w-4" />
+                  Accueil
+                </Link>
 
-            <h1 className="text-2xl font-extrabold leading-tight text-white sm:text-4xl lg:text-[42px]">
-              Actualités et événements
-              <br />
-              du <span className="text-[#F4C430]">Centre WARADY</span>
-            </h1>
+                <ChevronRight className="h-4 w-4" />
 
-            <p className="mt-3 max-w-md text-xs italic leading-relaxed text-white/95 sm:text-base">
-              Restez informé de nos dernières nouvelles, activités et événements.
-            </p>
+                <span className="font-semibold text-[#582E23]">
+                  Actualités
+                </span>
+              </nav>
+
+              {/* SURTITRE */}
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#EBE1DC] bg-[#F4F4F4] px-4 py-2">
+                <Newspaper className="h-4 w-4 text-[#DB691C]" />
+
+                <span className="text-xs font-bold uppercase tracking-[0.15em] text-[#582E23]">
+                  Le journal du centre
+                </span>
+              </div>
+
+              {/* TITRE PRINCIPAL */}
+              <h1 className="text-4xl font-black leading-tight tracking-tight text-[#582E23] sm:text-5xl lg:text-[56px]">
+                Actualités et événements
+
+                <span className="mt-2 block text-[#DB691C]">
+                  du Centre WARADY
+                </span>
+              </h1>
+
+              {/* DESCRIPTION */}
+              <p className="mt-6 max-w-xl text-base leading-8 text-[#1A1A1A]/75 sm:text-lg">
+                Découvrez les nouvelles, les activités et les temps forts qui
+                rythment la vie du Centre WARADY et de ses formations.
+              </p>
+
+              {/* ACTIONS */}
+              <div className="mt-8 flex flex-wrap items-center gap-5">
+
+                <Link
+                  href="#article-a-la-une"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-3 rounded-xl bg-[#DB691C] px-7 py-3 text-sm font-bold text-white shadow-[0_8px_20px_rgba(219,105,28,0.20)] transition duration-300 hover:-translate-y-1 hover:bg-[#B4520F]"
+                >
+                  Explorer les actualités
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+
+                <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#582E23]">
+                  <CalendarDays className="h-5 w-5 text-[#DB691C]" />
+                  La vie du centre
+                </span>
+
+              </div>
+            </div>
+
+            {/* IMAGE DU HERO */}
+            <div className="relative mx-auto w-full max-w-[520px] lg:ml-auto">
+
+              {/* HALOS AUTOUR DE L'IMAGE */}
+              <div className="absolute -right-5 -top-5 h-32 w-32 rounded-full bg-[#F29D38]/20 blur-2xl" />
+
+              <div className="absolute -bottom-5 -left-5 h-32 w-32 rounded-full bg-[#DB691C]/15 blur-2xl" />
+
+              {/* CADRE DE L'IMAGE */}
+              <div className="relative overflow-hidden rounded-[28px] border border-[#EBE1DC] bg-[#F4F4F4] p-2 shadow-[0_16px_40px_rgba(88,46,35,0.14)]">
+
+                <img
+                  src="/images/hospitality-teams.webp"
+                  alt="Équipe dans les métiers de l'hospitalité et de la restauration"
+                  className="aspect-[4/3] w-full rounded-[22px] object-cover object-center sm:aspect-[5/4]"
+                />
+
+              </div>
+
+              {/* ÉTIQUETTE SOUS L'IMAGE */}
+              <div className="absolute -bottom-5 left-5 rounded-2xl border border-[#EBE1DC] bg-white px-5 py-3 shadow-[0_8px_24px_rgba(88,46,35,0.12)] sm:left-8">
+
+                <p className="text-xs font-bold uppercase tracking-wider text-[#DB691C]">
+                  Centre WARADY
+                </p>
+
+                <p className="mt-1 text-sm font-extrabold text-[#582E23]">
+                  Former aujourd&apos;hui, réussir demain
+                </p>
+
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
 
-      {/* ================= À LA UNE + CATÉGORIES ================= */}
-      <section className="mx-auto max-w-7xl px-4 pt-8 md:px-8">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-          {/* À la une (8 colonnes) */}
-          <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6 lg:col-span-8">
-            <h2 className="mb-4 flex items-center gap-2 text-lg font-bold text-[#0B4F32]">
-              <span className="text-[#0B4F32]">★</span>
-              À la une
-            </h2>
+      {/* ARTICLE À LA UNE ET CATÉGORIES */}
+      <section
+        id="article-a-la-une"
+        className="mx-auto max-w-7xl px-5 py-14 sm:px-8"
+      >
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
 
-            <div className="grid grid-cols-1 items-center gap-5 sm:grid-cols-12">
-              <div className="overflow-hidden rounded-lg sm:col-span-5">
+          <div className="lg:col-span-8">
+
+            <div className="mb-6 flex items-center gap-3">
+              <span className="h-8 w-1.5 rounded-full bg-[#F47927]" />
+
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#DB691C]">
+                  À découvrir
+                </p>
+
+                <h2 className="mt-1 text-2xl font-extrabold text-[#582E23]">
+                  À la une
+                </h2>
+              </div>
+            </div>
+
+            <article className="grid overflow-hidden rounded-3xl border border-[#EBE1DC] bg-white shadow-[0_8px_24px_rgba(88,46,35,0.10)] md:grid-cols-2">
+
+              <div className="relative min-h-64 overflow-hidden">
                 <img
                   src={featuredArticle.image}
                   alt={featuredArticle.title}
-                  className="h-52 w-full object-cover object-top sm:h-48"
+                  className="absolute inset-0 h-full w-full object-cover transition duration-500 hover:scale-105"
                 />
+
+                <span className="absolute left-5 top-5 rounded-full bg-[#F47927] px-4 py-2 text-xs font-bold text-white shadow-sm">
+                  Actualité à la une
+                </span>
               </div>
 
-              <div className="space-y-3 sm:col-span-7">
-                <h3 className="text-lg font-extrabold leading-snug text-gray-900 sm:text-xl">
+              <div className="flex flex-col justify-center p-6 sm:p-8">
+
+                <span className="w-fit rounded-full bg-[#FDF0E7] px-3 py-1.5 text-xs font-bold text-[#B4520F]">
+                  {featuredArticle.categoryLabel}
+                </span>
+
+                <h3 className="mt-5 text-xl font-extrabold leading-snug text-[#582E23] sm:text-2xl">
                   {featuredArticle.title}
                 </h3>
 
-                <div className="flex flex-wrap items-center gap-2.5 text-xs">
-                  <span className="inline-flex items-center gap-1.5 font-medium text-gray-600">
-                    <Calendar className="h-3.5 w-3.5 text-[#0B4F32]" />
-                    {featuredArticle.date}
-                  </span>
-                  <span
-                    className={`rounded px-2.5 py-0.5 text-[11px] font-semibold ${featuredArticle.badgeColor}`}
-                  >
-                    {featuredArticle.categoryLabel}
-                  </span>
+                <div className="mt-4 flex items-center gap-2 text-xs font-medium text-gray-500">
+                  <Calendar className="h-4 w-4 text-[#DB691C]" />
+                  {featuredArticle.date}
                 </div>
 
-                <p className="text-xs leading-relaxed text-gray-600 sm:text-sm">
+                <p className="mt-4 text-sm leading-7 text-gray-600">
                   {featuredArticle.excerpt}
                 </p>
 
-                <div className="pt-1">
-                  <Link
-                    href={`/actualites/${featuredArticle.slug}`}
-                    className="inline-flex items-center gap-1.5 rounded-md bg-[#0B4F32] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#083B25]"
-                  >
-                    Lire la suite
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
+                <Link
+                  href={`/actualites/${featuredArticle.slug}`}
+                  className="mt-7 inline-flex w-fit items-center gap-2 rounded-xl bg-[#582E23] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#DB691C]"
+                >
+                  Lire l&apos;article
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+
               </div>
-            </div>
+            </article>
           </div>
 
-          {/* Catégories (4 colonnes) */}
-          <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm lg:col-span-4">
+          {/* CATÉGORIES */}
+          <aside className="h-fit rounded-3xl border border-[#EBE1DC] bg-[#F4F4F4] p-5 sm:p-6 lg:col-span-4">
+
             <button
               type="button"
-              onClick={() => setIsCategoriesOpenMobile(!isCategoriesOpenMobile)}
+              onClick={() =>
+                setIsCategoriesOpenMobile(!isCategoriesOpenMobile)
+              }
+              aria-expanded={isCategoriesOpenMobile}
               className="flex w-full items-center justify-between text-left lg:cursor-default"
             >
-              <h2 className="flex items-center gap-2 text-lg font-bold text-[#0B4F32]">
-                <span className="flex h-6 w-6 items-center justify-center rounded bg-[#0B4F32] text-white">
-                  <Newspaper className="h-3.5 w-3.5" />
+              <div className="flex items-center gap-3">
+
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#582E23] text-white">
+                  <LayoutGrid className="h-5 w-5" />
                 </span>
-                Catégories
-              </h2>
+
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#DB691C]">
+                    Explorer
+                  </p>
+
+                  <h2 className="text-lg font-extrabold text-[#582E23]">
+                    Catégories
+                  </h2>
+                </div>
+              </div>
+
               <span className="lg:hidden">
                 {isCategoriesOpenMobile ? (
-                  <ChevronUp className="h-5 w-5 text-gray-500" />
+                  <ChevronUp className="h-5 w-5 text-[#582E23]" />
                 ) : (
-                  <ChevronDown className="h-5 w-5 text-gray-500" />
+                  <ChevronDown className="h-5 w-5 text-[#582E23]" />
                 )}
               </span>
             </button>
 
             <div
-              className={`mt-4 space-y-1.5 ${
+              className={`mt-6 space-y-2 ${
                 isCategoriesOpenMobile ? "block" : "hidden"
               } lg:block`}
             >
-              {categories.map((cat) => {
-                const IconComponent = cat.icon;
-                const isActive = selectedCategory === cat.key;
+              {categories.map((category) => {
+                const Icon = category.icon;
+                const active = selectedCategory === category.key;
+
                 return (
                   <button
-                    key={cat.key}
+                    key={category.key}
                     type="button"
-                    onClick={() => handleCategorySelect(cat.key)}
-                    className={`flex w-full items-center gap-2.5 rounded-md px-3.5 py-2 text-left text-xs font-semibold transition sm:text-sm ${
-                      isActive
-                        ? "bg-[#0B4F32] text-white"
-                        : "text-gray-700 hover:bg-[#FAF6EC] hover:text-[#0B4F32]"
+                    onClick={() => handleCategorySelect(category.key)}
+                    className={`flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-left text-sm font-semibold transition ${
+                      active
+                        ? "bg-[#582E23] text-white shadow-sm"
+                        : "bg-white text-[#582E23] hover:bg-[#FDF0E7] hover:text-[#B4520F]"
                     }`}
                   >
-                    <IconComponent className="h-4 w-4 shrink-0" />
-                    <span>{cat.label}</span>
+                    <span className="flex items-center gap-3">
+                      <Icon className="h-4 w-4 shrink-0" />
+                      {category.label}
+                    </span>
+
+                    <ChevronRight
+                      className={`h-4 w-4 ${
+                        active ? "text-[#F47927]" : "text-gray-400"
+                      }`}
+                    />
                   </button>
                 );
               })}
             </div>
-          </div>
+
+            <div className="mt-6 rounded-2xl bg-[#582E23] p-5 text-white">
+
+              <div className="flex items-center gap-2">
+                <Megaphone className="h-5 w-5 text-[#F47927]" />
+
+                <h3 className="font-bold">
+                  Restez informé
+                </h3>
+              </div>
+
+              <p className="mt-2 text-xs leading-6 text-white/80">
+                Retrouvez ici les informations et les temps forts du Centre
+                WARADY.
+              </p>
+            </div>
+          </aside>
         </div>
       </section>
 
-      {/* ================= DERNIÈRES ACTUALITÉS ================= */}
-      <section className="mx-auto max-w-7xl px-4 py-8 md:px-8">
-        <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6">
-          {/* En-tête + Recherche + Filtrer */}
-          <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-center">
-            <h2 className="flex items-center gap-2 text-lg font-bold text-[#0B4F32]">
-              <span className="flex h-6 w-6 items-center justify-center rounded bg-[#0B4F32] text-white">
-                <Newspaper className="h-3.5 w-3.5" />
-              </span>
-              Dernières actualités
-            </h2>
+      {/* DERNIÈRES ACTUALITÉS */}
+      <section className="bg-[#F4F4F4] py-14">
 
-            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+
+          <div className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#DB691C]">
+                Le fil de nos nouvelles
+              </p>
+
+              <h2 className="mt-2 text-2xl font-extrabold text-[#582E23] sm:text-3xl">
+                Dernières actualités
+              </h2>
+
+              <p className="mt-2 text-sm text-gray-600">
+                Parcourez les publications du Centre WARADY.
+              </p>
+            </div>
+
+            {/* RECHERCHE ET TRI */}
+            <div className="flex flex-col gap-3 sm:flex-row">
+
               <div className="relative">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+
                 <input
-                  type="text"
+                  type="search"
                   value={searchQuery}
-                  onChange={(e) => {
-                    setSearchQuery(e.target.value);
+                  onChange={(event) => {
+                    setSearchQuery(event.target.value);
                     setCurrentPage(1);
                   }}
                   placeholder="Rechercher une actualité..."
-                  className="w-full rounded-md border border-gray-200 bg-[#FAF9F6] py-2 pl-9 pr-3 text-xs outline-none transition focus:border-[#0B4F32] focus:bg-white sm:w-56"
+                  aria-label="Rechercher une actualité"
+                  className="w-full rounded-xl border border-[#EBE1DC] bg-white py-3 pl-10 pr-4 text-sm outline-none transition placeholder:text-gray-400 focus:border-[#DB691C] sm:w-64"
                 />
               </div>
 
               <div className="relative">
-                <Filter className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-white" />
+
+                <Filter className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white" />
+
                 <select
-                  aria-label="Filtrer par ordre"
+                  aria-label="Trier les actualités"
                   value={sortOrder}
-                  onChange={(e) =>
-                    setSortOrder(e.target.value as "recent" | "oldest")
+                  onChange={(event) =>
+                    setSortOrder(event.target.value as "recent" | "oldest")
                   }
-                  className="cursor-pointer appearance-none rounded-md bg-[#0B4F32] py-2 pl-8 pr-7 text-xs font-semibold text-white outline-none transition hover:bg-[#083B25]"
+                  className="w-full cursor-pointer appearance-none rounded-xl bg-[#582E23] py-3 pl-10 pr-10 text-sm font-semibold text-white outline-none transition hover:bg-[#DB691C] sm:w-auto"
                 >
-                  <option value="recent" className="bg-white text-gray-800">
-                    Filtrer : Plus récents
-                  </option>
-                  <option value="oldest" className="bg-white text-gray-800">
-                    Filtrer : Plus anciens
-                  </option>
+                  <option value="recent">Plus récents</option>
+                  <option value="oldest">Plus anciens</option>
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-white" />
+
+                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white" />
               </div>
             </div>
           </div>
 
-          {/* Grille 4 cartes */}
+          {/* RÉSULTATS */}
           {paginatedArticles.length === 0 ? (
-            <div className="rounded-lg bg-[#FAF9F6] p-8 text-center text-sm text-gray-600">
-              Aucune actualité ne correspond à votre recherche.
+
+            <div className="rounded-3xl border border-[#EBE1DC] bg-white px-6 py-14 text-center">
+
+              <Search className="mx-auto h-10 w-10 text-[#DB691C]" />
+
+              <h3 className="mt-4 text-lg font-bold text-[#582E23]">
+                Aucune actualité trouvée
+              </h3>
+
+              <p className="mt-2 text-sm text-gray-500">
+                Essayez un autre mot-clé ou choisissez une autre catégorie.
+              </p>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("");
+                  setSelectedCategory("all");
+                  setCurrentPage(1);
+                }}
+                className="mt-5 rounded-xl bg-[#582E23] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#DB691C]"
+              >
+                Réinitialiser les filtres
+              </button>
+
             </div>
+
           ) : (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {paginatedArticles.map((item) => (
+
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+              {paginatedArticles.map((article) => (
+
                 <article
-                  key={item.id}
-                  className="flex flex-col justify-between overflow-hidden rounded-lg border border-gray-100 bg-white shadow-xs transition hover:shadow-md"
+                  key={article.id}
+                  className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#EBE1DC] bg-white shadow-[0_8px_24px_rgba(88,46,35,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(88,46,35,0.14)]"
                 >
-                  <div>
+
+                  <div className="relative h-48 overflow-hidden">
+
                     <img
-                      src={item.image}
-                      alt={item.title}
-                      className="h-36 w-full object-cover object-top"
+                      src={article.image}
+                      alt={article.title}
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
 
-                    <div className="p-3.5">
-                      <div className="mb-2 flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
-                        <span className="inline-flex items-center gap-1 font-medium text-gray-500">
-                          <Calendar className="h-3 w-3 text-[#0B4F32]" />
-                          {item.date}
-                        </span>
-                        <span
-                          className={`rounded px-2 py-0.5 text-[10px] font-semibold ${item.badgeColor}`}
-                        >
-                          {item.categoryLabel}
-                        </span>
-                      </div>
+                    <span
+                      className={`absolute left-4 top-4 rounded-full px-3 py-1.5 text-[11px] font-bold ${
+                        CATEGORY_STYLES[article.category]
+                      }`}
+                    >
+                      {article.categoryLabel}
+                    </span>
 
-                      <h3 className="text-sm font-bold leading-snug text-gray-900">
-                        {item.title}
-                      </h3>
-
-                      <p className="mt-1.5 text-xs leading-relaxed text-gray-600">
-                        {item.excerpt}
-                      </p>
-                    </div>
                   </div>
 
-                  <div className="px-3.5 pb-3.5 pt-1">
+                  <div className="flex flex-1 flex-col p-5">
+
+                    <div className="flex items-center gap-2 text-xs font-medium text-gray-500">
+                      <Calendar className="h-3.5 w-3.5 text-[#DB691C]" />
+                      {article.date}
+                    </div>
+
+                    <h3 className="mt-4 text-base font-extrabold leading-snug text-[#582E23] transition group-hover:text-[#DB691C]">
+                      {article.title}
+                    </h3>
+
+                    <p className="mt-3 flex-1 text-sm leading-6 text-gray-600">
+                      {article.excerpt}
+                    </p>
+
                     <Link
-                      href={`/actualites/${item.slug}`}
-                      className="inline-block text-xs font-semibold text-[#0B4F32] hover:underline"
+                      href={`/actualites/${article.slug}`}
+                      className="mt-5 inline-flex w-fit items-center gap-2 border-b-2 border-[#F47927] pb-1 text-sm font-bold text-[#582E23] transition hover:text-[#DB691C]"
                     >
                       Lire la suite
+                      <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                     </Link>
+
                   </div>
                 </article>
+
               ))}
+
             </div>
           )}
 
-          {/* Pagination */}
-          <div className="mt-6 flex items-center justify-center gap-1.5 text-xs font-semibold">
-            <button
-              type="button"
-              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-              disabled={currentPage === 1}
-              aria-label="Page précédente"
-              className="flex h-7 w-7 items-center justify-center rounded text-gray-500 transition hover:bg-gray-100 disabled:opacity-40"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
+          {/* PAGINATION */}
+          {filteredArticles.length > pageSize && (
 
-            {[1, 2, 3].map((pageNum) => {
-              const active = currentPage === pageNum;
-              return (
-                <button
-                  key={pageNum}
-                  type="button"
-                  onClick={() =>
-                    setCurrentPage(pageNum <= totalPages ? pageNum : 1)
-                  }
-                  className={`flex h-7 w-7 items-center justify-center rounded transition ${
-                    active
-                      ? "bg-[#0B4F32] text-white"
-                      : "text-gray-700 hover:bg-gray-100"
-                  }`}
-                >
-                  {pageNum}
-                </button>
-              );
-            })}
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
 
-            <button
-              type="button"
-              onClick={() =>
-                setCurrentPage((p) => Math.min(totalPages, p + 1))
-              }
-              disabled={currentPage === totalPages}
-              aria-label="Page suivante"
-              className="flex h-7 w-7 items-center justify-center rounded text-gray-500 transition hover:bg-gray-100 disabled:opacity-40"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= BANNIÈRE NEWSLETTER ================= */}
-      <section className="mx-auto max-w-7xl px-4 pb-10 md:px-8">
-        <div className="relative overflow-hidden rounded-xl bg-[#0B4F32] px-6 py-6 text-white shadow-sm md:px-10">
-          <div className="flex flex-col items-center justify-between gap-5 lg:flex-row">
-            <div className="flex items-center gap-4 text-center sm:text-left">
-              <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#F4C430] text-[#083B25] sm:flex">
-                <Mail className="h-6 w-6" />
-              </div>
-              <div>
-                <h2 className="text-lg font-extrabold text-white sm:text-xl">
-                  Abonnez-vous à notre newsletter
-                </h2>
-                <p className="mt-0.5 text-xs italic text-white/90 sm:text-sm">
-                  Recevez toutes nos actualités et événements directement dans
-                  votre boîte mail.
-                </p>
-              </div>
-            </div>
-
-            <form
-              onSubmit={handleNewsletterSubmit}
-              className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:items-center"
-            >
-              <input
-                type="email"
-                required
-                value={newsletterEmail}
-                onChange={(e) => setNewsletterEmail(e.target.value)}
-                placeholder="Votre adresse e-mail..."
-                className="w-full rounded-md bg-white px-4 py-2.5 text-xs text-gray-800 placeholder-gray-400 outline-none sm:w-64 sm:text-sm"
-              />
               <button
-                type="submit"
-                className="inline-flex items-center justify-center gap-1.5 rounded-md bg-[#F4C430] px-5 py-2.5 text-xs font-bold text-[#083B25] transition hover:bg-[#e5b522] sm:text-sm"
+                type="button"
+                onClick={() =>
+                  setCurrentPage((page) => Math.max(1, page - 1))
+                }
+                disabled={currentPage === 1}
+                aria-label="Page précédente"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#EBE1DC] bg-white text-[#582E23] transition hover:bg-[#FDF0E7] disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <Send className="h-3.5 w-3.5" />
-                S&apos;abonner
+                <ChevronLeft className="h-4 w-4" />
               </button>
-            </form>
 
-            <div className="hidden text-[#F4C430]/80 xl:block">
-              <Bell className="h-10 w-10 rotate-12" />
+              {Array.from({ length: totalPages }, (_, index) => index + 1).map(
+                (page) => (
+
+                  <button
+                    key={page}
+                    type="button"
+                    onClick={() => setCurrentPage(page)}
+                    aria-current={currentPage === page ? "page" : undefined}
+                    className={`flex h-10 w-10 items-center justify-center rounded-xl text-sm font-bold transition ${
+                      currentPage === page
+                        ? "bg-[#582E23] text-white"
+                        : "border border-[#EBE1DC] bg-white text-[#582E23] hover:bg-[#FDF0E7]"
+                    }`}
+                  >
+                    {page}
+                  </button>
+
+                )
+              )}
+
+              <button
+                type="button"
+                onClick={() =>
+                  setCurrentPage((page) => Math.min(totalPages, page + 1))
+                }
+                disabled={currentPage === totalPages}
+                aria-label="Page suivante"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#EBE1DC] bg-white text-[#582E23] transition hover:bg-[#FDF0E7] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+
+            </div>
+          )}
+
+        </div>
+      </section>
+
+      {/* NEWSLETTER */}
+      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+
+        <div className="relative isolate overflow-hidden rounded-3xl bg-[#582E23] px-6 py-10 text-white shadow-[0_8px_24px_rgba(88,46,35,0.12)] sm:px-10 lg:px-14">
+
+          <div className="pointer-events-none absolute -right-16 -top-24 -z-10 h-72 w-72 rounded-full bg-[#F29D38]/20 blur-3xl" />
+
+          <div className="grid items-center gap-8 lg:grid-cols-12">
+
+            <div className="lg:col-span-7">
+
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F47927] text-white">
+                <Mail className="h-6 w-6" />
+              </span>
+
+              <p className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-[#F47927]">
+                Suivez nos actualités
+              </p>
+
+              <h2 className="mt-2 text-2xl font-extrabold leading-tight sm:text-3xl">
+                Restez connecté au Centre WARADY
+              </h2>
+
+              <p className="mt-3 max-w-xl text-sm leading-7 text-white/80">
+                Une newsletter sera prochainement disponible pour vous
+                permettre de suivre nos annonces, activités et événements.
+              </p>
+
+            </div>
+
+            <div className="lg:col-span-5">
+
+              <form
+                onSubmit={handleNewsletterSubmit}
+                className="flex flex-col gap-3"
+              >
+
+                <label
+                  htmlFor="newsletter-email"
+                  className="text-sm font-semibold text-white"
+                >
+                  Votre adresse e-mail
+                </label>
+
+                <input
+                  id="newsletter-email"
+                  type="email"
+                  required
+                  value={newsletterEmail}
+                  onChange={(event) => {
+                    setNewsletterEmail(event.target.value);
+                    setNewsletterStatus("");
+                  }}
+                  placeholder="exemple@email.com"
+                  className="w-full rounded-xl border border-white/20 bg-white px-4 py-3.5 text-sm text-[#1A1A1A] outline-none placeholder:text-gray-400 focus:border-[#F47927]"
+                />
+
+                <button
+                  type="submit"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#F47927] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#DB691C]"
+                >
+                  <Send className="h-4 w-4" />
+                  Me tenir informé
+                </button>
+
+              </form>
+
+              {newsletterStatus && (
+
+                <p
+                  role="status"
+                  className="mt-4 rounded-xl border border-white/20 bg-white/10 p-3 text-xs leading-6 text-white"
+                >
+                  {newsletterStatus}
+                </p>
+
+              )}
+
             </div>
           </div>
 
-          {newsletterStatus && (
-            <p className="mt-3 rounded-md bg-white/15 px-4 py-2 text-center text-xs font-medium text-[#F4C430]">
-              {newsletterStatus}
-            </p>
-          )}
+          <div className="mt-8 flex items-center gap-2 border-t border-white/15 pt-5 text-xs text-white/65">
+
+            <Bell className="h-4 w-4 text-[#F47927]" />
+
+            <span>
+              Le service d&apos;inscription sera activé après la mise en place du
+              système de newsletter.
+            </span>
+
+          </div>
+
         </div>
       </section>
+
     </main>
   );
 }

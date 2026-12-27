@@ -1,19 +1,20 @@
+
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
-  ChevronRight,
-  Home,
-  ChefHat,
-  Building2,
-  Trophy,
   ArrowRight,
+  BookOpen,
+  BriefcaseBusiness,
+  ChefHat,
+  ChevronRight,
+  GraduationCap,
   Images,
-  UtensilsCrossed,
-  Briefcase,
   Sparkles,
   Users,
+  Utensils,
 } from "lucide-react";
 
 type GalleryFilter =
@@ -30,289 +31,360 @@ interface GalleryItem {
   image: string;
 }
 
-// Les images générées à intégrer (ou hébergées localement dans votre dossier public/images/)
-const IMAGES = {
-  hero: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1400&q=80", // Ou image globale du groupe
-  ateliers: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80", // Cuisine active
-  stages: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80", // Réception hôtelière
-  evenements: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80", // Cérémonie
-};
-
-const DAILY_CARDS = [
+const dailyCards = [
   {
     id: "ateliers",
     title: "Ateliers pratiques",
     description:
-      "Des séances pratiques en cuisine, pâtisserie et service en salle.",
+      "Découvrez les activités de cuisine, de pâtisserie et les exercices pratiques présentés en images.",
     icon: ChefHat,
+    image: "/images/vie-ateliers-pratiques.webp",
     href: "/formations",
-    image: "/images/vie-ateliers-pratiques.jpg", // Image du milieu à gauche (atelier cuisine)
+    linkLabel: "Nos formations",
   },
   {
     id: "stages",
     title: "Stages professionnels",
     description:
-      "Une immersion en entreprise pour une meilleure insertion.",
-    icon: Building2,
-    href: "/admissions",
-    image: "/images/vie-stages-professionnels.jpg", // Image du milieu à droite (réception hôtelière)
+      "Explorez les images consacrées à la découverte des métiers de l'accueil et de l'hébergement.",
+    icon: BriefcaseBusiness,
+    image: "/images/vie-stages-professionnels.webp",
+    href: "/formations",
+    linkLabel: "Découvrir les métiers",
   },
   {
     id: "evenements",
     title: "Événements et cérémonies",
     description:
-      "Des activités enrichissantes tout au long de l'année.",
-    icon: Trophy,
+      "Revivez en images les moments de rencontre, de partage et de célébration présentés par le centre.",
+    icon: GraduationCap,
+    image: "/images/vie-evenements-ceremonies.webp",
     href: "/actualites",
-    image: "/images/vie-evenements-ceremonies.jpg", // Image en bas à gauche (remise de diplômes)
+    linkLabel: "Voir les actualités",
   },
 ];
 
-const GALLERY_ITEMS: GalleryItem[] = [
+const galleryItems: GalleryItem[] = [
   {
     id: 1,
-    title: "Démonstration culinaire en cuisine d'application",
+    title: "Atelier de cuisine",
     category: "ateliers",
-    image: "/images/galerie-atelier-1.jpg", // Image du milieu à gauche (cuisine active)
+    image: "/images/galerie-atelier-1.webp",
   },
   {
     id: 2,
-    title: "Accueil et gestion hôtelière",
+    title: "Accueil et hébergement",
     category: "stages",
-    image: "/images/galerie-stage-2.jpg", // Image du milieu à droite (accueil hôtel)
+    image: "/images/galerie-stage-2.webp",
   },
   {
     id: 3,
-    title: "Promotion des apprenants en tenue de service",
+    title: "Les apprenants",
     category: "vie-etudiante",
-    image: "/images/galerie-etudiants-3.jpg", // Image en bas à gauche (étudiants en costume noir et blanc)
+    image: "/images/galerie-etudiants-3.webp",
   },
   {
     id: 4,
-    title: "Cérémonie de remise d'attestations",
+    title: "Cérémonie et remise d'attestations",
     category: "evenements",
-    image: "/images/galerie-evenement-4.jpg", // Image en bas à gauche (remise de diplômes)
+    image: "/images/galerie-evenement-4.webp",
   },
   {
     id: 5,
-    title: "Dressage d'assiette et arts de la table",
+    title: "Dressage et arts de la table",
     category: "ateliers",
-    image: "/images/galerie-atelier-5.jpg", // Image de droite en gros plan (dressage de l'assiette)
+    image: "/images/galerie-atelier-5.webp",
   },
+  {
+    id: 6,
+    title: "Dressage et arts de la table",
+    category: "ateliers",
+    image: "/images/galerie-atelier-6.webp",
+  },
+];
+
+const filters: {
+  key: GalleryFilter;
+  label: string;
+  icon: typeof Images;
+}[] = [
+  { key: "all", label: "Toutes les photos", icon: Images },
+  { key: "ateliers", label: "Ateliers", icon: Utensils },
+  { key: "stages", label: "Stages", icon: BriefcaseBusiness },
+  { key: "evenements", label: "Événements", icon: Sparkles },
+  { key: "vie-etudiante", label: "Vie étudiante", icon: Users },
 ];
 
 export default function VieAuCentrePage() {
   const [activeFilter, setActiveFilter] = useState<GalleryFilter>("all");
 
-  const filters: {
-    key: GalleryFilter;
-    label: string;
-    icon: typeof Images;
-  }[] = [
-    { key: "all", label: "Tous", icon: Images },
-    { key: "ateliers", label: "Ateliers", icon: UtensilsCrossed },
-    { key: "stages", label: "Stages", icon: Briefcase },
-    { key: "evenements", label: "Événements", icon: Sparkles },
-    { key: "vie-etudiante", label: "Vie étudiante", icon: Users },
-  ];
-
-  const visibleGallery = useMemo(() => {
-    const filtered =
-      activeFilter === "all"
-        ? GALLERY_ITEMS
-        : GALLERY_ITEMS.filter((item) => item.category === activeFilter);
-    return filtered.slice(0, 5);
-  }, [activeFilter]);
+  const visibleGallery =
+    activeFilter === "all"
+      ? galleryItems
+      : galleryItems.filter((item) => item.category === activeFilter);
 
   return (
-    <main className="min-h-screen bg-[#FAF7F0] text-gray-800 antialiased">
-      {/* ================= HERO VIE AU CENTRE ================= */}
-      <section className="relative overflow-hidden bg-[#0B4F32]">
-        {/* Image de fond sur toute la largeur */}
-        <img
-          src="/images/hospitality-teams.jpg"
-          alt="Vie pratique et formation au Centre WARADY"
-          className="absolute inset-0 h-full w-full object-cover object-right md:object-center"
-        />
-
-        {/* Dégradé vert foncé progressif de la gauche (opaque) vers la droite (transparent) */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#0B4F32] via-[#0B4F32]/90 to-[#0B4F32]/20"
-        />
-
-        {/* Contenu texte à gauche */}
-        <div className="relative z-10 mx-auto max-w-7xl px-6 py-12 md:px-10 lg:py-16">
-          <div className="max-w-xl">
+    <main className="min-h-screen bg-white text-[#1A1A1A]">
+      {/* HERO */}
+      <section className="relative overflow-hidden bg-white">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 md:grid-cols-2 md:py-16 lg:px-10">
+          <div className="relative z-10">
             <nav
               aria-label="Fil d'Ariane"
-              className="mb-3 flex items-center gap-1.5 text-xs font-medium text-white/90"
+              className="mb-7 flex items-center gap-2 text-sm text-gray-500"
             >
-              <Link
-                href="/"
-                className="inline-flex items-center gap-1 hover:text-[#F4C430] hover:underline"
-              >
-                <Home className="h-3.5 w-3.5 text-[#F4C430]" />
-                <span>Accueil</span>
+              <Link href="/" className="transition hover:text-[#DB691C]">
+                Accueil
               </Link>
-              <ChevronRight className="h-3.5 w-3.5 text-white/60" />
-              <span className="font-semibold text-white">Vie au centre</span>
+              <ChevronRight className="h-4 w-4" />
+              <span className="font-semibold text-[#582E23]">
+                Vie au centre
+              </span>
             </nav>
 
-            <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-[42px]">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#F4F4F4] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#582E23]">
+              <Sparkles className="h-4 w-4 text-[#DB691C]" />
+              Centre WARADY
+            </span>
+
+            <h1 className="mt-6 text-3xl font-extrabold leading-tight tracking-tight text-[#582E23] sm:text-4xl lg:text-5xl">
               La vie au centre
-              <br />
-              <span className="text-[#F4C430]">WARADY</span>
+              <span className="block text-[#DB691C]">WARADY</span>
             </h1>
 
-            <p className="mt-3 max-w-md text-xs italic leading-relaxed text-white/95 sm:text-base">
-              Apprendre, partager, progresser...
-              <br />
-              au cœur d&apos;un environnement dynamique
+            <p className="mt-5 max-w-xl text-base leading-8 text-gray-600">
+              Apprendre, pratiquer et partager. Découvrez en images les
+              activités et les moments qui rythment la vie du Centre WARADY.
             </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/formations"
+                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-[#DB691C] px-6 py-3 text-sm font-extrabold text-white transition hover:bg-[#B4520F]"
+              >
+                Découvrir nos formations
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+
+              <a
+                href="#galerie"
+                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg border border-[#582E23] px-6 py-3 text-sm font-bold text-[#582E23] transition hover:bg-[#582E23] hover:text-white"
+              >
+                Voir la galerie
+                <Images className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-xl">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-5 rounded-[32px] bg-[radial-gradient(circle,#F29D3833_0%,transparent_70%)]"
+            />
+            <div className="relative overflow-hidden rounded-[24px] border border-[#EBE1DC] bg-white p-2 shadow-[0_8px_24px_rgba(88,46,35,0.12)]">
+              <Image
+                src="/images/hospitality-teams1.webp"
+                alt="Activités et environnement de formation"
+                width={900}
+                height={650}
+                priority
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="h-[280px] w-full rounded-[18px] object-cover sm:h-[360px]"
+              />
+            </div>
+            <div className="absolute -bottom-5 -left-3 hidden items-center gap-3 rounded-xl border border-[#EBE1DC] bg-white px-5 py-4 shadow-lg sm:flex">
+              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#F4F4F4] text-[#DB691C]">
+                <BookOpen className="h-6 w-6" />
+              </div>
+              <div>
+                <p className="text-sm font-extrabold text-[#582E23]">
+                  Apprendre et pratiquer
+                </p>
+                <p className="mt-1 text-xs text-gray-500">
+                  Former aujourd&apos;hui, réussir demain
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ================= NOTRE QUOTIDIEN ================= */}
-      <section className="mx-auto max-w-7xl px-4 pt-9 pb-6 md:px-8">
-        <div className="mb-7 text-center">
-          <h2 className="text-2xl font-extrabold tracking-tight text-[#0B4F32] sm:text-3xl">
-            Notre quotidien
-          </h2>
-          <p className="mt-1 text-xs font-semibold text-gray-700 sm:text-sm">
-            Une vie riche en apprentissages et en expériences
-          </p>
-          <p className="mx-auto mt-2 max-w-2xl text-xs leading-relaxed text-gray-600 sm:text-sm">
-            Au Centre WARADY, les apprenants bénéficient d&apos;un cadre
-            d&apos;apprentissage moderne, avec des ateliers bien équipés, un
-            encadrement de qualité et une vie étudiante épanouissante.
-          </p>
-        </div>
+      {/* NOTRE QUOTIDIEN */}
+      <section className="bg-[#F4F4F4] py-16">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto mb-11 max-w-2xl text-center">
+            <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#DB691C]">
+              Découvrir le centre
+            </span>
+            <h2 className="mt-3 text-2xl font-extrabold text-[#582E23] sm:text-3xl">
+              Notre quotidien
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-gray-600 sm:text-base">
+              À travers ces différentes rubriques, découvrez les domaines
+              d&apos;apprentissage et les moments de vie présentés au Centre WARADY.
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {DAILY_CARDS.map((card) => {
-            const IconComponent = card.icon;
-            return (
-              <article
-                key={card.id}
-                className="flex flex-col overflow-hidden rounded-xl border border-[#E6DEC8] bg-[#F7F3E8] shadow-sm transition hover:shadow-md"
-              >
-                <img
-                  src={card.image}
-                  alt={card.title}
-                  className="aspect-[16/10] w-full object-cover object-top"
-                />
+          <div className="grid gap-7 md:grid-cols-3">
+            {dailyCards.map((card) => {
+              const Icon = card.icon;
 
-                <div className="relative flex flex-1 flex-col items-center px-5 pt-7 pb-6 text-center">
-                  <div className="-mt-12 mb-2.5 flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#F4C430] bg-[#0B4F32] text-white shadow-sm">
-                    <IconComponent className="h-5 w-5" />
+              return (
+                <article
+                  key={card.id}
+                  className="group flex flex-col overflow-hidden rounded-[24px] border border-[#EBE1DC] bg-white shadow-[0_8px_24px_rgba(88,46,35,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(88,46,35,0.14)]"
+                >
+                  <div className="relative overflow-hidden">
+                    <Image
+                      src={card.image}
+                      alt={card.title}
+                      width={800}
+                      height={520}
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
                   </div>
 
-                  <h3 className="text-base font-extrabold text-[#0B4F32]">
-                    {card.title}
-                  </h3>
+                  <div className="flex flex-1 flex-col p-6">
+                    <div className="-mt-11 mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border-4 border-white bg-[#582E23] text-white shadow-md">
+                      <Icon className="h-6 w-6" />
+                    </div>
 
-                  <p className="mt-1.5 flex-1 text-xs leading-relaxed text-gray-700">
-                    {card.description}
-                  </p>
+                    <h3 className="text-lg font-extrabold text-[#582E23]">
+                      {card.title}
+                    </h3>
 
-                  <div className="mt-4">
+                    <p className="mt-3 flex-1 text-sm leading-7 text-gray-600">
+                      {card.description}
+                    </p>
+
                     <Link
                       href={card.href}
-                      className="inline-flex items-center gap-1.5 rounded-md bg-[#0B4F32] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#083B25]"
+                      className="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-[#DB691C] transition hover:text-[#B4520F]"
                     >
-                      En savoir plus
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      {card.linkLabel}
+                      <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                     </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* GALERIE PHOTOS */}
+      <section id="galerie" className="bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto mb-10 max-w-2xl text-center">
+            <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#DB691C]">
+              En images
+            </span>
+            <h2 className="mt-3 text-2xl font-extrabold text-[#582E23] sm:text-3xl">
+              Notre galerie photos
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-gray-600 sm:text-base">
+              Quelques images pour découvrir les activités, les apprenants et
+              les différents moments présentés dans la vie du centre.
+            </p>
+          </div>
+
+          {/* FILTRES */}
+          <div className="mb-9 flex flex-wrap justify-center gap-2">
+            {filters.map((filter) => {
+              const Icon = filter.icon;
+              const isActive = activeFilter === filter.key;
+
+              return (
+                <button
+                  key={filter.key}
+                  type="button"
+                  onClick={() => setActiveFilter(filter.key)}
+                  aria-pressed={isActive}
+                  className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition sm:text-sm ${
+                    isActive
+                      ? "border-[#582E23] bg-[#582E23] text-white"
+                      : "border-[#EBE1DC] bg-white text-[#582E23] hover:border-[#DB691C] hover:text-[#DB691C]"
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                  {filter.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* PHOTOS */}
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {visibleGallery.map((photo) => (
+              <article
+                key={photo.id}
+                className="group relative overflow-hidden rounded-[20px] border border-[#EBE1DC] bg-[#F4F4F4] shadow-[0_8px_24px_rgba(88,46,35,0.08)]"
+              >
+                <div className="relative overflow-hidden">
+                  <Image
+                    src={photo.image}
+                    alt={photo.title}
+                    width={800}
+                    height={600}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="h-64 w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+
+                  <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/75 via-black/10 to-transparent p-5 opacity-100 transition duration-300 sm:opacity-0 sm:group-hover:opacity-100">
+                    <div className="flex items-center gap-2 text-white">
+                      <Images className="h-4 w-4 text-[#F29D38]" />
+                      <h3 className="text-sm font-bold">{photo.title}</h3>
+                    </div>
                   </div>
                 </div>
               </article>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ================= NOTRE GALERIE PHOTOS ================= */}
-      <section className="mx-auto max-w-7xl px-4 py-6 md:px-8">
-        <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6">
-          <div className="mb-5 text-center">
-            <h2 className="text-xl font-extrabold tracking-tight text-[#0B4F32] sm:text-2xl">
-              Notre galerie photos
-            </h2>
-            <p className="mt-1 text-xs text-gray-600 sm:text-sm">
-              Découvrez en images notre environnement et nos activités
-            </p>
-
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              {filters.map((f) => {
-                const IconComponent = f.icon;
-                const isActive = activeFilter === f.key;
-                return (
-                  <button
-                    key={f.key}
-                    type="button"
-                    onClick={() => setActiveFilter(f.key)}
-                    className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-semibold transition ${
-                      isActive
-                        ? "bg-[#0B4F32] text-white"
-                        : "border border-gray-200 bg-[#FAF9F6] text-gray-700 hover:border-[#0B4F32] hover:text-[#0B4F32]"
-                    }`}
-                  >
-                    <IconComponent className="h-3.5 w-3.5" />
-                    <span>{f.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-            {visibleGallery.map((photo) => (
-              <div
-                key={photo.id}
-                className="group relative overflow-hidden rounded-lg border border-gray-100 bg-[#FAF9F6]"
-              >
-                <img
-                  src={photo.image}
-                  alt={photo.title}
-                  className="aspect-[4/3] w-full object-cover object-top transition duration-300 group-hover:scale-105"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/40 to-transparent p-2.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <p className="text-[11px] font-medium leading-tight text-white">
-                    {photo.title}
-                  </p>
-                </div>
-              </div>
             ))}
           </div>
+
+          {visibleGallery.length === 0 && (
+            <p className="py-10 text-center text-sm text-gray-500">
+              Aucune photo disponible dans cette catégorie.
+            </p>
+          )}
         </div>
       </section>
 
-      {/* ================= BANNIÈRE APPEL À L'ACTION ================= */}
-      <section className="mx-auto max-w-7xl px-4 pt-2 pb-10 md:px-8">
-        <div className="flex flex-col items-center justify-between gap-4 rounded-xl bg-[#0B4F32] px-6 py-5 text-white shadow-sm md:flex-row md:px-8">
-          <div className="flex items-center gap-4 text-center md:text-left">
-            <div className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#F4C430]/15 text-[#F4C430] sm:flex">
-              <Users className="h-6 w-6" />
-            </div>
+      {/* APPEL À L'ACTION */}
+      <section className="bg-[#F4F4F4] px-5 py-14 sm:px-8">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[24px] bg-[#582E23] px-6 py-10 text-white sm:px-10 md:py-12">
+          <div
+            aria-hidden="true"
+            className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#F29D38]/20 blur-3xl"
+          />
+
+          <div className="relative flex flex-col items-center justify-between gap-7 text-center md:flex-row md:text-left">
             <div>
-              <h2 className="text-base font-extrabold text-white sm:text-lg">
-                Vivez une expérience unique avec WARADY !
+              <div className="mb-3 flex items-center justify-center gap-2 text-[#F29D38] md:justify-start">
+                <Users className="h-5 w-5" />
+                <span className="text-xs font-extrabold uppercase tracking-wider">
+                  Rejoignez-nous
+                </span>
+              </div>
+
+              <h2 className="text-xl font-extrabold sm:text-2xl">
+                Construisez votre avenir avec WARADY.
               </h2>
-              <p className="mt-0.5 text-xs text-white/90 sm:text-sm">
-                Rejoignez notre communauté d&apos;apprenants passionnés.
+
+              <p className="mt-3 max-w-xl text-sm leading-7 text-white/80">
+                Découvrez nos domaines de formation et faites le premier pas
+                vers votre projet professionnel.
               </p>
             </div>
-          </div>
 
-          <Link
-            href="/formations"
-            className="inline-flex shrink-0 items-center gap-2 rounded-md bg-[#F4C430] px-5 py-2.5 text-xs font-bold text-[#083B25] shadow-sm transition hover:bg-[#e5b522] sm:text-sm"
-          >
-            Découvrir nos formations
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+            <Link
+              href="/formations"
+              className="inline-flex min-h-[52px] shrink-0 items-center justify-center gap-2 rounded-lg bg-[#DB691C] px-6 py-3 text-sm font-extrabold text-white transition hover:bg-[#B4520F]"
+            >
+              Découvrir les formations
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </section>
     </main>
