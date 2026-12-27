@@ -1,6 +1,6 @@
-
 "use client";
 
+import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import {
   MapPin,
@@ -52,7 +52,8 @@ export default function ContactPage() {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const formData = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const formData = new FormData(formElement);
 
     const nom = String(formData.get("nom") || "").trim();
     const email = String(formData.get("email") || "").trim();
@@ -84,7 +85,7 @@ export default function ContactPage() {
       "Votre message est prêt dans WhatsApp. Vérifiez son contenu puis confirmez l'envoi."
     );
 
-    event.currentTarget.reset();
+    formElement.reset();
   };
 
   return (
@@ -154,6 +155,7 @@ export default function ContactPage() {
                 <Phone className="h-4 w-4 text-[#DB691C]" />
                 Assistance téléphonique
               </span>
+
               <span className="flex items-center gap-2">
                 <MessageSquare className="h-4 w-4 text-[#DB691C]" />
                 Échange direct
@@ -165,9 +167,13 @@ export default function ContactPage() {
             <div className="absolute -bottom-5 -left-5 h-28 w-28 rounded-3xl bg-[#F47927]/20" />
 
             <div className="relative overflow-hidden rounded-[28px] border border-[#EBE1DC] bg-[#F4F4F4] shadow-[0_16px_45px_rgba(88,46,35,0.13)]">
-              <img
+              <Image
                 src="/images/centre-warady.webp"
                 alt="Accueil et environnement du Centre WARADY"
+                width={900}
+                height={700}
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="h-[280px] w-full object-cover sm:h-[360px] lg:h-[410px]"
               />
 
@@ -177,6 +183,7 @@ export default function ContactPage() {
                 <p className="text-xs font-bold uppercase tracking-wider text-[#DB691C]">
                   Centre WARADY
                 </p>
+
                 <p className="mt-1 text-lg font-extrabold text-[#582E23]">
                   Former aujourd’hui, réussir demain.
                 </p>
@@ -217,6 +224,7 @@ export default function ContactPage() {
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#DB691C]">
                       Contact
                     </p>
+
                     <h2 className="text-xl font-extrabold text-[#582E23]">
                       Nos coordonnées
                     </h2>
@@ -232,6 +240,7 @@ export default function ContactPage() {
 
                     <div>
                       <h3 className="font-bold text-[#582E23]">Adresse</h3>
+
                       <p className="mt-1 text-sm leading-6 text-gray-600">
                         Chagoua, près de l&apos;axe de la Francophonie
                         <br />
@@ -273,6 +282,7 @@ export default function ContactPage() {
 
                     <div className="min-w-0">
                       <h3 className="font-bold text-[#582E23]">E-mail</h3>
+
                       <a
                         href="mailto:warady2020@gmail.com"
                         className="mt-1 block break-all text-sm text-gray-600 transition hover:text-[#DB691C]"
@@ -327,13 +337,14 @@ export default function ContactPage() {
                     className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-[#EBE1DC] bg-white px-4 py-3 text-sm font-bold text-[#582E23] transition hover:border-[#DB691C] hover:text-[#DB691C]"
                   >
                     <svg
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  className="h-4 w-4"
-                  aria-hidden="true"
-                >
-                  <path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4z" />
-                </svg>
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      className="h-4 w-4"
+                      aria-hidden="true"
+                    >
+                      <path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4z" />
+                    </svg>
+
                     Suivre le Centre sur Facebook
                     <ExternalLink className="h-4 w-4" />
                   </a>
@@ -342,9 +353,12 @@ export default function ContactPage() {
 
               {/* PHOTO DU CENTRE */}
               <div className="overflow-hidden rounded-3xl border border-[#EBE1DC] bg-white shadow-[0_8px_24px_rgba(88,46,35,0.08)]">
-                <img
+                <Image
                   src="/images/batiment-warady.webp"
                   alt="Bâtiment du Centre WARADY"
+                  width={800}
+                  height={500}
+                  sizes="(max-width: 1024px) 100vw, 33vw"
                   className="h-52 w-full object-cover transition-transform duration-500 hover:scale-105"
                 />
 
@@ -353,6 +367,7 @@ export default function ContactPage() {
                     <Building2 className="h-4 w-4 text-[#DB691C]" />
                     Centre WARADY
                   </div>
+
                   <p className="mt-2 text-sm leading-6 text-gray-600">
                     Un espace dédié à la formation professionnelle et au
                     développement des compétences.
@@ -377,6 +392,7 @@ export default function ContactPage() {
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#DB691C]">
                       Écrivez-nous
                     </p>
+
                     <h2 className="text-xl font-extrabold text-[#582E23] md:text-2xl">
                       Envoyez-nous un message
                     </h2>
@@ -486,18 +502,23 @@ export default function ContactPage() {
                         <option value="" disabled>
                           Choisissez un sujet
                         </option>
+
                         <option value="Renseignements généraux">
                           Renseignements généraux
                         </option>
+
                         <option value="Informations sur les formations">
                           Informations sur les formations
                         </option>
+
                         <option value="Admissions et préinscriptions">
                           Admissions et préinscriptions
                         </option>
+
                         <option value="Stages et partenariats">
                           Stages et partenariats
                         </option>
+
                         <option value="Autre demande">Autre demande</option>
                       </select>
 
@@ -564,6 +585,7 @@ export default function ContactPage() {
                       <p className="text-xs font-semibold uppercase tracking-wider text-[#DB691C]">
                         Besoin d&apos;aide ?
                       </p>
+
                       <h2 className="text-xl font-extrabold text-[#582E23]">
                         Questions fréquentes
                       </h2>
@@ -639,6 +661,7 @@ export default function ContactPage() {
                       <p className="text-xs font-semibold uppercase tracking-wider text-[#DB691C]">
                         Nous trouver
                       </p>
+
                       <h2 className="text-xl font-extrabold text-[#582E23]">
                         Notre localisation
                       </h2>
@@ -729,12 +752,13 @@ export default function ContactPage() {
           </a>
         </div>
       </section>
+
       {/* ESPACE ADMINISTRATEUR */}
       <section className="border-t border-[#EBE1DC] bg-white px-5 py-6 sm:px-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 sm:flex-row">
           <div className="flex items-center gap-2 text-sm text-gray-500">
             <LockKeyhole className="h-4 w-4 text-[#DB691C]" />
-            <span>Accès réservé à l'administration du centre.</span>
+            <span>Accès réservé à l&apos;administration du centre.</span>
           </div>
 
           <a
