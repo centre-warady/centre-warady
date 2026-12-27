@@ -16,478 +16,678 @@ import {
   ChevronUp,
   ArrowRight,
   Share2,
+  Building2,
+  ExternalLink,
 } from "lucide-react";
 
 export default function ContactPage() {
-  const [openQuestion, setOpenQuestion] = useState<number | null>(null);
+  const [openQuestion, setOpenQuestion] = useState<number | null>(0);
   const [isMapOpenMobile, setIsMapOpenMobile] = useState(false);
   const [formMessage, setFormMessage] = useState("");
 
   const faqItems = [
     {
-      question: "Comment s'inscrire au Centre WARADY ?",
+      question: "Comment contacter le Centre WARADY ?",
       answer:
-        "Vous pouvez remplir le formulaire de préinscription en ligne, nous contacter via le formulaire ci-dessus, sur WhatsApp au +235 66 32 64 42 ou vous rendre directement au centre sur l'Avenue du 10 octobre.",
+        "Vous pouvez nous appeler sur l'un de nos numéros de téléphone, nous écrire par e-mail ou nous envoyer un message WhatsApp. Vous pouvez également utiliser le formulaire de contact de cette page.",
     },
     {
-      question: "Quelles sont les conditions d'admission ?",
+      question: "Comment obtenir des informations sur les formations ?",
       answer:
-        "Les conditions varient selon la filière choisie. Un dossier composé d'une pièce d'identité, des derniers relevés de notes ou diplômes et d'une fiche de renseignement est généralement demandé.",
+        "Contactez notre équipe en précisant la formation qui vous intéresse. Nous pourrons vous renseigner sur les filières proposées, les modalités et les prochaines étapes.",
     },
     {
-      question: "Quels sont les débouchés après la formation ?",
+      question: "Comment procéder à une préinscription ?",
       answer:
-        "Nos formations professionnelles sont conçues en adéquation avec les besoins du marché du travail tchadien et sous-régional, favorisant l'insertion directe en entreprise ou l'entrepreneuriat.",
+        "Vous pouvez consulter notre page Admissions pour découvrir les informations relatives à la préinscription, puis contacter le Centre WARADY si vous avez besoin d'un accompagnement.",
+    },
+    {
+      question: "Où se trouve le Centre WARADY ?",
+      answer:
+        "Le Centre WARADY se trouve à Chagoua, près de l'axe de la Francophonie, à N'Djaména au Tchad. Vous pouvez nous contacter avant votre déplacement pour obtenir des indications complémentaires.",
     },
   ];
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
+    const formData = new FormData(event.currentTarget);
+
+    const nom = String(formData.get("nom") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const telephone = String(formData.get("telephone") || "").trim();
+    const sujet = String(formData.get("sujet") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+
+    const whatsappMessage = [
+      "Bonjour Centre WARADY,",
+      "",
+      "Je souhaite vous contacter depuis votre site web.",
+      "",
+      `Nom complet : ${nom}`,
+      `Adresse e-mail : ${email}`,
+      `Téléphone : ${telephone}`,
+      `Sujet : ${sujet}`,
+      "",
+      "Mon message :",
+      message,
+    ].join("\n");
+
+    const whatsappUrl = `https://wa.me/23566326442?text=${encodeURIComponent(
+      whatsappMessage
+    )}`;
+
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
     setFormMessage(
-      "Votre message a bien été pris en compte. Notre équipe vous répondra dans les plus brefs délais."
+      "Votre message est prêt dans WhatsApp. Vérifiez son contenu puis confirmez l'envoi."
     );
+
+    event.currentTarget.reset();
   };
 
   return (
-    <main className="min-h-screen bg-[#FAF7F0] text-gray-800">
+    <main className="min-h-screen bg-white text-[#1A1A1A]">
+      {/* HERO */}
+      <section className="relative isolate overflow-hidden bg-white">
+        <div className="pointer-events-none absolute -right-28 -top-32 -z-10 h-96 w-96 rounded-full bg-[#F29D38]/15 blur-3xl" />
 
-      {/* ================= SECTION HERO ================= */}
-      <section className="relative isolate overflow-hidden bg-[#0B4F32]">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 md:py-16 lg:grid-cols-2 lg:gap-14 lg:px-12">
+          <div className="relative z-10">
+            <div className="mb-5 flex items-center gap-2 text-sm font-semibold text-[#DB691C]">
+              <span className="h-0.5 w-8 bg-[#DB691C]" />
+              RESTONS EN CONTACT
+            </div>
 
-        {/* Image de fond */}
-        <div
-          className="absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: "url('/images/centre-warady.jpeg')",
-          }}
-        />
-
-        {/* Dégradé vert */}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0B4F32]/95 via-[#0B4F32]/80 to-[#0B4F32]/30" />
-
-        {/* Contenu Hero */}
-        <div className="relative mx-auto flex min-h-[260px] max-w-7xl items-center px-6 py-12 md:min-h-[340px] md:px-12">
-          <div className="max-w-xl">
-            <h1 className="text-4xl font-extrabold tracking-tight text-white md:text-5xl">
-              Contactez<span className="text-[#F4C430]">-nous</span>
+            <h1 className="max-w-xl text-4xl font-extrabold leading-tight tracking-tight text-[#582E23] sm:text-5xl lg:text-6xl">
+              Parlons de votre
+              <span className="text-[#DB691C]"> avenir.</span>
             </h1>
 
-            <p className="mt-4 text-base italic leading-relaxed text-white/95 md:text-xl">
-              Nous sommes à votre écoute
-              <br />
-              pour répondre à toutes vos questions.
+            <p className="mt-5 max-w-xl text-base leading-8 text-gray-600 md:text-lg">
+              Une question sur nos formations, une demande de renseignement ou
+              un projet de collaboration ? Le Centre WARADY est à votre écoute.
             </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#formulaire-contact"
+                className="inline-flex items-center gap-2 rounded-full bg-[#DB691C] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-[#DB691C]/20 transition hover:-translate-y-0.5 hover:bg-[#B4520F]"
+              >
+                Nous écrire
+                <ArrowRight className="h-4 w-4" />
+              </a>
+
+              <a
+                href="https://wa.me/23566326442"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#EBE1DC] bg-white px-6 py-3.5 text-sm font-bold text-[#582E23] transition hover:border-[#DB691C] hover:text-[#DB691C]"
+              >
+                WhatsApp
+                <ExternalLink className="h-4 w-4" />
+              </a>
+            </div>
+
+            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-gray-500">
+              <span className="flex items-center gap-2">
+                <Phone className="h-4 w-4 text-[#DB691C]" />
+                Assistance téléphonique
+              </span>
+              <span className="flex items-center gap-2">
+                <MessageSquare className="h-4 w-4 text-[#DB691C]" />
+                Échange direct
+              </span>
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="absolute -bottom-5 -left-5 h-28 w-28 rounded-3xl bg-[#F47927]/20" />
+
+            <div className="relative overflow-hidden rounded-[28px] border border-[#EBE1DC] bg-[#F4F4F4] shadow-[0_16px_45px_rgba(88,46,35,0.13)]">
+              <img
+                src="/images/centre-warady.webp"
+                alt="Accueil et environnement du Centre WARADY"
+                className="h-[280px] w-full object-cover sm:h-[360px] lg:h-[410px]"
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-[#582E23]/55 via-transparent to-transparent" />
+
+              <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/30 bg-white/95 p-4 shadow-lg backdrop-blur-sm">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#DB691C]">
+                  Centre WARADY
+                </p>
+                <p className="mt-1 text-lg font-extrabold text-[#582E23]">
+                  Former aujourd’hui, réussir demain.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ================= CONTENU PRINCIPAL ================= */}
-      <section className="mx-auto max-w-7xl px-4 py-8 md:px-8 md:py-10">
+      {/* CONTENU PRINCIPAL */}
+      <section className="bg-[#F4F4F4] px-5 py-14 sm:px-8 md:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 max-w-2xl">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#DB691C]">
+              À votre écoute
+            </p>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+            <h2 className="mt-3 text-3xl font-extrabold text-[#582E23] md:text-4xl">
+              Comment pouvons-nous vous aider ?
+            </h2>
 
-          {/* ================= COLONNE 1 : COORDONNÉES ================= */}
-          <div className="space-y-6 lg:col-span-3">
+            <p className="mt-4 leading-7 text-gray-600">
+              Retrouvez nos coordonnées, envoyez-nous votre demande ou
+              consultez les réponses aux questions les plus fréquentes.
+            </p>
+          </div>
 
-            <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-
-              <h2 className="mb-6 flex items-center gap-3 text-lg font-bold text-[#0B4F32]">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0B4F32] text-white">
-                  <Phone className="h-4 w-4" />
-                </span>
-                Nos coordonnées
-              </h2>
-
-              <div className="space-y-5 text-sm">
-
-                {/* Adresse */}
-                <div className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#0B4F32]" />
+          <div className="grid items-start gap-7 lg:grid-cols-12">
+            {/* COORDONNÉES */}
+            <div className="space-y-6 lg:col-span-4">
+              <div className="rounded-3xl border border-[#EBE1DC] bg-white p-6 shadow-[0_8px_24px_rgba(88,46,35,0.08)] md:p-7">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#582E23] text-white">
+                    <Phone className="h-5 w-5" />
+                  </div>
 
                   <div>
-                    <h3 className="font-bold text-gray-900">Adresse</h3>
-
-                    <p className="mt-0.5 leading-relaxed text-gray-600">
-                      Avenue du 10 octobre
-                      <br />
-                      N'Djaména, Tchad
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#DB691C]">
+                      Contact
                     </p>
+                    <h2 className="text-xl font-extrabold text-[#582E23]">
+                      Nos coordonnées
+                    </h2>
                   </div>
                 </div>
 
-                {/* Téléphone */}
-                <div className="flex items-start gap-3">
-                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#0B4F32]" />
+                <div className="mt-8 space-y-6">
+                  {/* ADRESSE */}
+                  <div className="flex gap-4">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F47927]/10 text-[#DB691C]">
+                      <MapPin className="h-5 w-5" />
+                    </div>
 
-                  <div>
-                    <h3 className="font-bold text-gray-900">Téléphone</h3>
+                    <div>
+                      <h3 className="font-bold text-[#582E23]">Adresse</h3>
+                      <p className="mt-1 text-sm leading-6 text-gray-600">
+                        Chagoua, près de l&apos;axe de la Francophonie
+                        <br />
+                        N&apos;Djaména, Tchad
+                      </p>
+                    </div>
+                  </div>
 
-                    <a
-                      href="tel:+23566326442"
-                      className="mt-0.5 block leading-relaxed text-gray-600 hover:text-[#0B4F32]"
-                    >
-                      +235 66 32 64 42
-                    </a>
+                  {/* TÉLÉPHONE */}
+                  <div className="flex gap-4">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F47927]/10 text-[#DB691C]">
+                      <Phone className="h-5 w-5" />
+                    </div>
+
+                    <div>
+                      <h3 className="font-bold text-[#582E23]">Téléphone</h3>
+
+                      <a
+                        href="tel:+23566326442"
+                        className="mt-1 block text-sm text-gray-600 transition hover:text-[#DB691C]"
+                      >
+                        +235 66 32 64 42
+                      </a>
+
+                      <a
+                        href="tel:+23591719798"
+                        className="mt-1 block text-sm text-gray-600 transition hover:text-[#DB691C]"
+                      >
+                        +235 91 71 97 98
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* EMAIL */}
+                  <div className="flex gap-4">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F47927]/10 text-[#DB691C]">
+                      <Mail className="h-5 w-5" />
+                    </div>
+
+                    <div className="min-w-0">
+                      <h3 className="font-bold text-[#582E23]">E-mail</h3>
+                      <a
+                        href="mailto:warady2020@gmail.com"
+                        className="mt-1 block break-all text-sm text-gray-600 transition hover:text-[#DB691C]"
+                      >
+                        warady2020@gmail.com
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* HORAIRES */}
+                  <div className="flex gap-4">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F47927]/10 text-[#DB691C]">
+                      <Clock className="h-5 w-5" />
+                    </div>
+
+                    <div>
+                      <h3 className="font-bold text-[#582E23]">
+                        Horaires d&apos;ouverture
+                      </h3>
+
+                      <p className="mt-1 text-sm leading-6 text-gray-600">
+                        Lundi – Vendredi : 7h30 – 17h30
+                        <br />
+                        Samedi : 8h00 – 12h00
+                      </p>
+                    </div>
                   </div>
                 </div>
 
-                {/* E-mail */}
-                <div className="flex items-start gap-3">
-                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#0B4F32]" />
-
-                  <div>
-                    <h3 className="font-bold text-gray-900">E-mail</h3>
-
-                    <a
-                      href="mailto:warady2020@gmail.com"
-                      className="mt-0.5 block break-all text-gray-600 hover:text-[#0B4F32]"
-                    >
-                      warady2020@gmail.com
-                    </a>
+                <div className="mt-8 border-t border-[#EBE1DC] pt-6">
+                  <div className="mb-4 flex items-center gap-2 text-sm font-bold text-[#582E23]">
+                    <Share2 className="h-4 w-4 text-[#DB691C]" />
+                    Contactez-nous directement
                   </div>
+
+                  <a
+                    href="https://wa.me/23566326442"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#DB691C] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#B4520F]"
+                  >
+                    <MessageSquare className="h-4 w-4" />
+                    Discuter sur WhatsApp
+                    <ArrowRight className="h-4 w-4" />
+                  </a>
                 </div>
+              </div>
 
-                <hr className="border-gray-100" />
+              {/* PHOTO DU CENTRE */}
+              <div className="overflow-hidden rounded-3xl border border-[#EBE1DC] bg-white shadow-[0_8px_24px_rgba(88,46,35,0.08)]">
+                <img
+                  src="/images/batiment-warady.webp"
+                  alt="Bâtiment du Centre WARADY"
+                  className="h-52 w-full object-cover transition-transform duration-500 hover:scale-105"
+                />
 
-                {/* Horaires */}
-                <div className="flex items-start gap-3">
-                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#0B4F32]" />
-
-                  <div>
-                    <h3 className="font-bold text-gray-900">
-                      Horaires d'ouverture
-                    </h3>
-
-                    <p className="mt-1 leading-relaxed text-gray-600">
-                      Lundi - Vendredi : 7h30 - 17h30
-                      <br />
-                      Samedi : 8h00 - 12h00
-                    </p>
+                <div className="p-5">
+                  <div className="flex items-center gap-2 text-sm font-bold text-[#582E23]">
+                    <Building2 className="h-4 w-4 text-[#DB691C]" />
+                    Centre WARADY
                   </div>
-                </div>
-
-                <hr className="border-gray-100" />
-
-                {/* Réseaux sociaux */}
-                <div>
-                  <div className="mb-3 flex items-center gap-2 font-bold text-gray-900">
-                    <Share2 className="h-4 w-4 text-[#0B4F32]" />
-                    <span>Suivez-nous</span>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-
-                    {/* Facebook */}
-                    <a
-                      href="https://www.facebook.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Facebook Warady"
-                      className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1877F2] text-white transition hover:opacity-90"
-                    >
-                      <span className="text-sm font-bold">f</span>
-                    </a>
-
-                    {/* YouTube */}
-                    <a
-                      href="#youtube"
-                      aria-label="YouTube"
-                      className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FF0000] text-white transition hover:opacity-90"
-                    >
-                      <span className="text-xs">▶</span>
-                    </a>
-
-                    {/* LinkedIn */}
-                    <a
-                      href="#linkedin"
-                      aria-label="LinkedIn"
-                      className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0A66C2] text-white transition hover:opacity-90"
-                    >
-                      <span className="text-xs font-bold">in</span>
-                    </a>
-
-                    {/* WhatsApp */}
-                    <a
-                      href="https://wa.me/23566326442"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="WhatsApp Warady"
-                      className="flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366] text-white transition hover:opacity-90"
-                    >
-                      <Phone className="h-3.5 w-3.5" />
-                    </a>
-
-                  </div>
+                  <p className="mt-2 text-sm leading-6 text-gray-600">
+                    Un espace dédié à la formation professionnelle et au
+                    développement des compétences.
+                  </p>
                 </div>
               </div>
             </div>
 
-            {/* Photo du bâtiment */}
-            <div className="hidden overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm lg:block">
-              <img
-                src="/images/batiment-warady.jpeg"
-                alt="Bâtiment du Centre WARADY"
-                className="h-48 w-full object-cover transition-transform duration-500 hover:scale-105"
-              />
-            </div>
-
-          </div>
-
-          {/* ================= COLONNE 2 : FORMULAIRE ET FAQ ================= */}
-          <div className="space-y-6 lg:col-span-6">
-
-            {/* Formulaire */}
-            <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-
-              <h2 className="flex items-center gap-2.5 text-lg font-bold text-[#0B4F32]">
-                <span className="flex h-7 w-7 items-center justify-center rounded bg-[#0B4F32] text-white">
-                  <Mail className="h-4 w-4" />
-                </span>
-                Envoyez-nous un message
-              </h2>
-
-              <p className="mt-1.5 text-xs text-gray-600 md:text-sm">
-                Remplissez le formulaire ci-dessous, nous vous répondrons dans les
-                plus brefs délais.
-              </p>
-
-              <form
-                onSubmit={handleSubmit}
-                className="mt-5 grid grid-cols-1 gap-3.5 md:grid-cols-2"
+            {/* FORMULAIRE ET FAQ */}
+            <div className="space-y-7 lg:col-span-8">
+              {/* FORMULAIRE */}
+              <div
+                id="formulaire-contact"
+                className="scroll-mt-24 rounded-3xl border border-[#EBE1DC] bg-white p-6 shadow-[0_8px_24px_rgba(88,46,35,0.08)] md:p-8"
               >
+                <div className="flex items-center gap-3">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#582E23] text-white">
+                    <Mail className="h-5 w-5" />
+                  </div>
 
-                {/* Nom */}
-                <div className="relative">
-                  <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
-
-                  <input
-                    type="text"
-                    name="nom"
-                    placeholder="Nom complet *"
-                    required
-                    className="w-full rounded-lg border border-gray-200 bg-[#FAF9F6] py-2.5 pl-10 pr-3 text-sm outline-none transition focus:border-[#0B4F32] focus:bg-white"
-                  />
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#DB691C]">
+                      Écrivez-nous
+                    </p>
+                    <h2 className="text-xl font-extrabold text-[#582E23] md:text-2xl">
+                      Envoyez-nous un message
+                    </h2>
+                  </div>
                 </div>
 
-                {/* E-mail */}
-                <div className="relative">
-                  <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                <p className="mt-4 text-sm leading-6 text-gray-600">
+                  Remplissez les champs ci-dessous. Votre message sera préparé
+                  dans WhatsApp afin que vous puissiez le vérifier et l&apos;envoyer.
+                </p>
 
-                  <input
-                    type="email"
-                    name="email"
-                    placeholder="Adresse e-mail *"
-                    required
-                    className="w-full rounded-lg border border-gray-200 bg-[#FAF9F6] py-2.5 pl-10 pr-3 text-sm outline-none transition focus:border-[#0B4F32] focus:bg-white"
-                  />
-                </div>
-
-                {/* Téléphone */}
-                <div className="relative">
-                  <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
-
-                  <input
-                    type="tel"
-                    name="telephone"
-                    placeholder="Téléphone *"
-                    required
-                    className="w-full rounded-lg border border-gray-200 bg-[#FAF9F6] py-2.5 pl-10 pr-3 text-sm outline-none transition focus:border-[#0B4F32] focus:bg-white"
-                  />
-                </div>
-
-                {/* Sujet */}
-                <div className="relative">
-                  <List className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
-
-                  <select
-                    name="sujet"
-                    required
-                    defaultValue=""
-                    className="w-full appearance-none rounded-lg border border-gray-200 bg-[#FAF9F6] py-2.5 pl-10 pr-8 text-sm text-gray-700 outline-none transition focus:border-[#0B4F32] focus:bg-white"
-                  >
-                    <option value="" disabled>
-                      Sujet *
-                    </option>
-
-                    <option value="renseignements">
-                      Renseignements généraux
-                    </option>
-
-                    <option value="formations">
-                      Informations sur les formations
-                    </option>
-
-                    <option value="admissions">
-                      Admissions et inscriptions
-                    </option>
-
-                    <option value="stages">
-                      Stages et partenariats
-                    </option>
-
-                    <option value="autre">
-                      Autre demande
-                    </option>
-                  </select>
-
-                  <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
-                </div>
-
-                {/* Message */}
-                <div className="relative md:col-span-2">
-                  <MessageSquare className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-gray-400" />
-
-                  <textarea
-                    name="message"
-                    rows={4}
-                    placeholder="Votre message *"
-                    required
-                    className="w-full resize-y rounded-lg border border-gray-200 bg-[#FAF9F6] py-2.5 pl-10 pr-3 text-sm outline-none transition focus:border-[#0B4F32] focus:bg-white"
-                  />
-                </div>
-
-                {/* Bouton */}
-                <button
-                  type="submit"
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0B4F32] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#083B25] md:col-span-2"
+                <form
+                  onSubmit={handleSubmit}
+                  className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-2"
                 >
-                  <Send className="h-4 w-4" />
-                  Envoyer mon message
+                  {/* NOM */}
+                  <div>
+                    <label
+                      htmlFor="contact-nom"
+                      className="mb-2 block text-sm font-semibold text-[#582E23]"
+                    >
+                      Nom complet *
+                    </label>
+
+                    <div className="relative">
+                      <User className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+
+                      <input
+                        id="contact-nom"
+                        type="text"
+                        name="nom"
+                        placeholder="Votre nom complet"
+                        autoComplete="name"
+                        required
+                        className="w-full rounded-xl border border-[#EBE1DC] bg-[#FAF9F8] py-3.5 pl-11 pr-4 text-sm text-[#1A1A1A] outline-none transition placeholder:text-gray-400 focus:border-[#DB691C] focus:bg-white focus:ring-2 focus:ring-[#DB691C]/10"
+                      />
+                    </div>
+                  </div>
+
+                  {/* EMAIL */}
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="mb-2 block text-sm font-semibold text-[#582E23]"
+                    >
+                      Adresse e-mail *
+                    </label>
+
+                    <div className="relative">
+                      <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+
+                      <input
+                        id="contact-email"
+                        type="email"
+                        name="email"
+                        placeholder="exemple@email.com"
+                        autoComplete="email"
+                        required
+                        className="w-full rounded-xl border border-[#EBE1DC] bg-[#FAF9F8] py-3.5 pl-11 pr-4 text-sm text-[#1A1A1A] outline-none transition placeholder:text-gray-400 focus:border-[#DB691C] focus:bg-white focus:ring-2 focus:ring-[#DB691C]/10"
+                      />
+                    </div>
+                  </div>
+
+                  {/* TÉLÉPHONE */}
+                  <div>
+                    <label
+                      htmlFor="contact-telephone"
+                      className="mb-2 block text-sm font-semibold text-[#582E23]"
+                    >
+                      Téléphone *
+                    </label>
+
+                    <div className="relative">
+                      <Phone className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+
+                      <input
+                        id="contact-telephone"
+                        type="tel"
+                        name="telephone"
+                        placeholder="+235 ..."
+                        autoComplete="tel"
+                        required
+                        className="w-full rounded-xl border border-[#EBE1DC] bg-[#FAF9F8] py-3.5 pl-11 pr-4 text-sm text-[#1A1A1A] outline-none transition placeholder:text-gray-400 focus:border-[#DB691C] focus:bg-white focus:ring-2 focus:ring-[#DB691C]/10"
+                      />
+                    </div>
+                  </div>
+
+                  {/* SUJET */}
+                  <div>
+                    <label
+                      htmlFor="contact-sujet"
+                      className="mb-2 block text-sm font-semibold text-[#582E23]"
+                    >
+                      Sujet de votre demande *
+                    </label>
+
+                    <div className="relative">
+                      <List className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+
+                      <select
+                        id="contact-sujet"
+                        name="sujet"
+                        required
+                        defaultValue=""
+                        className="w-full appearance-none rounded-xl border border-[#EBE1DC] bg-[#FAF9F8] py-3.5 pl-11 pr-10 text-sm text-gray-700 outline-none transition focus:border-[#DB691C] focus:bg-white focus:ring-2 focus:ring-[#DB691C]/10"
+                      >
+                        <option value="" disabled>
+                          Choisissez un sujet
+                        </option>
+                        <option value="Renseignements généraux">
+                          Renseignements généraux
+                        </option>
+                        <option value="Informations sur les formations">
+                          Informations sur les formations
+                        </option>
+                        <option value="Admissions et préinscriptions">
+                          Admissions et préinscriptions
+                        </option>
+                        <option value="Stages et partenariats">
+                          Stages et partenariats
+                        </option>
+                        <option value="Autre demande">Autre demande</option>
+                      </select>
+
+                      <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
+                    </div>
+                  </div>
+
+                  {/* MESSAGE */}
+                  <div className="md:col-span-2">
+                    <label
+                      htmlFor="contact-message"
+                      className="mb-2 block text-sm font-semibold text-[#582E23]"
+                    >
+                      Votre message *
+                    </label>
+
+                    <div className="relative">
+                      <MessageSquare className="pointer-events-none absolute left-4 top-4 h-4 w-4 text-gray-400" />
+
+                      <textarea
+                        id="contact-message"
+                        name="message"
+                        rows={5}
+                        placeholder="Expliquez-nous votre demande..."
+                        required
+                        className="w-full resize-y rounded-xl border border-[#EBE1DC] bg-[#FAF9F8] py-3.5 pl-11 pr-4 text-sm text-[#1A1A1A] outline-none transition placeholder:text-gray-400 focus:border-[#DB691C] focus:bg-white focus:ring-2 focus:ring-[#DB691C]/10"
+                      />
+                    </div>
+                  </div>
+
+                  {/* BOUTON */}
+                  <div className="md:col-span-2">
+                    <button
+                      type="submit"
+                      className="flex w-full items-center justify-center gap-3 rounded-xl bg-[#DB691C] px-6 py-4 text-sm font-bold text-white shadow-md shadow-[#DB691C]/20 transition hover:-translate-y-0.5 hover:bg-[#B4520F] sm:w-auto"
+                    >
+                      <Send className="h-4 w-4" />
+                      Préparer mon message WhatsApp
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+
+                    {formMessage && (
+                      <p
+                        role="status"
+                        aria-live="polite"
+                        className="mt-4 rounded-xl border border-[#DB691C]/20 bg-[#DB691C]/5 p-4 text-sm leading-6 text-[#582E23]"
+                      >
+                        {formMessage}
+                      </p>
+                    )}
+                  </div>
+                </form>
+              </div>
+
+              {/* FAQ */}
+              <div className="rounded-3xl border border-[#EBE1DC] bg-white p-6 shadow-[0_8px_24px_rgba(88,46,35,0.08)] md:p-8">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F47927]/10 text-[#DB691C]">
+                      <HelpCircle className="h-5 w-5" />
+                    </div>
+
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#DB691C]">
+                        Besoin d&apos;aide ?
+                      </p>
+                      <h2 className="text-xl font-extrabold text-[#582E23]">
+                        Questions fréquentes
+                      </h2>
+                    </div>
+                  </div>
+
+                  <a
+                    href="/faq"
+                    className="inline-flex items-center gap-1 text-sm font-bold text-[#DB691C] transition hover:text-[#B4520F]"
+                  >
+                    Toutes les questions
+                    <ArrowRight className="h-4 w-4" />
+                  </a>
+                </div>
+
+                <div className="mt-7 space-y-3">
+                  {faqItems.map((item, index) => {
+                    const isOpen = openQuestion === index;
+
+                    return (
+                      <div
+                        key={item.question}
+                        className="overflow-hidden rounded-2xl border border-[#EBE1DC] bg-[#FAF9F8]"
+                      >
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          onClick={() =>
+                            setOpenQuestion(isOpen ? null : index)
+                          }
+                          className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-[#F4F0ED]"
+                        >
+                          <span className="text-sm font-bold leading-6 text-[#582E23]">
+                            {item.question}
+                          </span>
+
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#DB691C]">
+                            {isOpen ? (
+                              <ChevronUp className="h-4 w-4" />
+                            ) : (
+                              <ChevronDown className="h-4 w-4" />
+                            )}
+                          </span>
+                        </button>
+
+                        {isOpen && (
+                          <div className="border-t border-[#EBE1DC] bg-white px-5 py-4">
+                            <p className="text-sm leading-7 text-gray-600">
+                              {item.answer}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* LOCALISATION */}
+              <div className="rounded-3xl border border-[#EBE1DC] bg-white p-6 shadow-[0_8px_24px_rgba(88,46,35,0.08)] md:p-8">
+                <button
+                  type="button"
+                  onClick={() => setIsMapOpenMobile(!isMapOpenMobile)}
+                  aria-expanded={isMapOpenMobile}
+                  className="flex w-full items-center justify-between gap-4 text-left lg:cursor-default"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F47927]/10 text-[#DB691C]">
+                      <MapPin className="h-5 w-5" />
+                    </div>
+
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#DB691C]">
+                        Nous trouver
+                      </p>
+                      <h2 className="text-xl font-extrabold text-[#582E23]">
+                        Notre localisation
+                      </h2>
+                    </div>
+                  </div>
+
+                  <span className="lg:hidden">
+                    {isMapOpenMobile ? (
+                      <ChevronUp className="h-5 w-5 text-gray-500" />
+                    ) : (
+                      <ChevronDown className="h-5 w-5 text-gray-500" />
+                    )}
+                  </span>
                 </button>
 
-                {/* Confirmation */}
-                {formMessage && (
-                  <p className="rounded-lg bg-green-50 p-3 text-center text-xs font-medium text-[#0B4F32] md:col-span-2">
-                    {formMessage}
-                  </p>
-                )}
-
-              </form>
-            </div>
-
-            {/* Questions fréquentes */}
-            <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-
-              <div className="mb-4 flex items-center justify-between gap-2">
-
-                <h2 className="flex items-center gap-2 text-base font-bold text-[#0B4F32] md:text-lg">
-                  <HelpCircle className="h-5 w-5 fill-[#0B4F32] text-white" />
-                  Questions fréquentes
-                </h2>
-
-                <a
-                  href="/faq"
-                  className="hidden items-center gap-1 text-xs font-semibold text-[#0B4F32] hover:underline sm:flex"
+                <div
+                  className={`mt-6 ${
+                    isMapOpenMobile ? "block" : "hidden"
+                  } lg:block`}
                 >
-                  Voir toutes les questions
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </a>
+                  <div className="rounded-2xl bg-[#F4F4F4] p-6 sm:p-8">
+                    <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+                      <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white text-[#DB691C] shadow-sm">
+                        <MapPin className="h-8 w-8" />
+                      </div>
 
-              </div>
+                      <div>
+                        <h3 className="text-lg font-extrabold text-[#582E23]">
+                          Centre WARADY
+                        </h3>
 
-              <div className="space-y-2.5">
-
-                {faqItems.map((item, index) => {
-                  const isOpen = openQuestion === index;
-
-                  return (
-                    <div
-                      key={index}
-                      className="overflow-hidden rounded-lg border border-[#EDE6D6] bg-[#FAF6EC]"
-                    >
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setOpenQuestion(isOpen ? null : index)
-                        }
-                        className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-xs font-semibold text-gray-800 transition hover:bg-[#F3ECDC] md:text-sm"
-                      >
-                        <span>{item.question}</span>
-
-                        {isOpen ? (
-                          <ChevronUp className="h-4 w-4 shrink-0 text-gray-600" />
-                        ) : (
-                          <ChevronDown className="h-4 w-4 shrink-0 text-gray-600" />
-                        )}
-                      </button>
-
-                      {isOpen && (
-                        <div className="border-t border-[#EDE6D6] bg-white px-4 py-3 text-xs leading-relaxed text-gray-600 md:text-sm">
-                          {item.answer}
-                        </div>
-                      )}
-
+                        <p className="mt-2 text-sm leading-7 text-gray-600">
+                          Chagoua, près de l&apos;axe de la Francophonie,
+                          <br />
+                          N&apos;Djaména, Tchad.
+                        </p>
+                      </div>
                     </div>
-                  );
-                })}
 
-              </div>
-            </div>
+                    <div className="mt-6 border-t border-[#EBE1DC] pt-5">
+                      <p className="text-sm leading-6 text-gray-600">
+                        Pour obtenir des indications complémentaires avant
+                        votre déplacement, contactez directement notre équipe.
+                      </p>
 
-          </div>
-
-          {/* ================= COLONNE 3 : LOCALISATION ================= */}
-          <div className="lg:col-span-3">
-
-            <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
-
-              <button
-                type="button"
-                onClick={() => setIsMapOpenMobile(!isMapOpenMobile)}
-                className="flex w-full items-center justify-between text-left lg:cursor-default"
-              >
-
-                <h2 className="flex items-center gap-2 text-lg font-bold text-[#0B4F32]">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0B4F32] text-white">
-                    <MapPin className="h-4 w-4" />
-                  </span>
-                  Notre localisation
-                </h2>
-
-                <span className="lg:hidden">
-                  {isMapOpenMobile ? (
-                    <ChevronUp className="h-5 w-5 text-gray-500" />
-                  ) : (
-                    <ChevronDown className="h-5 w-5 text-gray-500" />
-                  )}
-                </span>
-
-              </button>
-
-              <div
-                className={`mt-4 ${
-                  isMapOpenMobile ? "block" : "hidden"
-                } lg:block`}
-              >
-
-                <div className="relative h-64 w-full overflow-hidden rounded-lg border border-gray-200">
-
-                  <iframe
-                    title="Localisation Centre WARADY - Avenue du 10 octobre, N'Djaména"
-                    src="https://www.google.com/maps?q=Avenue+du+10+octobre,+N'Djamena,+Tchad&output=embed"
-                    className="h-full w-full border-0"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-
+                      <a
+                        href="tel:+23566326442"
+                        className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#582E23] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#DB691C]"
+                      >
+                        <Phone className="h-4 w-4" />
+                        Nous appeler
+                        <ArrowRight className="h-4 w-4" />
+                      </a>
+                    </div>
+                  </div>
                 </div>
-
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Avenue+du+10+octobre+N'Djamena+Tchad"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-[#0B4F32] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#083B25]"
-                >
-                  Voir sur Google Maps
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
+      {/* BANDEAU FINAL */}
+      <section className="bg-[#582E23] px-5 py-12 text-white sm:px-8 md:py-16">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#F47927]">
+              Centre WARADY
+            </p>
+
+            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">
+              Une question ? Nous sommes là pour vous.
+            </h2>
+
+            <p className="mt-2 text-sm leading-6 text-white/75">
+              Échangeons sur votre projet de formation professionnelle.
+            </p>
+          </div>
+
+          <a
+            href="https://wa.me/23566326442"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#F47927] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#DB691C]"
+          >
+            Contacter le centre
+            <ArrowRight className="h-4 w-4" />
+          </a>
         </div>
       </section>
     </main>
