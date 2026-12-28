@@ -1,0 +1,186 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ENUMERATIONS
+
+enum RoleAdmin {
+  SUPER_ADMIN
+  ADMIN
+}
+
+enum StatutCandidature {
+  NOUVELLE
+  EN_COURS
+  ACCEPTEE
+  REFUSEE
+}
+
+enum StatutMessage {
+  NON_LU
+  LU
+  TRAITE
+}
+
+enum StatutPublication {
+  BROUILLON
+  PUBLIE
+  ARCHIVE
+}
+
+// ADMINISTRATEURS
+
+model Admin {
+  id           String    @id @default(cuid())
+  nom          String
+  email        String    @unique
+  motDePasse   String
+  role         RoleAdmin @default(ADMIN)
+  actif        Boolean   @default(true)
+
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+// FORMATIONS
+
+model Formation {
+  id             String   @id @default(cuid())
+  titre          String
+  slug           String   @unique
+  description    String   @db.Text
+  duree          String
+  niveauRequis   String?
+  frais          Int      @default(75000)
+  dateRentree    DateTime?
+  image          String?
+  modules        String[] @default([])
+  publiee        Boolean  @default(false)
+
+  formateurs     Formateur[]
+  candidatures   Candidature[]
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([publiee])
+}
+
+// FORMATEURS
+
+model Formateur {
+  id             String   @id @default(cuid())
+  nom            String
+  prenom         String?
+  specialite     String
+  biographie     String?  @db.Text
+  photo          String?
+  telephone      String?
+  email          String?
+  actif          Boolean  @default(true)
+
+  formations     Formation[]
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+// CANDIDATURES
+
+model Candidature {
+  id              String              @id @default(cuid())
+  nom             String
+  prenom          String?
+  telephone       String
+  email           String?
+  dateNaissance   DateTime?
+  niveauEtude     String?
+  adresse         String?
+  message         String?             @db.Text
+
+  statut          StatutCandidature   @default(NOUVELLE)
+  noteAdmin       String?             @db.Text
+
+  formationId     String
+  formation       Formation           @relation(fields: [formationId], references: [id], onDelete: Restrict)
+
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+
+  @@index([statut])
+  @@index([createdAt])
+  @@index([formationId])
+}
+
+// MESSAGES DE CONTACT
+
+model Message {
+  id              String        @id @default(cuid())
+  nom             String
+  email           String?
+  telephone       String?
+  sujet           String?
+  contenu         String        @db.Text
+
+  statut          StatutMessage @default(NON_LU)
+
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([statut])
+  @@index([createdAt])
+}
+
+// ACTUALITES
+
+model Actualite {
+  id              String             @id @default(cuid())
+  titre           String
+  slug            String             @unique
+  resume          String?            @db.Text
+  contenu         String             @db.Text
+  image           String?
+  auteur          String?
+  statut          StatutPublication  @default(BROUILLON)
+  datePublication DateTime?
+
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+
+  @@index([statut])
+  @@index([datePublication])
+}
+
+// TEMOIGNAGES
+
+model Temoignage {
+  id              String   @id @default(cuid())
+  nom             String
+  formation       String?
+  message         String   @db.Text
+  photo           String?
+  poste           String?
+  publie          Boolean  @default(false)
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([publie])
+}
+
+// PARAMETRES DU CENTRE
+
+model Parametre {
+  id              String   @id @default(cuid())
+  cle             String   @unique
+  valeur          String   @db.Text
+  description     String?
+
+  updatedAt       DateTime @updatedAt
+}
