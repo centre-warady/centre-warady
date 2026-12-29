@@ -1,15 +1,17 @@
 import "server-only";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
-import { prisma } from "@/lib/prisma";
+import { getPrisma } from "@/lib/prisma";
 
-const secretKey = process.env.AUTH_SECRET;
+function getEncodedKey() {
+  const secretKey = process.env.AUTH_SECRET;
 
-if (!secretKey) {
-  throw new Error("AUTH_SECRET est absente du fichier .env");
+  if (!secretKey) {
+    throw new Error("AUTH_SECRET est absente du fichier .env");
+  }
+
+  return new TextEncoder().encode(secretKey);
 }
-
-const encodedKey = new TextEncoder().encode(secretKey);
 
 const COOKIE_NAME = "warady_session";
 const SESSION_DURATION = 60 * 60 * 8; // 8 heures
@@ -23,6 +25,7 @@ export async function createSession(
   adminId: string,
   role: SessionPayload["role"],
 ) {
+  const encodedKey = getEncodedKey();
   const expiresAt = new Date(Date.now() + SESSION_DURATION * 1000);
 
   const session = await new SignJWT({ adminId, role })
@@ -49,6 +52,7 @@ export async function getSession() {
   if (!token) return null;
 
   try {
+    const encodedKey = getEncodedKey();
     const { payload } = await jwtVerify(token, encodedKey);
 
     if (
@@ -57,6 +61,8 @@ export async function getSession() {
     ) {
       return null;
     }
+
+    const prisma = getPrisma();
 
     const admin = await prisma.admin.findUnique({
       where: { id: payload.adminId },

@@ -1,9 +1,11 @@
 import "server-only";
 
-import { prisma } from "@/lib/prisma";
+import { getPrisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth/session";
 
 export async function verifyAdminCredentials(email: string, password: string) {
+  const prisma = getPrisma();
+
   const admin = await prisma.admin.findUnique({
     where: { email: email.toLowerCase().trim() },
   });
